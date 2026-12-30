@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="TRAIN_TOBE" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <collaboration id="Collab_TRAIN_TOBE">
+    <participant id="P_FEA" name="FEATURE INTEGRATION MODULE"/>
+    <participant id="P_PIP" name="MODEL TRAINING PIPELINE" processRef="Process_P_PIP"/>
+    <participant id="P_ADM" name="ADMINISTRATOR AGENT"/>
+    <participant id="P_CLA" name="CLASSIFICATION MODULE"/>
+    <messageFlow id="Msg_P_FEA__start" sourceRef="P_FEA" targetRef="start"/>
+    <messageFlow id="Msg_P_ADM__start2" sourceRef="P_ADM" targetRef="start2"/>
+    <messageFlow id="Msg_e_bad__P_ADM" sourceRef="e_bad" targetRef="P_ADM"/>
+    <messageFlow id="Msg_e_no__P_ADM" sourceRef="e_no" targetRef="P_ADM"/>
+    <messageFlow id="Msg_e_ok__P_CLA" sourceRef="e_ok" targetRef="P_CLA"/>
+  </collaboration>
+  <process id="Process_P_PIP" name="MODEL TRAINING PIPELINE" isExecutable="false">
+    <laneSet id="LaneSet_Process_P_PIP">
+      <lane id="L_TRA" name="TRAINING MODULE">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>store</flowNodeRef>
+        <flowNodeRef>g_suff</flowNodeRef>
+        <flowNodeRef>check</flowNodeRef>
+        <flowNodeRef>g_bal</flowNodeRef>
+        <flowNodeRef>add</flowNodeRef>
+        <flowNodeRef>join</flowNodeRef>
+        <flowNodeRef>sets</flowNodeRef>
+        <flowNodeRef>hyper</flowNodeRef>
+        <flowNodeRef>train</flowNodeRef>
+        <flowNodeRef>e_stored</flowNodeRef>
+      </lane>
+      <lane id="L_EVA" name="MODEL EVALUATION">
+        <flowNodeRef>test</flowNodeRef>
+        <flowNodeRef>g_model</flowNodeRef>
+        <flowNodeRef>e_ok</flowNodeRef>
+        <flowNodeRef>e_no</flowNodeRef>
+        <flowNodeRef>start2</flowNodeRef>
+        <flowNodeRef>label</flowNodeRef>
+        <flowNodeRef>g_lab</flowNodeRef>
+        <flowNodeRef>compare</flowNodeRef>
+        <flowNodeRef>g_good</flowNodeRef>
+        <flowNodeRef>e_good</flowNodeRef>
+        <flowNodeRef>e_lab</flowNodeRef>
+        <flowNodeRef>e_bad</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="SESSION RECEIVED">
+      <outgoing>Flow_start__store</outgoing>
+      <messageEventDefinition id="Def_start"/>
+    </startEvent>
+    <scriptTask id="store" name="STORE SESSION">
+      <incoming>Flow_start__store</incoming>
+      <outgoing>Flow_store__g_suff</outgoing>
+      <dataOutputAssociation id="DOA_store__memory"><targetRef>memory</targetRef></dataOutputAssociation>
+    </scriptTask>
+    <exclusiveGateway id="g_suff" name="SESSIONS SUFFICIENT?" gatewayDirection="Diverging">
+      <incoming>Flow_store__g_suff</incoming>
+      <outgoing>Flow_g_suff__e_stored</outgoing>
+      <outgoing>Flow_g_suff__check</outgoing>
+    </exclusiveGateway>
+    <businessRuleTask id="check" name="CHECK BALANCE AND COVERAGE">
+      <incoming>Flow_g_suff__check</incoming>
+      <outgoing>Flow_check__g_bal</outgoing>
+    </businessRuleTask>
+    <exclusiveGateway id="g_bal" name="BALANCED AND COVERED?" gatewayDirection="Diverging">
+      <incoming>Flow_check__g_bal</incoming>
+      <outgoing>Flow_g_bal__join</outgoing>
+      <outgoing>Flow_g_bal__add</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="add" name="ADD SESSIONS OF SIMILAR STOCKS">
+      <incoming>Flow_g_bal__add</incoming>
+      <outgoing>Flow_add__join</outgoing>
+      <property id="Prop_DIA_memory__add" name="__targetRef_placeholder"/>
+      <dataInputAssociation id="DIA_memory__add"><sourceRef>memory</sourceRef><targetRef>Prop_DIA_memory__add</targetRef></dataInputAssociation>
+    </scriptTask>
+    <exclusiveGateway id="join" name="" gatewayDirection="Converging">
+      <incoming>Flow_g_bal__join</incoming>
+      <incoming>Flow_add__join</incoming>
+      <outgoing>Flow_join__sets</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="sets" name="GENERATE LEARNING SETS">
+      <incoming>Flow_join__sets</incoming>
+      <outgoing>Flow_sets__hyper</outgoing>
+    </scriptTask>
+    <scriptTask id="hyper" name="LOAD BEST HYPERPARAMETERS">
+      <incoming>Flow_sets__hyper</incoming>
+      <outgoing>Flow_hyper__train</outgoing>
+    </scriptTask>
+    <scriptTask id="train" name="TRAIN WITH EARLY STOPPING">
+      <incoming>Flow_hyper__train</incoming>
+      <outgoing>Flow_train__test</outgoing>
+    </scriptTask>
+    <businessRuleTask id="test" name="VALIDATE AND TEST MODEL">
+      <incoming>Flow_train__test</incoming>
+      <outgoing>Flow_test__g_model</outgoing>
+    </businessRuleTask>
+    <exclusiveGateway id="g_model" name="MODEL APPROVED?" gatewayDirection="Diverging">
+      <incoming>Flow_test__g_model</incoming>
+      <outgoing>Flow_g_model__e_ok</outgoing>
+      <outgoing>Flow_g_model__e_no</outgoing>
+    </exclusiveGateway>
+    <endEvent id="e_ok" name="APPROVED MODEL SENT">
+      <incoming>Flow_g_model__e_ok</incoming>
+      <messageEventDefinition id="Def_e_ok"/>
+    </endEvent>
+    <dataStoreReference id="memory" name="MEMORY UNIT"/>
+    <endEvent id="e_stored" name="SESSION STORED">
+      <incoming>Flow_g_suff__e_stored</incoming>
+    </endEvent>
+    <endEvent id="e_no" name="NEW PREFERENCES REQUESTED">
+      <incoming>Flow_g_model__e_no</incoming>
+      <messageEventDefinition id="Def_e_no"/>
+    </endEvent>
+    <startEvent id="start2" name="EXPERT LABEL RECEIVED">
+      <outgoing>Flow_start2__label</outgoing>
+      <messageEventDefinition id="Def_start2"/>
+    </startEvent>
+    <scriptTask id="label" name="STORE LABEL">
+      <incoming>Flow_start2__label</incoming>
+      <outgoing>Flow_label__g_lab</outgoing>
+    </scriptTask>
+    <exclusiveGateway id="g_lab" name="LABELS SUFFICIENT?" gatewayDirection="Diverging">
+      <incoming>Flow_label__g_lab</incoming>
+      <outgoing>Flow_g_lab__e_lab</outgoing>
+      <outgoing>Flow_g_lab__compare</outgoing>
+    </exclusiveGateway>
+    <businessRuleTask id="compare" name="COMPARE DECISIONS AND PREDICTIONS">
+      <incoming>Flow_g_lab__compare</incoming>
+      <outgoing>Flow_compare__g_good</outgoing>
+    </businessRuleTask>
+    <exclusiveGateway id="g_good" name="MODEL STILL GOOD?" gatewayDirection="Diverging">
+      <incoming>Flow_compare__g_good</incoming>
+      <outgoing>Flow_g_good__e_good</outgoing>
+      <outgoing>Flow_g_good__e_bad</outgoing>
+    </exclusiveGateway>
+    <endEvent id="e_good" name="MODEL KEPT">
+      <incoming>Flow_g_good__e_good</incoming>
+    </endEvent>
+    <endEvent id="e_lab" name="LABEL STORED">
+      <incoming>Flow_g_lab__e_lab</incoming>
+    </endEvent>
+    <endEvent id="e_bad" name="NEW PREFERENCES REQUESTED">
+      <incoming>Flow_g_good__e_bad</incoming>
+      <messageEventDefinition id="Def_e_bad"/>
+    </endEvent>
+    <sequenceFlow id="Flow_start__store" sourceRef="start" targetRef="store"/>
+    <sequenceFlow id="Flow_store__g_suff" sourceRef="store" targetRef="g_suff"/>
+    <sequenceFlow id="Flow_g_suff__e_stored" name="NO" sourceRef="g_suff" targetRef="e_stored"/>
+    <sequenceFlow id="Flow_g_suff__check" name="YES" sourceRef="g_suff" targetRef="check"/>
+    <sequenceFlow id="Flow_check__g_bal" sourceRef="check" targetRef="g_bal"/>
+    <sequenceFlow id="Flow_g_bal__join" name="YES" sourceRef="g_bal" targetRef="join"/>
+    <sequenceFlow id="Flow_g_bal__add" name="NO" sourceRef="g_bal" targetRef="add"/>
+    <sequenceFlow id="Flow_add__join" sourceRef="add" targetRef="join"/>
+    <sequenceFlow id="Flow_join__sets" sourceRef="join" targetRef="sets"/>
+    <sequenceFlow id="Flow_sets__hyper" sourceRef="sets" targetRef="hyper"/>
+    <sequenceFlow id="Flow_hyper__train" sourceRef="hyper" targetRef="train"/>
+    <sequenceFlow id="Flow_train__test" sourceRef="train" targetRef="test"/>
+    <sequenceFlow id="Flow_test__g_model" sourceRef="test" targetRef="g_model"/>
+    <sequenceFlow id="Flow_g_model__e_ok" name="YES" sourceRef="g_model" targetRef="e_ok"/>
+    <sequenceFlow id="Flow_g_model__e_no" name="NO" sourceRef="g_model" targetRef="e_no"/>
+    <sequenceFlow id="Flow_start2__label" sourceRef="start2" targetRef="label"/>
+    <sequenceFlow id="Flow_label__g_lab" sourceRef="label" targetRef="g_lab"/>
+    <sequenceFlow id="Flow_g_lab__e_lab" name="NO" sourceRef="g_lab" targetRef="e_lab"/>
+    <sequenceFlow id="Flow_g_lab__compare" name="YES" sourceRef="g_lab" targetRef="compare"/>
+    <sequenceFlow id="Flow_compare__g_good" sourceRef="compare" targetRef="g_good"/>
+    <sequenceFlow id="Flow_g_good__e_good" name="YES" sourceRef="g_good" targetRef="e_good"/>
+    <sequenceFlow id="Flow_g_good__e_bad" name="NO" sourceRef="g_good" targetRef="e_bad"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_TRAIN_TOBE" name="2.12 TRAIN MODEL (service)">
+    <bpmndi:BPMNPlane id="Plane_TRAIN_TOBE" bpmnElement="Collab_TRAIN_TOBE">
+      <bpmndi:BPMNShape id="DI_P_FEA" bpmnElement="P_FEA" isHorizontal="true"><omgdc:Bounds x="60" y="40" width="230" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_PIP" bpmnElement="P_PIP" isHorizontal="true"><omgdc:Bounds x="60" y="130" width="1870" height="490"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_TRA" bpmnElement="L_TRA" isHorizontal="true"><omgdc:Bounds x="90" y="130" width="1840" height="270"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_EVA" bpmnElement="L_EVA" isHorizontal="true"><omgdc:Bounds x="90" y="400" width="1840" height="220"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_ADM" bpmnElement="P_ADM" isHorizontal="true"><omgdc:Bounds x="60" y="660" width="1701" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_CLA" bpmnElement="P_CLA" isHorizontal="true"><omgdc:Bounds x="1776" y="660" width="154" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="150" y="187" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="141.1" y="228" width="53.8" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_store" bpmnElement="store"><omgdc:Bounds x="234" y="165" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_suff" bpmnElement="g_suff" isMarkerVisible="true"><omgdc:Bounds x="402" y="180" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="393.1" y="149.8" width="67.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_check" bpmnElement="check"><omgdc:Bounds x="500" y="165" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_bal" bpmnElement="g_bal" isMarkerVisible="true"><omgdc:Bounds x="668" y="180" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="652.1" y="149.8" width="81.8" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_add" bpmnElement="add"><omgdc:Bounds x="766" y="267" width="140" height="86"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_join" bpmnElement="join" isMarkerVisible="true"><omgdc:Bounds x="954" y="180" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_sets" bpmnElement="sets"><omgdc:Bounds x="1052" y="165" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_hyper" bpmnElement="hyper"><omgdc:Bounds x="1220" y="165" width="146" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_train" bpmnElement="train"><omgdc:Bounds x="1414" y="165" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_test" bpmnElement="test"><omgdc:Bounds x="1562" y="430" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_model" bpmnElement="g_model" isMarkerVisible="true"><omgdc:Bounds x="1730" y="445" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1722.8" y="414.8" width="64.4" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_ok" bpmnElement="e_ok"><omgdc:Bounds x="1853" y="452" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1836.8" y="421.8" width="68.3" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_memory" bpmnElement="memory"><omgdc:Bounds x="269" y="285" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="186.4" y="303.7" width="74.6" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_stored" bpmnElement="e_stored"><omgdc:Bounds x="409" y="292" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="453" y="297.4" width="46.8" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_no" bpmnElement="e_no"><omgdc:Bounds x="1737" y="552" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1781" y="551.1" width="78.9" height="37.8"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start2" bpmnElement="start2"><omgdc:Bounds x="150" y="452" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="129" y="421.8" width="77.9" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_label" bpmnElement="label"><omgdc:Bounds x="234" y="430" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_lab" bpmnElement="g_lab" isMarkerVisible="true"><omgdc:Bounds x="402" y="445" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="393.1" y="414.8" width="67.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_compare" bpmnElement="compare"><omgdc:Bounds x="500" y="430" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_good" bpmnElement="g_good" isMarkerVisible="true"><omgdc:Bounds x="668" y="445" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="658.8" y="414.8" width="68.5" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_good" bpmnElement="e_good"><omgdc:Bounds x="786" y="452" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="770.1" y="493" width="67.8" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_lab" bpmnElement="e_lab"><omgdc:Bounds x="409" y="552" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="453" y="563.7" width="79.6" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_bad" bpmnElement="e_bad"><omgdc:Bounds x="675" y="552" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="719" y="551.1" width="78.9" height="37.8"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_start__store" bpmnElement="Flow_start__store">
+        <omgdi:waypoint x="186" y="205"/>
+        <omgdi:waypoint x="234" y="205"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_store__g_suff" bpmnElement="Flow_store__g_suff">
+        <omgdi:waypoint x="354" y="205"/>
+        <omgdi:waypoint x="402" y="205"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_suff__e_stored" bpmnElement="Flow_g_suff__e_stored">
+        <omgdi:waypoint x="427" y="230"/>
+        <omgdi:waypoint x="427" y="292"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="433" y="234" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_suff__check" bpmnElement="Flow_g_suff__check">
+        <omgdi:waypoint x="452" y="205"/>
+        <omgdi:waypoint x="500" y="205"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="458" y="187" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_check__g_bal" bpmnElement="Flow_check__g_bal">
+        <omgdi:waypoint x="620" y="205"/>
+        <omgdi:waypoint x="668" y="205"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_bal__join" bpmnElement="Flow_g_bal__join">
+        <omgdi:waypoint x="718" y="205"/>
+        <omgdi:waypoint x="954" y="205"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="724" y="187" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_bal__add" bpmnElement="Flow_g_bal__add">
+        <omgdi:waypoint x="693" y="230"/>
+        <omgdi:waypoint x="693" y="310"/>
+        <omgdi:waypoint x="766" y="310"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="699" y="234" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_add__join" bpmnElement="Flow_add__join">
+        <omgdi:waypoint x="906" y="310"/>
+        <omgdi:waypoint x="979" y="310"/>
+        <omgdi:waypoint x="979" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_join__sets" bpmnElement="Flow_join__sets">
+        <omgdi:waypoint x="1004" y="205"/>
+        <omgdi:waypoint x="1052" y="205"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_sets__hyper" bpmnElement="Flow_sets__hyper">
+        <omgdi:waypoint x="1172" y="205"/>
+        <omgdi:waypoint x="1220" y="205"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_hyper__train" bpmnElement="Flow_hyper__train">
+        <omgdi:waypoint x="1366" y="205"/>
+        <omgdi:waypoint x="1414" y="205"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_train__test" bpmnElement="Flow_train__test">
+        <omgdi:waypoint x="1534" y="205"/>
+        <omgdi:waypoint x="1622" y="205"/>
+        <omgdi:waypoint x="1622" y="430"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_test__g_model" bpmnElement="Flow_test__g_model">
+        <omgdi:waypoint x="1682" y="470"/>
+        <omgdi:waypoint x="1730" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_model__e_ok" bpmnElement="Flow_g_model__e_ok">
+        <omgdi:waypoint x="1780" y="470"/>
+        <omgdi:waypoint x="1853" y="470"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1786" y="452" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_model__e_no" bpmnElement="Flow_g_model__e_no">
+        <omgdi:waypoint x="1755" y="495"/>
+        <omgdi:waypoint x="1755" y="552"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1761" y="499" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_start2__label" bpmnElement="Flow_start2__label">
+        <omgdi:waypoint x="186" y="470"/>
+        <omgdi:waypoint x="234" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_label__g_lab" bpmnElement="Flow_label__g_lab">
+        <omgdi:waypoint x="354" y="470"/>
+        <omgdi:waypoint x="402" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_lab__e_lab" bpmnElement="Flow_g_lab__e_lab">
+        <omgdi:waypoint x="427" y="495"/>
+        <omgdi:waypoint x="427" y="552"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="433" y="499" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_lab__compare" bpmnElement="Flow_g_lab__compare">
+        <omgdi:waypoint x="452" y="470"/>
+        <omgdi:waypoint x="500" y="470"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="458" y="452" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_compare__g_good" bpmnElement="Flow_compare__g_good">
+        <omgdi:waypoint x="620" y="470"/>
+        <omgdi:waypoint x="668" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_good__e_good" bpmnElement="Flow_g_good__e_good">
+        <omgdi:waypoint x="718" y="470"/>
+        <omgdi:waypoint x="786" y="470"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="724" y="452" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_good__e_bad" bpmnElement="Flow_g_good__e_bad">
+        <omgdi:waypoint x="693" y="495"/>
+        <omgdi:waypoint x="693" y="552"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="699" y="499" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_P_FEA__start" bpmnElement="Msg_P_FEA__start">
+        <omgdi:waypoint x="168" y="90"/>
+        <omgdi:waypoint x="168" y="187"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_P_ADM__start2" bpmnElement="Msg_P_ADM__start2">
+        <omgdi:waypoint x="168" y="660"/>
+        <omgdi:waypoint x="168" y="488"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_e_bad__P_ADM" bpmnElement="Msg_e_bad__P_ADM">
+        <omgdi:waypoint x="693" y="588"/>
+        <omgdi:waypoint x="693" y="660"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_e_no__P_ADM" bpmnElement="Msg_e_no__P_ADM">
+        <omgdi:waypoint x="1755" y="588"/>
+        <omgdi:waypoint x="1755" y="660"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_e_ok__P_CLA" bpmnElement="Msg_e_ok__P_CLA">
+        <omgdi:waypoint x="1871" y="488"/>
+        <omgdi:waypoint x="1871" y="660"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_DOA_store__memory" bpmnElement="DOA_store__memory">
+        <omgdi:waypoint x="294" y="245"/>
+        <omgdi:waypoint x="294" y="285"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_DIA_memory__add" bpmnElement="DIA_memory__add">
+        <omgdi:waypoint x="294" y="335"/>
+        <omgdi:waypoint x="294" y="382"/>
+        <omgdi:waypoint x="836" y="382"/>
+        <omgdi:waypoint x="836" y="353"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

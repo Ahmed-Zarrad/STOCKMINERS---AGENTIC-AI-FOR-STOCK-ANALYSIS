@@ -1,0 +1,446 @@
+<mxfile host="app.diagrams.net" agent="StockMiners build scripts" version="24.7.17" type="device">
+    <diagram id="landscape_asis" name="Landscape AS-IS">
+      <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1260" pageHeight="652" math="0" shadow="0">
+        <root>
+          <mxCell id="0"/>
+          <mxCell id="1" parent="0"/>
+          <mxCell id="t" value="Process landscape, AS-IS: seven processes" style="whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;fontSize=18;fontColor=#14213D;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="36" y="10" width="1100" height="26" as="geometry"/>
+          </mxCell>
+          <mxCell id="t2" value="Numbers on the arrows are cardinalities: 500:1 means that 500 sessions go with one group of learning sets. A session is one stock on one trading day." style="whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;fontSize=11;fontColor=#5A6478;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="36" y="36" width="1200" height="20" as="geometry"/>
+          </mxCell>
+          <mxCell id="CFG" value="" style="whiteSpace=wrap;html=1;rounded=1;arcSize=36;fillColor=none;strokeColor=#5B43A8;fontSize=12;fontColor=#14213D;fontStyle=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;dashed=1;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="44" y="72" width="158" height="108" as="geometry"/>
+          </mxCell>
+          <mxCell id="CFG_0" value="CONFIGURE THE SEVEN SYSTEMS" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="58" y="108" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="PRE" value="" style="whiteSpace=wrap;html=1;rounded=1;arcSize=36;fillColor=none;strokeColor=#5B43A8;fontSize=13;fontColor=#14213D;fontStyle=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;dashed=1;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="274" y="72" width="542" height="108" as="geometry"/>
+          </mxCell>
+          <mxCell id="PRE_0" value="RECEIVE RECORD" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#FFFFFF;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="288" y="108" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="PRE_1" value="CREATE RAW SESSION" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#FFFFFF;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="480" y="108" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="PRE_2" value="PREPARE SESSION" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#FFFFFF;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="672" y="108" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="GEN" value="" style="whiteSpace=wrap;html=1;rounded=1;arcSize=36;fillColor=none;strokeColor=#5B43A8;fontSize=13;fontColor=#14213D;fontStyle=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;dashed=1;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="888" y="72" width="350" height="108" as="geometry"/>
+          </mxCell>
+          <mxCell id="GEN_again" value="↺" style="whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;fontSize=18;fontColor=#C46A00;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="1204" y="76" width="30" height="24" as="geometry"/>
+          </mxCell>
+          <mxCell id="GEN_0" value="CHECK BALANCING AND COVERAGE" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="902" y="108" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="GEN_1" value="GENERATE LEARNING SETS" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#FFFFFF;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="1094" y="108" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEV" value="" style="whiteSpace=wrap;html=1;rounded=1;arcSize=36;fillColor=none;strokeColor=#5B43A8;fontSize=13;fontColor=#14213D;fontStyle=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;dashed=1;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="44" y="258" width="542" height="108" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEV_again" value="↺" style="whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;fontSize=18;fontColor=#C46A00;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="552" y="262" width="30" height="24" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEV_0" value="TRAIN CLASSIFIER" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="58" y="294" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEV_1" value="VALIDATE CLASSIFIER" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="250" y="294" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEV_2" value="TEST CLASSIFIER" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="442" y="294" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="CLA" value="" style="whiteSpace=wrap;html=1;rounded=1;arcSize=36;fillColor=none;strokeColor=#5B43A8;fontSize=13;fontColor=#14213D;fontStyle=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;dashed=1;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="658" y="258" width="158" height="108" as="geometry"/>
+          </mxCell>
+          <mxCell id="CLA_0" value="CLASSIFY SESSION" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#FFFFFF;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="672" y="294" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="EVA" value="" style="whiteSpace=wrap;html=1;rounded=1;arcSize=36;fillColor=none;strokeColor=#5B43A8;fontSize=13;fontColor=#14213D;fontStyle=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;dashed=1;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="888" y="258" width="350" height="108" as="geometry"/>
+          </mxCell>
+          <mxCell id="EVA_again" value="↺" style="whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;fontSize=18;fontColor=#C46A00;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="1204" y="262" width="30" height="24" as="geometry"/>
+          </mxCell>
+          <mxCell id="EVA_0" value="COMPARE LABELS AND DECISIONS" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#FFFFFF;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="902" y="294" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="EVA_1" value="EVALUATE CLASSIFIER" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="1094" y="294" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEC" value="" style="whiteSpace=wrap;html=1;rounded=1;arcSize=36;fillColor=none;strokeColor=#5B43A8;fontSize=13;fontColor=#14213D;fontStyle=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;dashed=1;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="312" y="444" width="926" height="108" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEC_0" value="ANALYZE COMPANY PERFORMANCE" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="326" y="480" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEC_1" value="ANALYZE MARKET SENTIMENT" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="518" y="480" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEC_2" value="ANALYZE TECHNICAL INDICATORS" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="710" y="480" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEC_3" value="CHECK RISK" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="902" y="480" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEC_4" value="DECIDE INVESTMENT" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="1094" y="480" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="x4l" value="1:1  production and evaluation" style="whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;fontSize=11;fontColor=#5B43A8;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="741" y="224" width="250" height="18" as="geometry"/>
+          </mxCell>
+          <mxCell id="dv" value="development" style="whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;fontSize=11;fontColor=#5A6478;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="812" y="86" width="80" height="16" as="geometry"/>
+          </mxCell>
+          <mxCell id="l1" value="" style="whiteSpace=wrap;html=1;rounded=1;arcSize=9;fillColor=#F0ECFA;strokeColor=#14213D;fontSize=12;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="44" y="458" width="22" height="16" as="geometry"/>
+          </mxCell>
+          <mxCell id="l1t" value="contains human tasks" style="whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;fontSize=11;fontColor=#5A6478;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="68" y="454" width="230" height="24" as="geometry"/>
+          </mxCell>
+          <mxCell id="l2" value="" style="whiteSpace=wrap;html=1;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#14213D;fontSize=12;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="44" y="484" width="22" height="16" as="geometry"/>
+          </mxCell>
+          <mxCell id="l2t" value="automatic" style="whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;fontSize=11;fontColor=#5A6478;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="68" y="480" width="230" height="24" as="geometry"/>
+          </mxCell>
+          <mxCell id="l3" value="↺" style="whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;fontSize=18;fontColor=#C46A00;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="44" y="505" width="22" height="24" as="geometry"/>
+          </mxCell>
+          <mxCell id="l3t" value="can ask for a new configuration" style="whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;fontSize=11;fontColor=#5A6478;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="68" y="502" width="230" height="32" as="geometry"/>
+          </mxCell>
+          <mxCell id="note" value="A new configuration is needed when the classes are not balanced (4 checks out of 5), the coverage is not satisfied (2 out of 3), the test is not passed (1 out of 100) or the classifier in use is no longer good (1 evaluation out of 7). In the development phase a session has a fourth record, the past decision of the professional. Phase changes after a deployment happen by themselves." style="whiteSpace=wrap;html=1;rounded=1;arcSize=15;fillColor=#FFF7D6;strokeColor=#B08900;fontSize=11;fontColor=#14213D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="44" y="572" width="1194" height="64" as="geometry"/>
+          </mxCell>
+          <mxCell id="PRE_e1" value="3:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="PRE_0" target="PRE_1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="418" y="137" as="sourcePoint"/>
+              <mxPoint x="480" y="137" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="PRE_e2" value="1:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="PRE_1" target="PRE_2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="610" y="137" as="sourcePoint"/>
+              <mxPoint x="672" y="137" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="GEN_e1" value="1:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="GEN_0" target="GEN_1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1032" y="137" as="sourcePoint"/>
+              <mxPoint x="1094" y="137" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="DEV_e1" value="N:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEV_0" target="DEV_1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="188" y="323" as="sourcePoint"/>
+              <mxPoint x="250" y="323" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="DEV_e2" value="1:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEV_1" target="DEV_2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="380" y="323" as="sourcePoint"/>
+              <mxPoint x="442" y="323" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="EVA_e1" value="1:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="EVA_0" target="EVA_1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1032" y="323" as="sourcePoint"/>
+              <mxPoint x="1094" y="323" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="DEC_e1" value="1:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEC_0" target="DEC_1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="456" y="509" as="sourcePoint"/>
+              <mxPoint x="518" y="509" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="DEC_e2" value="1:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEC_1" target="DEC_2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="648" y="509" as="sourcePoint"/>
+              <mxPoint x="710" y="509" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="DEC_e3" value="1:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEC_2" target="DEC_3">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="840" y="509" as="sourcePoint"/>
+              <mxPoint x="902" y="509" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="DEC_e4" value="1:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEC_3" target="DEC_4">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1032" y="509" as="sourcePoint"/>
+              <mxPoint x="1094" y="509" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x1" value="1:N" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="CFG_0" target="PRE_0">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="188" y="137" as="sourcePoint"/>
+              <mxPoint x="288" y="137" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x2" value="500:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="PRE_2" target="GEN_0">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="802" y="137" as="sourcePoint"/>
+              <mxPoint x="902" y="137" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x3" value="1:N" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="GEN_1" target="DEV_0">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1159" y="166" as="sourcePoint"/>
+              <mxPoint x="123" y="294" as="targetPoint"/>
+              <Array as="points"><mxPoint x="1159" y="218"/><mxPoint x="123" y="218"/></Array>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x4" value="" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="PRE_2" target="CLA_0">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="737" y="166" as="sourcePoint"/>
+              <mxPoint x="737" y="294" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x5" value="1:5,050" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEV_2" target="CLA_0">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="572" y="323" as="sourcePoint"/>
+              <mxPoint x="672" y="323" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x6" value="1:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="CLA_0" target="DEC_0">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="737" y="352" as="sourcePoint"/>
+              <mxPoint x="391" y="480" as="targetPoint"/>
+              <Array as="points"><mxPoint x="737" y="404"/><mxPoint x="391" y="404"/></Array>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x7" value="50:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="CLA_0" target="EVA_0">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="802" y="323" as="sourcePoint"/>
+              <mxPoint x="902" y="323" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x8" value="50:1  evaluation" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEC_4" target="EVA_0">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1159" y="480" as="sourcePoint"/>
+              <mxPoint x="967" y="352" as="targetPoint"/>
+              <Array as="points"><mxPoint x="1159" y="404"/><mxPoint x="967" y="404"/></Array>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="CFG_title" value="CONFIGURE SYSTEMS" style="text;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=none;fontSize=12;fontStyle=1;fontColor=#14213D;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="50" y="76" width="148" height="20" as="geometry"/>
+          </mxCell>
+          <mxCell id="PRE_title" value="PREPARE SESSION" style="text;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=none;fontSize=13;fontStyle=1;fontColor=#14213D;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="280" y="76" width="139" height="20" as="geometry"/>
+          </mxCell>
+          <mxCell id="GEN_title" value="GENERATE LEARNING SETS" style="text;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=none;fontSize=13;fontStyle=1;fontColor=#14213D;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="894" y="76" width="198" height="20" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEV_title" value="DEVELOP CLASSIFIER" style="text;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=none;fontSize=13;fontStyle=1;fontColor=#14213D;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="50" y="262" width="157" height="20" as="geometry"/>
+          </mxCell>
+          <mxCell id="CLA_title" value="CLASSIFY SESSION" style="text;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=none;fontSize=13;fontStyle=1;fontColor=#14213D;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="664" y="262" width="140" height="20" as="geometry"/>
+          </mxCell>
+          <mxCell id="EVA_title" value="EVALUATE CLASSIFIER PERFORMANCE" style="text;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=none;fontSize=13;fontStyle=1;fontColor=#14213D;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="894" y="262" width="275" height="20" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEC_title" value="DECIDE INVESTMENT" style="text;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=none;fontSize=13;fontStyle=1;fontColor=#14213D;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="318" y="448" width="152" height="20" as="geometry"/>
+          </mxCell>
+        </root>
+      </mxGraphModel>
+    </diagram>
+    <diagram id="landscape_tobe" name="Landscape TO-BE">
+      <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1260" pageHeight="594" math="0" shadow="0">
+        <root>
+          <mxCell id="0"/>
+          <mxCell id="1" parent="0"/>
+          <mxCell id="t" value="Process landscape, TO-BE: the four processes of the agentic system" style="whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;fontSize=18;fontColor=#14213D;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="36" y="10" width="1100" height="26" as="geometry"/>
+          </mxCell>
+          <mxCell id="t2" value="Same names and colours as in the presentation. The two activities of the Investment Professional have a thick border." style="whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;fontSize=11;fontColor=#5A6478;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="36" y="36" width="1200" height="20" as="geometry"/>
+          </mxCell>
+          <mxCell id="SET" value="" style="whiteSpace=wrap;html=1;rounded=1;arcSize=36;fillColor=none;strokeColor=#5B43A8;fontSize=13;fontColor=#14213D;fontStyle=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;dashed=1;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="44" y="72" width="350" height="200" as="geometry"/>
+          </mxCell>
+          <mxCell id="SET_0" value="SUGGEST PREFERENCES AND STOCKS" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#5B43A8;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="58" y="154" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="SET_1" value="SET PREFERENCES" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#FFFFFF;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=3;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="250" y="154" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="ANA" value="" style="whiteSpace=wrap;html=1;rounded=1;arcSize=36;fillColor=none;strokeColor=#5B43A8;fontSize=13;fontColor=#14213D;fontStyle=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;dashed=1;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="466" y="72" width="542" height="200" as="geometry"/>
+          </mxCell>
+          <mxCell id="ANA_0" value="GET STOCK API DATA" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#5B43A8;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="480" y="154" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="ANA_2" value="VALIDATE AND COMBINE 12 FEATURES" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#EAF0FC;strokeColor=#2B58A5;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="864" y="154" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="AG0" value="COMPANY PERFORMANCE AGENT" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#E7F4EC;strokeColor=#2C8754;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="661" y="109" width="152" height="42" as="geometry"/>
+          </mxCell>
+          <mxCell id="AG1" value="MARKET SENTIMENT AGENT" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#E7F4EC;strokeColor=#2C8754;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="661" y="162" width="152" height="42" as="geometry"/>
+          </mxCell>
+          <mxCell id="AG2" value="TECHNICAL ANALYSIS AGENT" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#E7F4EC;strokeColor=#2C8754;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="661" y="215" width="152" height="42" as="geometry"/>
+          </mxCell>
+          <mxCell id="TRA" value="" style="whiteSpace=wrap;html=1;rounded=1;arcSize=36;fillColor=none;strokeColor=#5B43A8;fontSize=13;fontColor=#14213D;fontStyle=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;dashed=1;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="44" y="372" width="350" height="108" as="geometry"/>
+          </mxCell>
+          <mxCell id="TRA_0" value="TRAINING MODULE" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#EAF0FC;strokeColor=#2B58A5;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="58" y="408" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="TRA_1" value="MODEL EVALUATION" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#EAF0FC;strokeColor=#2B58A5;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="250" y="408" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEC" value="" style="whiteSpace=wrap;html=1;rounded=1;arcSize=36;fillColor=none;strokeColor=#5B43A8;fontSize=13;fontColor=#14213D;fontStyle=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;dashed=1;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="466" y="372" width="734" height="108" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEC_0" value="PREDICT BUY, HOLD, SELL PROBABILITIES" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#FCEDED;strokeColor=#BF4343;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="480" y="408" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEC_1" value="CHECK RISK AND PROPOSE" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#FFF0DC;strokeColor=#C46A00;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="672" y="408" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEC_2" value="EXPLAIN RESULTS" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#F0ECFA;strokeColor=#5B43A8;fontSize=11;fontColor=#14213D;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="864" y="408" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEC_3" value="APPROVE PROPOSAL OR ASK QUESTION" style="whiteSpace=wrap;html=1;rounded=1;arcSize=24;fillColor=#FFFFFF;strokeColor=#14213D;fontSize=11;fontColor=#14213D;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=3;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="1056" y="408" width="130" height="58" as="geometry"/>
+          </mxCell>
+          <mxCell id="note" value="Dashed arrow: the pipeline asks for new preferences only when no model is approved, or when the model in use is no longer good. The data come from the Stock API, and the Memory Unit keeps preferences, sessions and decisions. An approved model serves 5,000 production and 50 evaluation sessions." style="whiteSpace=wrap;html=1;rounded=1;arcSize=15;fillColor=#FFF7D6;strokeColor=#B08900;fontSize=11;fontColor=#14213D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="44" y="528" width="1194" height="52" as="geometry"/>
+          </mxCell>
+          <mxCell id="SET_e1" value="1:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="SET_0" target="SET_1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="188" y="183" as="sourcePoint"/>
+              <mxPoint x="250" y="183" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="ag_a0" value="" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ANA_0" target="AG0">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="610" y="183" as="sourcePoint"/>
+              <mxPoint x="661" y="130" as="targetPoint"/>
+              <Array as="points"><mxPoint x="634" y="183"/><mxPoint x="634" y="130"/></Array>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="ag_b0" value="" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="AG0" target="ANA_2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="813" y="130" as="sourcePoint"/>
+              <mxPoint x="864" y="183" as="targetPoint"/>
+              <Array as="points"><mxPoint x="840" y="130"/><mxPoint x="840" y="183"/></Array>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="ag_a1" value="" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ANA_0" target="AG1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="610" y="183" as="sourcePoint"/>
+              <mxPoint x="661" y="183" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="ag_b1" value="" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="AG1" target="ANA_2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="813" y="183" as="sourcePoint"/>
+              <mxPoint x="864" y="183" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="ag_a2" value="" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ANA_0" target="AG2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="610" y="183" as="sourcePoint"/>
+              <mxPoint x="661" y="236" as="targetPoint"/>
+              <Array as="points"><mxPoint x="634" y="183"/><mxPoint x="634" y="236"/></Array>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="ag_b2" value="" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="AG2" target="ANA_2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="813" y="236" as="sourcePoint"/>
+              <mxPoint x="864" y="183" as="targetPoint"/>
+              <Array as="points"><mxPoint x="840" y="236"/><mxPoint x="840" y="183"/></Array>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="TRA_e1" value="N:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="TRA_0" target="TRA_1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="188" y="437" as="sourcePoint"/>
+              <mxPoint x="250" y="437" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="DEC_e1" value="1:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEC_0" target="DEC_1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="610" y="437" as="sourcePoint"/>
+              <mxPoint x="672" y="437" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="DEC_e2" value="1:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEC_1" target="DEC_2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="802" y="437" as="sourcePoint"/>
+              <mxPoint x="864" y="437" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="DEC_e3" value="1:1" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEC_2" target="DEC_3">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="994" y="437" as="sourcePoint"/>
+              <mxPoint x="1056" y="437" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x1" value="1:N" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="SET_1" target="ANA_0">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="380" y="183" as="sourcePoint"/>
+              <mxPoint x="480" y="183" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x2" value="500:1  development" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ANA_2" target="TRA_0">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="899" y="212" as="sourcePoint"/>
+              <mxPoint x="123" y="408" as="targetPoint"/>
+              <Array as="points"><mxPoint x="899" y="304"/><mxPoint x="123" y="304"/></Array>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x3" value="1:1  production and evaluation" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ANA_2" target="DEC_0">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="959" y="212" as="sourcePoint"/>
+              <mxPoint x="545" y="408" as="targetPoint"/>
+              <Array as="points"><mxPoint x="959" y="338"/><mxPoint x="545" y="338"/></Array>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x4" value="1:5,050" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="TRA_1" target="DEC_0">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="380" y="437" as="sourcePoint"/>
+              <mxPoint x="480" y="437" as="targetPoint"/>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x5" value="50:1  evaluation (expert labels)" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEC_3" target="TRA_1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1121" y="466" as="sourcePoint"/>
+              <mxPoint x="315" y="466" as="targetPoint"/>
+              <Array as="points"><mxPoint x="1121" y="504"/><mxPoint x="315" y="504"/></Array>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="x6" value="" style="edgeStyle=none;rounded=0;html=1;fontSize=11;strokeColor=#14213D;fontColor=#14213D;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1" source="TRA" target="SET">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="44" y="437" as="sourcePoint"/>
+              <mxPoint x="44" y="183" as="targetPoint"/>
+              <Array as="points"><mxPoint x="22" y="437"/><mxPoint x="22" y="183"/></Array>
+            </mxGeometry>
+          </mxCell>
+          <mxCell id="SET_title" value="SET PREFERENCES" style="text;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=none;fontSize=13;fontStyle=1;fontColor=#14213D;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="50" y="76" width="142" height="20" as="geometry"/>
+          </mxCell>
+          <mxCell id="ANA_title" value="ANALYZE STOCK" style="text;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=none;fontSize=13;fontStyle=1;fontColor=#14213D;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="472" y="76" width="122" height="20" as="geometry"/>
+          </mxCell>
+          <mxCell id="TRA_title" value="TRAIN MODEL" style="text;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=none;fontSize=13;fontStyle=1;fontColor=#14213D;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="50" y="376" width="102" height="20" as="geometry"/>
+          </mxCell>
+          <mxCell id="DEC_title" value="DECIDE INVESTMENT" style="text;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=none;fontSize=13;fontStyle=1;fontColor=#14213D;fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="472" y="376" width="152" height="20" as="geometry"/>
+          </mxCell>
+        </root>
+      </mxGraphModel>
+    </diagram>
+</mxfile>

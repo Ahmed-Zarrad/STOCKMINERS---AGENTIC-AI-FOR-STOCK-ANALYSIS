@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml>
+ <net id="net1" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+  <name><text>Inductive Miner of 5.1 LOG_PM</text></name>
+  <page id="page1">
+   <place id="source"><name><text>source</text></name><initialMarking><text>1</text></initialMarking></place>
+   <place id="p1"><name><text>p1</text></name></place>
+   <place id="p2"><name><text>p2</text></name></place>
+   <place id="p3"><name><text>p3</text></name></place>
+   <place id="p4"><name><text>p4</text></name></place>
+   <place id="p5"><name><text>p5</text></name></place>
+   <place id="p6"><name><text>p6</text></name></place>
+   <place id="p7"><name><text>p7</text></name></place>
+   <place id="p8"><name><text>p8</text></name></place>
+   <place id="p9"><name><text>p9</text></name></place>
+   <place id="p10"><name><text>p10</text></name></place>
+   <place id="p11"><name><text>p11</text></name></place>
+   <place id="p12"><name><text>p12</text></name></place>
+   <place id="p13"><name><text>p13</text></name></place>
+   <place id="p14"><name><text>p14</text></name></place>
+   <place id="p15"><name><text>p15</text></name></place>
+   <place id="p16"><name><text>p16</text></name></place>
+   <place id="p17"><name><text>p17</text></name></place>
+   <place id="p18"><name><text>p18</text></name></place>
+   <place id="p19"><name><text>p19</text></name></place>
+   <place id="p20"><name><text>p20</text></name></place>
+   <place id="p21"><name><text>p21</text></name></place>
+   <place id="p22"><name><text>p22</text></name></place>
+   <place id="p23"><name><text>p23</text></name></place>
+   <place id="p24"><name><text>p24</text></name></place>
+   <place id="p25"><name><text>p25</text></name></place>
+   <place id="p26"><name><text>p26</text></name></place>
+   <place id="p27"><name><text>p27</text></name></place>
+   <place id="p28"><name><text>p28</text></name></place>
+   <place id="p29"><name><text>p29</text></name></place>
+   <place id="p30"><name><text>p30</text></name></place>
+   <place id="p31"><name><text>p31</text></name></place>
+   <place id="p32"><name><text>p32</text></name></place>
+   <place id="p33"><name><text>p33</text></name></place>
+   <place id="p34"><name><text>p34</text></name></place>
+   <place id="p35"><name><text>p35</text></name></place>
+   <place id="p36"><name><text>p36</text></name></place>
+   <place id="p37"><name><text>p37</text></name></place>
+   <place id="p38"><name><text>p38</text></name></place>
+   <place id="p39"><name><text>p39</text></name></place>
+   <place id="p40"><name><text>p40</text></name></place>
+   <place id="p41"><name><text>p41</text></name></place>
+   <place id="p42"><name><text>p42</text></name></place>
+   <place id="p43"><name><text>p43</text></name></place>
+   <place id="p44"><name><text>p44</text></name></place>
+   <place id="p45"><name><text>p45</text></name></place>
+   <place id="p46"><name><text>p46</text></name></place>
+   <place id="sink"><name><text>sink</text></name></place>
+   <transition id="t1"><name><text>START</text></name></transition>
+   <transition id="t2"><name><text>tau 2</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t2"/></transition>
+   <transition id="t3"><name><text>tau 3</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t3"/></transition>
+   <transition id="t4"><name><text>tau 4</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t4"/></transition>
+   <transition id="t5"><name><text>tau 5</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t5"/></transition>
+   <transition id="t6"><name><text>tau 6</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t6"/></transition>
+   <transition id="t7"><name><text>tau 7</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t7"/></transition>
+   <transition id="t8"><name><text>tau 8</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t8"/></transition>
+   <transition id="t9"><name><text>tau 9</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t9"/></transition>
+   <transition id="t10"><name><text>tau 10</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t10"/></transition>
+   <transition id="t11"><name><text>tau 11</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t11"/></transition>
+   <transition id="t12"><name><text>tau 12</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t12"/></transition>
+   <transition id="t13"><name><text>tau 13</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t13"/></transition>
+   <transition id="t14"><name><text>DATA ANALYST: CHECK DATA BALANCING</text></name></transition>
+   <transition id="t15"><name><text>tau 15</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t15"/></transition>
+   <transition id="t16"><name><text>tau 16</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t16"/></transition>
+   <transition id="t17"><name><text>tau 17</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t17"/></transition>
+   <transition id="t18"><name><text>tau 18</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t18"/></transition>
+   <transition id="t19"><name><text>DATA ANALYST: CHECK COVERAGE</text></name></transition>
+   <transition id="t20"><name><text>INVESTMENT PROFESSIONAL: ANALYZE COMPANY PERFORMANCE</text></name></transition>
+   <transition id="t21"><name><text>INVESTMENT PROFESSIONAL: ANALYZE MARKET SENTIMENT</text></name></transition>
+   <transition id="t22"><name><text>INVESTMENT PROFESSIONAL: ANALYZE TECHNICAL INDICATORS</text></name></transition>
+   <transition id="t23"><name><text>INVESTMENT PROFESSIONAL: CHECK RISK</text></name></transition>
+   <transition id="t24"><name><text>INVESTMENT PROFESSIONAL: DECIDE INVESTMENT</text></name></transition>
+   <transition id="t25"><name><text>tau 25</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t25"/></transition>
+   <transition id="t26"><name><text>tau 26</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t26"/></transition>
+   <transition id="t27"><name><text>tau 27</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t27"/></transition>
+   <transition id="t28"><name><text>tau 28</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t28"/></transition>
+   <transition id="t29"><name><text>DATA ANALYST: EVALUATE CLASSIFIER</text></name></transition>
+   <transition id="t30"><name><text>tau 30</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t30"/></transition>
+   <transition id="t31"><name><text>tau 31</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t31"/></transition>
+   <transition id="t32"><name><text>tau 32</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t32"/></transition>
+   <transition id="t33"><name><text>tau 33</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t33"/></transition>
+   <transition id="t34"><name><text>tau 34</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t34"/></transition>
+   <transition id="t35"><name><text>tau 35</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t35"/></transition>
+   <transition id="t36"><name><text>DATA ADMINISTRATOR: CONFIGURE INGESTION SYSTEM</text></name></transition>
+   <transition id="t37"><name><text>DATA ADMINISTRATOR: CONFIGURE PREPARATION SYSTEM</text></name></transition>
+   <transition id="t38"><name><text>DATA ANALYST: CONFIGURE SEGREGATION SYSTEM</text></name></transition>
+   <transition id="t39"><name><text>DATA SCIENTIST: CONFIGURE DEVELOPMENT SYSTEM</text></name></transition>
+   <transition id="t40"><name><text>DATA ADMINISTRATOR: CONFIGURE CLASSIFICATION SYSTEM</text></name></transition>
+   <transition id="t41"><name><text>DATA ANALYST: CONFIGURE EVALUATION SYSTEM</text></name></transition>
+   <transition id="t42"><name><text>INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS</text></name></transition>
+   <transition id="t43"><name><text>tau 43</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t43"/></transition>
+   <transition id="t44"><name><text>tau 44</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t44"/></transition>
+   <transition id="t45"><name><text>tau 45</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t45"/></transition>
+   <transition id="t46"><name><text>tau 46</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t46"/></transition>
+   <transition id="t47"><name><text>DATA SCIENTIST: SET #ITERATIONS</text></name></transition>
+   <transition id="t48"><name><text>DATA SCIENTIST: CHECK LEARNING PLOT</text></name></transition>
+   <transition id="t49"><name><text>tau 49</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t49"/></transition>
+   <transition id="t50"><name><text>tau 50</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t50"/></transition>
+   <transition id="t51"><name><text>DATA SCIENTIST: CHECK VALIDATION RESULTS</text></name></transition>
+   <transition id="t52"><name><text>tau 52</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t52"/></transition>
+   <transition id="t53"><name><text>tau 53</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t53"/></transition>
+   <transition id="t54"><name><text>DATA SCIENTIST: CHECK TEST RESULTS</text></name></transition>
+   <transition id="t55"><name><text>tau 55</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t55"/></transition>
+   <transition id="t56"><name><text>tau 56</text></name><toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="t56"/></transition>
+   <transition id="t57"><name><text>END</text></name></transition>
+   <arc id="a1" source="source" target="t1"><inscription><text>1</text></inscription></arc>
+   <arc id="a2" source="t1" target="p45"><inscription><text>1</text></inscription></arc>
+   <arc id="a3" source="p45" target="t2"><inscription><text>1</text></inscription></arc>
+   <arc id="a4" source="t2" target="p1"><inscription><text>1</text></inscription></arc>
+   <arc id="a5" source="p45" target="t3"><inscription><text>1</text></inscription></arc>
+   <arc id="a6" source="t3" target="p43"><inscription><text>1</text></inscription></arc>
+   <arc id="a7" source="p1" target="t4"><inscription><text>1</text></inscription></arc>
+   <arc id="a8" source="t4" target="p46"><inscription><text>1</text></inscription></arc>
+   <arc id="a9" source="p44" target="t5"><inscription><text>1</text></inscription></arc>
+   <arc id="a10" source="t5" target="p46"><inscription><text>1</text></inscription></arc>
+   <arc id="a11" source="p42" target="t6"><inscription><text>1</text></inscription></arc>
+   <arc id="a12" source="t6" target="p40"><inscription><text>1</text></inscription></arc>
+   <arc id="a13" source="p43" target="t7"><inscription><text>1</text></inscription></arc>
+   <arc id="a14" source="t7" target="p40"><inscription><text>1</text></inscription></arc>
+   <arc id="a15" source="p40" target="t8"><inscription><text>1</text></inscription></arc>
+   <arc id="a16" source="t8" target="p2"><inscription><text>1</text></inscription></arc>
+   <arc id="a17" source="p40" target="t9"><inscription><text>1</text></inscription></arc>
+   <arc id="a18" source="t9" target="p7"><inscription><text>1</text></inscription></arc>
+   <arc id="a19" source="p40" target="t10"><inscription><text>1</text></inscription></arc>
+   <arc id="a20" source="t10" target="p17"><inscription><text>1</text></inscription></arc>
+   <arc id="a21" source="p2" target="t11"><inscription><text>1</text></inscription></arc>
+   <arc id="a22" source="t11" target="p39"><inscription><text>1</text></inscription></arc>
+   <arc id="a23" source="p8" target="t12"><inscription><text>1</text></inscription></arc>
+   <arc id="a24" source="t12" target="p39"><inscription><text>1</text></inscription></arc>
+   <arc id="a25" source="p18" target="t13"><inscription><text>1</text></inscription></arc>
+   <arc id="a26" source="t13" target="p39"><inscription><text>1</text></inscription></arc>
+   <arc id="a27" source="p7" target="t14"><inscription><text>1</text></inscription></arc>
+   <arc id="a28" source="t14" target="p6"><inscription><text>1</text></inscription></arc>
+   <arc id="a29" source="p6" target="t15"><inscription><text>1</text></inscription></arc>
+   <arc id="a30" source="t15" target="p3"><inscription><text>1</text></inscription></arc>
+   <arc id="a31" source="p6" target="t16"><inscription><text>1</text></inscription></arc>
+   <arc id="a32" source="t16" target="p4"><inscription><text>1</text></inscription></arc>
+   <arc id="a33" source="p3" target="t17"><inscription><text>1</text></inscription></arc>
+   <arc id="a34" source="t17" target="p8"><inscription><text>1</text></inscription></arc>
+   <arc id="a35" source="p5" target="t18"><inscription><text>1</text></inscription></arc>
+   <arc id="a36" source="t18" target="p8"><inscription><text>1</text></inscription></arc>
+   <arc id="a37" source="p4" target="t19"><inscription><text>1</text></inscription></arc>
+   <arc id="a38" source="t19" target="p5"><inscription><text>1</text></inscription></arc>
+   <arc id="a39" source="p17" target="t20"><inscription><text>1</text></inscription></arc>
+   <arc id="a40" source="t20" target="p9"><inscription><text>1</text></inscription></arc>
+   <arc id="a41" source="p9" target="t21"><inscription><text>1</text></inscription></arc>
+   <arc id="a42" source="t21" target="p10"><inscription><text>1</text></inscription></arc>
+   <arc id="a43" source="p10" target="t22"><inscription><text>1</text></inscription></arc>
+   <arc id="a44" source="t22" target="p11"><inscription><text>1</text></inscription></arc>
+   <arc id="a45" source="p11" target="t23"><inscription><text>1</text></inscription></arc>
+   <arc id="a46" source="t23" target="p12"><inscription><text>1</text></inscription></arc>
+   <arc id="a47" source="p12" target="t24"><inscription><text>1</text></inscription></arc>
+   <arc id="a48" source="t24" target="p16"><inscription><text>1</text></inscription></arc>
+   <arc id="a49" source="p16" target="t25"><inscription><text>1</text></inscription></arc>
+   <arc id="a50" source="t25" target="p13"><inscription><text>1</text></inscription></arc>
+   <arc id="a51" source="p16" target="t26"><inscription><text>1</text></inscription></arc>
+   <arc id="a52" source="t26" target="p14"><inscription><text>1</text></inscription></arc>
+   <arc id="a53" source="p13" target="t27"><inscription><text>1</text></inscription></arc>
+   <arc id="a54" source="t27" target="p18"><inscription><text>1</text></inscription></arc>
+   <arc id="a55" source="p15" target="t28"><inscription><text>1</text></inscription></arc>
+   <arc id="a56" source="t28" target="p18"><inscription><text>1</text></inscription></arc>
+   <arc id="a57" source="p14" target="t29"><inscription><text>1</text></inscription></arc>
+   <arc id="a58" source="t29" target="p15"><inscription><text>1</text></inscription></arc>
+   <arc id="a59" source="p39" target="t30"><inscription><text>1</text></inscription></arc>
+   <arc id="a60" source="t30" target="p19"><inscription><text>1</text></inscription></arc>
+   <arc id="a61" source="p39" target="t31"><inscription><text>1</text></inscription></arc>
+   <arc id="a62" source="t31" target="p26"><inscription><text>1</text></inscription></arc>
+   <arc id="a63" source="p39" target="t32"><inscription><text>1</text></inscription></arc>
+   <arc id="a64" source="t32" target="p37"><inscription><text>1</text></inscription></arc>
+   <arc id="a65" source="p19" target="t33"><inscription><text>1</text></inscription></arc>
+   <arc id="a66" source="t33" target="p41"><inscription><text>1</text></inscription></arc>
+   <arc id="a67" source="p27" target="t34"><inscription><text>1</text></inscription></arc>
+   <arc id="a68" source="t34" target="p41"><inscription><text>1</text></inscription></arc>
+   <arc id="a69" source="p38" target="t35"><inscription><text>1</text></inscription></arc>
+   <arc id="a70" source="t35" target="p41"><inscription><text>1</text></inscription></arc>
+   <arc id="a71" source="p26" target="t36"><inscription><text>1</text></inscription></arc>
+   <arc id="a72" source="t36" target="p20"><inscription><text>1</text></inscription></arc>
+   <arc id="a73" source="p20" target="t37"><inscription><text>1</text></inscription></arc>
+   <arc id="a74" source="t37" target="p21"><inscription><text>1</text></inscription></arc>
+   <arc id="a75" source="p21" target="t38"><inscription><text>1</text></inscription></arc>
+   <arc id="a76" source="t38" target="p22"><inscription><text>1</text></inscription></arc>
+   <arc id="a77" source="p22" target="t39"><inscription><text>1</text></inscription></arc>
+   <arc id="a78" source="t39" target="p23"><inscription><text>1</text></inscription></arc>
+   <arc id="a79" source="p23" target="t40"><inscription><text>1</text></inscription></arc>
+   <arc id="a80" source="t40" target="p24"><inscription><text>1</text></inscription></arc>
+   <arc id="a81" source="p24" target="t41"><inscription><text>1</text></inscription></arc>
+   <arc id="a82" source="t41" target="p25"><inscription><text>1</text></inscription></arc>
+   <arc id="a83" source="p25" target="t42"><inscription><text>1</text></inscription></arc>
+   <arc id="a84" source="t42" target="p27"><inscription><text>1</text></inscription></arc>
+   <arc id="a85" source="p35" target="t43"><inscription><text>1</text></inscription></arc>
+   <arc id="a86" source="t43" target="p33"><inscription><text>1</text></inscription></arc>
+   <arc id="a87" source="p37" target="t44"><inscription><text>1</text></inscription></arc>
+   <arc id="a88" source="t44" target="p33"><inscription><text>1</text></inscription></arc>
+   <arc id="a89" source="p31" target="t45"><inscription><text>1</text></inscription></arc>
+   <arc id="a90" source="t45" target="p29"><inscription><text>1</text></inscription></arc>
+   <arc id="a91" source="p33" target="t46"><inscription><text>1</text></inscription></arc>
+   <arc id="a92" source="t46" target="p29"><inscription><text>1</text></inscription></arc>
+   <arc id="a93" source="p29" target="t47"><inscription><text>1</text></inscription></arc>
+   <arc id="a94" source="t47" target="p28"><inscription><text>1</text></inscription></arc>
+   <arc id="a95" source="p28" target="t48"><inscription><text>1</text></inscription></arc>
+   <arc id="a96" source="t48" target="p30"><inscription><text>1</text></inscription></arc>
+   <arc id="a97" source="p30" target="t49"><inscription><text>1</text></inscription></arc>
+   <arc id="a98" source="t49" target="p31"><inscription><text>1</text></inscription></arc>
+   <arc id="a99" source="p30" target="t50"><inscription><text>1</text></inscription></arc>
+   <arc id="a100" source="t50" target="p32"><inscription><text>1</text></inscription></arc>
+   <arc id="a101" source="p32" target="t51"><inscription><text>1</text></inscription></arc>
+   <arc id="a102" source="t51" target="p34"><inscription><text>1</text></inscription></arc>
+   <arc id="a103" source="p34" target="t52"><inscription><text>1</text></inscription></arc>
+   <arc id="a104" source="t52" target="p35"><inscription><text>1</text></inscription></arc>
+   <arc id="a105" source="p34" target="t53"><inscription><text>1</text></inscription></arc>
+   <arc id="a106" source="t53" target="p36"><inscription><text>1</text></inscription></arc>
+   <arc id="a107" source="p36" target="t54"><inscription><text>1</text></inscription></arc>
+   <arc id="a108" source="t54" target="p38"><inscription><text>1</text></inscription></arc>
+   <arc id="a109" source="p41" target="t55"><inscription><text>1</text></inscription></arc>
+   <arc id="a110" source="t55" target="p42"><inscription><text>1</text></inscription></arc>
+   <arc id="a111" source="p41" target="t56"><inscription><text>1</text></inscription></arc>
+   <arc id="a112" source="t56" target="p44"><inscription><text>1</text></inscription></arc>
+   <arc id="a113" source="p46" target="t57"><inscription><text>1</text></inscription></arc>
+   <arc id="a114" source="t57" target="sink"><inscription><text>1</text></inscription></arc>
+  </page>
+  <finalmarkings><marking><place idref="sink"><text>1</text></place></marking></finalmarkings>
+ </net>
+</pnml>

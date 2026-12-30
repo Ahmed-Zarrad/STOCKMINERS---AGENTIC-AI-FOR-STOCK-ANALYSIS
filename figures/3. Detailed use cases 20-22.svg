@@ -1,0 +1,437 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1260 962" width="1260" height="962" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="blk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker>
+<marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#FFFFFF" stroke="#14213D"/></marker>
+<marker id="opn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#14213D"/></marker></defs>
+<rect x="0" y="0" width="1260" height="962" fill="#FFFFFF"/>
+<text x="28" y="28.6" font-size="16" fill="#14213D" text-anchor="start" font-weight="bold">Detailed use cases 20-22: ACTOR is the role in the title, cost = occurrence x level x salary</text>
+<rect x="20" y="48" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="28" y="66.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">20   INVESTMENT PROFESSIONAL: SET PREFERENCES</text>
+<text x="28" y="95.8" font-size="11" fill="#5A6478" text-anchor="start">Tell the Administrator Agent how you want to invest.</text>
+<rect x="20" y="110" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="110" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="123.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="448" y="110" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="494" y="110" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="556" y="110" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="20" y="130" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="56" y="130" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="143.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR opens the conversation with the Administrator Agent</text>
+<rect x="448" y="130" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="130" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="130" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">29.02</text>
+<rect x="20" y="149" width="36" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="168.5" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="56" y="149" width="392" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="162.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM shows the last preferences, the 20 stocks that the agent suggests and why</text>
+<text x="64" y="175.0" font-size="10" fill="#14213D" text-anchor="start">they fit</text>
+<rect x="448" y="149" width="46" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="168.5" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="149" width="62" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="168.5" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="149" width="58" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="168.5" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="181" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="194.0" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="56" y="181" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="194.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR reads why the stocks fit</text>
+<rect x="448" y="181" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="194.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="181" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="194.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="181" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="194.0" font-size="10" fill="#14213D" text-anchor="middle">87.06</text>
+<rect x="20" y="200" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="213.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="56" y="200" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="213.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR chooses each of the three sectors: in or out</text>
+<rect x="448" y="200" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="213.0" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="494" y="200" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="213.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 2</text>
+<rect x="556" y="200" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="213.0" font-size="10" fill="#14213D" text-anchor="middle">348.24</text>
+<rect x="20" y="219" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="232.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="56" y="219" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="232.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR chooses the horizon and the risk level</text>
+<rect x="448" y="219" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="232.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="494" y="219" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="232.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 3</text>
+<rect x="556" y="219" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="232.0" font-size="10" fill="#14213D" text-anchor="middle">348.24</text>
+<rect x="20" y="238" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="251.0" font-size="10" fill="#14213D" text-anchor="middle">6</text>
+<rect x="56" y="238" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="251.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR chooses the approach: technical or sentiment</text>
+<rect x="448" y="238" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="251.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="238" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="251.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 2</text>
+<rect x="556" y="238" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="251.0" font-size="10" fill="#14213D" text-anchor="middle">116.08</text>
+<rect x="20" y="257" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="270.0" font-size="10" fill="#14213D" text-anchor="middle">7</text>
+<rect x="56" y="257" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="270.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR sets the largest position and the largest accepted drawdown</text>
+<rect x="448" y="257" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="270.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="494" y="257" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="270.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="257" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="270.0" font-size="10" fill="#14213D" text-anchor="middle">174.12</text>
+<rect x="20" y="276" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="289.0" font-size="10" fill="#14213D" text-anchor="middle">8</text>
+<rect x="56" y="276" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="289.0" font-size="10" fill="#14213D" text-anchor="start">FOR EACH of the 20 stocks</text>
+<rect x="448" y="276" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="289.0" font-size="10" fill="#14213D" text-anchor="middle">20</text>
+<rect x="494" y="276" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="289.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="276" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="289.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="295" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="308.0" font-size="10" fill="#14213D" text-anchor="middle">8.1</text>
+<rect x="56" y="295" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="308.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR chooses whether to keep it or to replace it</text>
+<rect x="448" y="295" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="308.0" font-size="10" fill="#14213D" text-anchor="middle">20</text>
+<rect x="494" y="295" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="308.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 2</text>
+<rect x="556" y="295" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="308.0" font-size="10" fill="#14213D" text-anchor="middle">2,321.60</text>
+<rect x="20" y="314" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="327.0" font-size="10" fill="#14213D" text-anchor="middle">9</text>
+<rect x="56" y="314" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="327.0" font-size="10" fill="#14213D" text-anchor="start">IF a stock is replaced (one in ten)</text>
+<rect x="448" y="314" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="327.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="494" y="314" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="327.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="314" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="327.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="333" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="346.0" font-size="10" fill="#14213D" text-anchor="middle">9.1</text>
+<rect x="56" y="333" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="346.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR types the new symbol</text>
+<rect x="448" y="333" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="346.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="494" y="333" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="346.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="333" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="346.0" font-size="10" fill="#14213D" text-anchor="middle">174.12</text>
+<rect x="20" y="352" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="365.0" font-size="10" fill="#14213D" text-anchor="middle">10</text>
+<rect x="56" y="352" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="365.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM shows the summary of the chosen values</text>
+<rect x="448" y="352" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="365.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="352" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="365.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="352" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="365.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="371" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="384.0" font-size="10" fill="#14213D" text-anchor="middle">11</text>
+<rect x="56" y="371" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="384.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR reads its six values: sectors, horizon, risk, approach, position, drawdown</text>
+<rect x="448" y="371" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="384.0" font-size="10" fill="#14213D" text-anchor="middle">6</text>
+<rect x="494" y="371" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="384.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="371" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="384.0" font-size="10" fill="#14213D" text-anchor="middle">522.36</text>
+<rect x="20" y="390" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="403.0" font-size="10" fill="#14213D" text-anchor="middle">12</text>
+<rect x="56" y="390" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="403.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR presses CONFIRM</text>
+<rect x="448" y="390" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="403.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="390" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="403.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="390" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="403.0" font-size="10" fill="#14213D" text-anchor="middle">29.02</text>
+<rect x="20" y="409" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="422.0" font-size="10" fill="#14213D" text-anchor="middle">13</text>
+<rect x="56" y="409" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="422.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR closes the conversation</text>
+<rect x="448" y="409" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="422.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="409" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="422.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="409" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="422.0" font-size="10" fill="#14213D" text-anchor="middle">29.02</text>
+<rect x="20" y="428" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="428" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="442.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 29.02)</text>
+<rect x="448" y="428" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="428" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="428" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="442.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">4,178.88</text>
+<rect x="20" y="468" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="28" y="486.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">21   INVESTMENT PROFESSIONAL: APPROVE PROPOSAL</text>
+<text x="28" y="515.9" font-size="11" fill="#5A6478" text-anchor="start">Take the final decision, starting from an explained proposal.</text>
+<rect x="20" y="530" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="530" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="543.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="448" y="530" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="543.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="494" y="530" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="543.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="556" y="530" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="543.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="20" y="550" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="563.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="56" y="550" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="563.0" font-size="10" fill="#14213D" text-anchor="start">IF an answer has arrived</text>
+<rect x="448" y="550" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="563.0" font-size="10" fill="#14213D" text-anchor="middle">0.2</text>
+<rect x="494" y="550" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="563.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="550" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="563.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="569" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="582.0" font-size="10" fill="#14213D" text-anchor="middle">1.1</text>
+<rect x="56" y="569" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="582.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR reads it in the conversation</text>
+<rect x="448" y="569" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="582.0" font-size="10" fill="#14213D" text-anchor="middle">0.2</text>
+<rect x="494" y="569" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="582.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="569" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="582.0" font-size="10" fill="#14213D" text-anchor="middle">17.41</text>
+<rect x="20" y="588" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="601.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="56" y="588" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="601.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR opens the proposal</text>
+<rect x="448" y="588" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="601.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="588" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="601.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="588" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="601.0" font-size="10" fill="#14213D" text-anchor="middle">29.02</text>
+<rect x="20" y="607" width="36" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="626.5" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="56" y="607" width="392" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="620.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM shows the proposed action, its probability, the size of the position, the risk</text>
+<text x="64" y="633.0" font-size="10" fill="#14213D" text-anchor="start">check and the explanation</text>
+<rect x="448" y="607" width="46" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="626.5" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="607" width="62" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="626.5" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="607" width="58" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="626.5" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="639" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="652.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="56" y="639" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="652.0" font-size="10" fill="#14213D" text-anchor="start">IF the proposal is new</text>
+<rect x="448" y="639" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="652.0" font-size="10" fill="#14213D" text-anchor="middle">0.8</text>
+<rect x="494" y="639" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="652.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="639" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="652.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="658" width="36" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="677.5" font-size="10" fill="#14213D" text-anchor="middle">4.1</text>
+<rect x="56" y="658" width="392" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="671.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR reads the proposed action, its probability, the size of the position and the</text>
+<text x="76" y="684.0" font-size="10" fill="#14213D" text-anchor="start">result of the risk check</text>
+<rect x="448" y="658" width="46" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="677.5" font-size="10" fill="#14213D" text-anchor="middle">3.2</text>
+<rect x="494" y="658" width="62" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="677.5" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="658" width="58" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="677.5" font-size="10" fill="#14213D" text-anchor="middle">278.59</text>
+<rect x="20" y="690" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="703.0" font-size="10" fill="#14213D" text-anchor="middle">4.2</text>
+<rect x="56" y="690" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="703.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR reads the explanation of the company, sentiment and technical analysis</text>
+<rect x="448" y="690" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="703.0" font-size="10" fill="#14213D" text-anchor="middle">2.4</text>
+<rect x="494" y="690" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="703.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="690" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="703.0" font-size="10" fill="#14213D" text-anchor="middle">208.94</text>
+<rect x="20" y="709" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="722.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="56" y="709" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="722.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR judges whether to follow the proposal: company, sentiment, technical, risk</text>
+<rect x="448" y="709" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="722.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="709" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="722.0" font-size="10" fill="#14213D" text-anchor="middle">4 x 4</text>
+<rect x="556" y="709" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="722.0" font-size="10" fill="#14213D" text-anchor="middle">464.32</text>
+<rect x="20" y="728" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="741.0" font-size="10" fill="#14213D" text-anchor="middle">6</text>
+<rect x="56" y="728" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="741.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR chooses one of the four buttons</text>
+<rect x="448" y="728" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="741.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="728" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="741.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 4</text>
+<rect x="556" y="728" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="741.0" font-size="10" fill="#14213D" text-anchor="middle">232.16</text>
+<rect x="20" y="747" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="760.0" font-size="10" fill="#14213D" text-anchor="middle">7</text>
+<rect x="56" y="747" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="760.0" font-size="10" fill="#14213D" text-anchor="start">IF something is not clear</text>
+<rect x="448" y="747" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="760.0" font-size="10" fill="#14213D" text-anchor="middle">0.2</text>
+<rect x="494" y="747" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="760.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="747" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="760.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="766" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="779.0" font-size="10" fill="#14213D" text-anchor="middle">7.1</text>
+<rect x="56" y="766" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="779.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR presses ASK</text>
+<rect x="448" y="766" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="779.0" font-size="10" fill="#14213D" text-anchor="middle">0.2</text>
+<rect x="494" y="766" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="779.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="766" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="779.0" font-size="10" fill="#14213D" text-anchor="middle">5.80</text>
+<rect x="20" y="785" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="798.0" font-size="10" fill="#14213D" text-anchor="middle">8</text>
+<rect x="56" y="785" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="798.0" font-size="10" fill="#14213D" text-anchor="start">ELSE IF the proposal is good</text>
+<rect x="448" y="785" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="798.0" font-size="10" fill="#14213D" text-anchor="middle">0.64</text>
+<rect x="494" y="785" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="798.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="785" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="798.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="804" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="817.0" font-size="10" fill="#14213D" text-anchor="middle">8.1</text>
+<rect x="56" y="804" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="817.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR presses APPROVE</text>
+<rect x="448" y="804" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="817.0" font-size="10" fill="#14213D" text-anchor="middle">0.64</text>
+<rect x="494" y="804" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="817.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="804" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="817.0" font-size="10" fill="#14213D" text-anchor="middle">18.57</text>
+<rect x="20" y="823" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="836.0" font-size="10" fill="#14213D" text-anchor="middle">9</text>
+<rect x="56" y="823" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="836.0" font-size="10" fill="#14213D" text-anchor="start">ELSE</text>
+<rect x="448" y="823" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="836.0" font-size="10" fill="#14213D" text-anchor="middle">0.16</text>
+<rect x="494" y="823" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="836.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="823" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="836.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="842" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="855.0" font-size="10" fill="#14213D" text-anchor="middle">9.1</text>
+<rect x="56" y="842" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="855.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR writes the reasons, one for each analysis and one for the risk</text>
+<rect x="448" y="842" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="855.0" font-size="10" fill="#14213D" text-anchor="middle">0.64</text>
+<rect x="494" y="842" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="855.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="842" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="855.0" font-size="10" fill="#14213D" text-anchor="middle">55.72</text>
+<rect x="20" y="861" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="874.0" font-size="10" fill="#14213D" text-anchor="middle">9.2</text>
+<rect x="56" y="861" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="874.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR presses another action</text>
+<rect x="448" y="861" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="874.0" font-size="10" fill="#14213D" text-anchor="middle">0.16</text>
+<rect x="494" y="861" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="874.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="861" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="874.0" font-size="10" fill="#14213D" text-anchor="middle">4.64</text>
+<rect x="20" y="880" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="893.0" font-size="10" fill="#14213D" text-anchor="middle">10</text>
+<rect x="56" y="880" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="893.0" font-size="10" fill="#14213D" text-anchor="start">IF the decision is taken</text>
+<rect x="448" y="880" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="893.0" font-size="10" fill="#14213D" text-anchor="middle">0.8</text>
+<rect x="494" y="880" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="893.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="880" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="893.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="899" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="912.0" font-size="10" fill="#14213D" text-anchor="middle">10.1</text>
+<rect x="56" y="899" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="912.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR closes the proposal</text>
+<rect x="448" y="899" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="912.0" font-size="10" fill="#14213D" text-anchor="middle">0.8</text>
+<rect x="494" y="899" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="912.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="899" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="912.0" font-size="10" fill="#14213D" text-anchor="middle">23.22</text>
+<rect x="20" y="918" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="918" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="932.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 29.02)</text>
+<rect x="448" y="918" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="918" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="918" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="932.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">1,338.40</text>
+<rect x="646" y="48" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="654" y="66.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">22   INVESTMENT PROFESSIONAL: ASK QUESTION</text>
+<text x="654" y="95.8" font-size="11" fill="#5A6478" text-anchor="start">Make one point of the proposal clear before deciding.</text>
+<rect x="646" y="110" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="110" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="123.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="1074" y="110" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="1120" y="110" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="1182" y="110" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="646" y="130" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="682" y="130" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="143.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR judges what is not clear in the three explanations</text>
+<rect x="1074" y="130" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="130" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">4 x 3</text>
+<rect x="1182" y="130" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">348.24</text>
+<rect x="646" y="149" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="682" y="149" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="162.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR types the question</text>
+<rect x="1074" y="149" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="149" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="1182" y="149" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">87.06</text>
+<rect x="646" y="168" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="181.0" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="682" y="168" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="181.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR sends it</text>
+<rect x="1074" y="168" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="181.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="168" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="181.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="168" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="181.0" font-size="10" fill="#14213D" text-anchor="middle">29.02</text>
+<rect x="646" y="187" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="200.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="682" y="187" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="200.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM gives the question to the Administrator Agent</text>
+<rect x="1074" y="187" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="200.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="187" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="200.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="1182" y="187" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="200.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="646" y="206" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="206" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="220.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 29.02)</text>
+<rect x="1074" y="206" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1120" y="206" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1182" y="206" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="220.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">464.32</text>
+</svg>

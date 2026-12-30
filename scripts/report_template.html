@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockMiners Project Report</title>
+<meta name="description" content="Process Mining and Intelligence project based on the presentation Agentic AI for stock analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* A printable project report: one text column, wide figures on their own landscape pages. One light theme on purpose. */
+:root{
+  --bg:#F4F2F9; --paper:#FFFFFF; --ink:#14213D; --muted:#555F75; --line:#D9D4E8;
+  --accent:#5B43A8; --accent-soft:#F0ECFA; --amber:#B08900; --amber-soft:#FFF7D6;
+  --green:#2C8754; --red:#BF4343;
+  --font-head:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --font-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-mono:"JetBrains Mono",Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.58}
+.page{max-width:940px;margin:0 auto;background:var(--paper);padding-block:48px 72px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));box-shadow:0 0 0 1px var(--line)}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15;margin:1.5em 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,8vw,4rem);font-weight:700;margin:0;letter-spacing:-.01em}
+h2{font-size:1.75rem;font-weight:700;border-bottom:3px solid var(--accent);padding-bottom:.2em;margin-top:2.2em}
+h3{font-size:1.3rem;font-weight:600}
+h4{font-size:1.05rem;font-weight:600;color:var(--accent);margin-bottom:.3em}
+p,li{max-width:74ch}
+a{color:var(--accent)}
+code{font-family:var(--font-mono);font-size:.84em;background:var(--accent-soft);padding:.05em .35em;border-radius:4px}
+.eyebrow{font-family:var(--font-head);letter-spacing:.04em;font-size:.95rem;color:var(--accent);font-weight:600;text-wrap:balance}
+.subtitle{font-family:var(--font-head);font-size:1.7rem;font-weight:600;margin:.1em 0 0}
+.tagline{font-size:1.15rem;color:var(--muted);margin:.2em 0 1.4em}
+.meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;font-size:.98rem;margin:1.2em 0}
+.meta dt{font-family:var(--font-head);font-weight:600;color:var(--muted)}
+.meta dd{margin:0}
+.note,.key{border-radius:8px;padding:10px 16px;margin:16px 0}
+.note{border:1px solid var(--amber);background:var(--amber-soft);font-size:.95rem}
+.key{border:1px solid var(--accent);background:var(--accent-soft)}
+.key>:first-child,.note>:first-child{margin-top:0}
+.key>:last-child,.note>:last-child{margin-bottom:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:18px 0}
+.kpi{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:10px 14px}
+.kpi b{display:block;font-family:var(--font-head);font-size:1.7rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.88rem;color:var(--muted);display:block;line-height:1.35}
+.toc ol{columns:2;column-gap:40px;list-style:none;padding-left:0;font-family:var(--font-head);font-size:1.02rem}
+.toc li{break-inside:avoid;margin:.25em 0}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-family:var(--font-head);line-height:1.35}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+table.small{font-size:.82rem}
+table.num td{font-variant-numeric:tabular-nums}
+table.num td:not(:first-child),table.num th:not(:first-child){text-align:right}
+table.first td:first-child{white-space:nowrap}
+tr.total td{font-weight:700;border-top:2px solid var(--ink)}
+figure{margin:20px 0;break-inside:avoid}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px;font-family:var(--font-head)}
+.wide{position:relative;width:min(1500px,calc(100vw - 40px));left:50%;transform:translateX(-50%)}
+.wide figure img{width:100%}
+.pair{display:grid;gap:18px;align-items:start}
+.pair figure{margin:8px 0;min-width:0}
+.wide .txt{max-width:900px;margin:0 auto}
+.lead{break-after:avoid}
+.cases{columns:2;column-gap:26px}
+.case{break-inside:avoid;margin:0 0 16px}
+.case h4{margin:.2em 0 .1em}
+.case p{font-size:.86rem;margin:0 0 4px;line-height:1.35;color:var(--muted)}
+.case table{font-size:.76rem;line-height:1.25}
+.case th,.case td{padding:3px 5px}
+.case td:not(:first-child),.case th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.qa dt{font-weight:600;font-family:var(--font-head);margin-top:12px}
+.qa dd{margin:2px 0 0}
+.small-text{font-size:.88rem;color:var(--muted)}
+@media screen and (max-width:760px){.pair{grid-template-columns:1fr !important}.toc ol,.cases{columns:1}}
+@page{size:A4;margin:16mm 15mm 16mm;
+  @bottom-left{content:"StockMiners \00B7  Process Mining and Intelligence";font:8pt "IBM Plex Sans Condensed",Arial,sans-serif;color:#555F75}
+  @bottom-right{content:counter(page);font:8pt "IBM Plex Sans Condensed",Arial,sans-serif;color:#555F75}}
+@page :first{@bottom-left{content:none}@bottom-right{content:none}}
+@page wide{size:A4 landscape;margin:9mm 10mm 12mm}
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.45}
+  .page{max-width:none;padding:0;box-shadow:none}
+  p,li{max-width:none}
+  h2{margin-top:1.3em}
+  h3{margin-top:1.1em}
+  #s1,.wide+h2,.wide+h3,.newpage,.wide h3:first-child{margin-top:0}
+  h2,h3,h4{break-after:avoid}
+  #s1{break-before:page}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .kpi b{font-size:1.45rem;white-space:nowrap}
+  .newpage{break-before:page}
+  figure{margin:10px 0}
+  table{font-size:8.8pt}
+  table.small{font-size:8.5pt}
+  .case table{font-size:7.7pt}
+  th,td{padding:4px 7px}
+  .wide{page:wide;width:auto;left:auto;transform:none}
+  .wide .sheet{break-inside:avoid}
+  .wide .sheet+.sheet{break-before:page}
+  .wide .txt{max-width:none}
+  .wide .txt h2{margin-bottom:.35em}
+  .wide .txt h3{margin:.5em 0 .25em}
+  .wide .txt p{margin:.3em 0 .5em}
+  .wide figure{margin:6px 0}
+  .wide figure img{width:auto;max-height:var(--h,172mm)}
+  .wide .pair img{width:100%;max-height:none}
+  .portrait img{max-height:176mm}
+  .land img{max-height:86mm;width:auto}
+  tr,figure,.pair,.kpi,.key,.note{break-inside:avoid}
+  .qa dt{break-after:avoid}
+  .qa dd{break-inside:avoid}
+  a{color:var(--ink);text-decoration:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <p class="eyebrow">Process Mining and Intelligence, University of Pisa, MSc in Artificial Intelligence and Data Engineering</p>
+  <h1>StockMiners</h1>
+  <p class="subtitle">Agentic AI for stock analysis</p>
+  <p class="tagline">Smarter analysis. Better-informed decisions.</p>
+  <dl class="meta">
+    <dt>Group</dt><dd>[names and student numbers]</dd>
+    <dt>Course</dt><dd>Process Mining and Intelligence (888II), Prof. M.G.C.A. Cimino</dd>
+    <dt>Based on</dt><dd>the presentation "StockMiners - Agentic AI for Stock Analysis" (Homo Agenticus, 10 November 2026)</dd>
+    <dt>Content</dt><dd>landscape, 19 BPMN models, 22 use cases with mockups, data models, simulation of the AS-IS and of three improvements, process mining on two logs</dd>
+  </dl>
+  <div class="kpis">
+    <div class="kpi"><b>19 &rarr; 3</b><span>human tasks. Four roles become one, the Investment Professional</span></div>
+    <div class="kpi"><b>$desk_asis &rarr; $desk_tobe</b><span>cost units of human work for one decision on one stock</span></div>
+    <div class="kpi"><b>$conf_asis &rarr; $conf_tobe</b><span>configurations for one classifier</span></div>
+    <div class="kpi"><b>&minus;$saving</b><span>human cost of one classifier, with the assumptions of section 6</span></div>
+  </div>
+  <div class="note"><p>Educational project. StockMiners is a decision support system and the final decision stays with the investment professional. Nothing here is investment advice, and we make no claim about profits. The simulation measures the human work, not the quality of the predictions.</p></div>
+</header>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s1">1. From the presentation to the project</a></li>
+    <li><a href="#s2">2. The starting point and the process landscape</a></li>
+    <li><a href="#s3">3. AS-IS models</a></li>
+    <li><a href="#s4">4. Task level: use cases, mockups, data</a></li>
+    <li><a href="#s5">5. TO-BE: the agentic system</a></li>
+    <li><a href="#s6">6. Simulation</a></li>
+    <li><a href="#s7">7. Process mining</a></li>
+    <li><a href="#s8">8. Open points for the team</a></li>
+    <li><a href="#a">Appendix A. The 22 use cases</a></li>
+    <li><a href="#b">Appendix B. Files</a></li>
+    <li><a href="#c">Appendix C. Running the files in the course tools</a></li>
+    <li><a href="#d">Appendix D. Questions to expect</a></li>
+    <li><a href="#e">Appendix E. Sources</a></li>
+  </ol>
+</nav>
+
+<h2 id="s1">1. From the presentation to the project</h2>
+<p>The presentation shows the system that we want. A project for this course also needs the starting point, so this report contains the same work twice:</p>
+<ul>
+  <li><strong>AS-IS:</strong> a standard classifier factory, as the brief of the course recommends, and an investment professional who analyzes every stock by hand.</li>
+  <li><strong>TO-BE:</strong> the agentic system of the presentation, with the same names for the agents, the modules and the pipeline.</li>
+</ul>
+<p>Every block of slide 5 has a place in the BPMN models (files 2.8 to 2.12):</p>
+$blocks_table
+<p>The presentation also makes some promises. This is what the project can say about each one:</p>
+$claims_table
+
+<h2 id="s2">2. The starting point and the process landscape</h2>
+<p>Every trading day the Ingestion System receives three records for each of the $stocks stocks of the watchlist: company, sentiment and prices. It joins them into a raw session. <strong>A session is one stock on one trading day.</strong> The Preparation System cleans it and extracts the 12 features of the presentation. In the development phase 500 sessions, each with the past decision of the professional, become the learning sets, and the Data Scientist trains, validates and tests a classifier. The classifier then labels 5,000 production sessions with BUY, HOLD or SELL, which is one year for $stocks stocks. The professional receives the label without reasons, so every stock is still analyzed by hand before the decision. At the end 50 evaluation sessions show whether the classifier still agrees with the professional.</p>
+$process_table
+<p>Two choices are ours:</p>
+<ul>
+  <li><strong>A seventh process.</strong> The reference factory of the course has six processes and stops when the label is sent. We added DECIDE INVESTMENT, because the presentation starts from the work of the professional, and because almost all the human cost is there (section 6).</li>
+  <li><strong>The expert label.</strong> In the reference factory it arrives with the records. Here the label is BUY, HOLD or SELL, so it is the decision of the professional, and DECIDE INVESTMENT sends it to the Evaluation System. During the evaluation the label of the classifier stays hidden until the decision is saved.</li>
+</ul>
+<div class="land">$fig_land_asis</div>
+<div class="wide">
+<div class="sheet">
+<div class="txt">
+<h2 id="s3">3. AS-IS models</h2>
+<p>Each process has two models. The <strong>handoff level</strong> has one box for each turn of an actor and shows who gives the work to whom. The <strong>service level</strong> opens these boxes and shows the steps of the systems, the events and the data stores. Human tasks are user tasks with the name "ROLE: TASK". At the service level two systems that work together are two pools, and they talk only through messages.</p>
+<h3>3.1 CONFIGURE SYSTEMS</h3>
+<p>Seven independent forms: three for the Data Administrator, two for the Data Analyst, one for the Data Scientist and one for the professional. The process runs again after every failed check.</p>
+</div>
+<div class="pair" style="grid-template-columns:1.31fr 1.04fr">$fig_21h$fig_21s</div>
+</div>
+<div class="sheet">
+<div class="txt">
+<h3>3.2 PREPARE SESSION</h3>
+<p>No human task. RECORDS SUFFICIENT? waits for three records, or for four in the development phase, where the past decision of the professional is the label. The records leave the buffer when the raw session exists, so two sessions are never mixed.</p>
+</div>
+<div style="--h:120mm">$fig_22h</div>
+</div>
+<div class="sheet"><div style="--h:166mm">$fig_22s</div></div>
+<div class="sheet">
+<div class="txt">
+<h3>3.3 GENERATE LEARNING SETS</h3>
+<p>The Data Analyst checks two things: the same number of BUY, HOLD and SELL sessions, and sessions over the whole range of the 12 features. After a NO the stored sessions are kept and a new configuration starts.</p>
+</div>
+<div style="--h:80mm">$fig_23h</div>
+$fig_23s
+</div>
+<div class="sheet">
+<div class="txt">
+<h3>3.4 DEVELOP CLASSIFIER</h3>
+<p>First loop: the Data Scientist changes the number of iterations until the learning plot is fine. Second loop: the system tries all the hyperparameters and shows the five best classifiers. Only a classifier that passes the test is deployed.</p>
+</div>
+$fig_24h
+</div>
+<div class="sheet">$fig_24s</div>
+<div class="sheet">
+<div class="txt">
+<h3>3.5 CLASSIFY SESSION</h3>
+<p>No human task. The label goes to the client-side systems of the professional. In the evaluation phase it also goes to the Evaluation System.</p>
+</div>
+<div class="pair" style="grid-template-columns:1.91fr 1.93fr">$fig_25h$fig_25s</div>
+</div>
+<div class="sheet">
+<div class="txt">
+<h3>3.6 DECIDE INVESTMENT</h3>
+<p>Five tasks of the same person, for every stock and every day. The handoff level shows one box, because the work never leaves the professional. The label comes without probability and without reasons, so it does not save any of the five tasks.</p>
+</div>
+<div style="--h:78mm">$fig_26h</div>
+$fig_26s
+</div>
+<div class="sheet">
+<div class="txt">
+<h3>3.7 EVALUATE CLASSIFIER PERFORMANCE</h3>
+<p>50 labels of the classifier against 50 decisions of the professional: at most 15 errors and at most 4 in a row. Otherwise a new configuration starts.</p>
+</div>
+<div style="--h:74mm">$fig_27h</div>
+<div style="--h:78mm">$fig_27s</div>
+</div>
+</div>
+
+<h2 id="s4">4. Task level: use cases, mockups, data</h2>
+<h3>4.1 Cost of a task</h3>
+<p>Every human task is a use case with a list of steps (Appendix A). The cost follows the formula of the course:</p>
+<p><code>step cost = occurrence x cognitive level x salary</code></p>
+<p>The cognitive levels are 1 remember, 2 understand, 3 apply, 4 analyze, 5 evaluate and 6 create. The salary is normalised on the lowest of the four, so <strong>one cost unit is one step of level 1 done by the Data Administrator</strong>.</p>
+$salary_table
+$cost_table
+<div class="wide">
+<div class="sheet">
+<div class="txt">
+<h3>4.2 Use cases and mockups</h3>
+<p>The number of a task is the same in the diagram, in the mockups and in Appendix A. All the data in the mockups are invented examples.</p>
+</div>
+$fig_uc
+</div>
+<div class="sheet">$fig_m1</div><div class="sheet">$fig_m2</div><div class="sheet">$fig_m3</div><div class="sheet">$fig_m4</div><div class="sheet">$fig_m5</div><div class="sheet">$fig_m6</div>
+<div class="sheet">
+<div class="txt">
+<h3>4.3 Data model</h3>
+<p>There are three class diagrams, two for the AS-IS and one for the TO-BE. Classes are white and storages are yellow. The names are the same as in the pools and in the data stores of the BPMN models.</p>
+</div>
+<div style="--h:150mm">$fig_d1</div>
+</div>
+<div class="sheet">$fig_d2</div><div class="sheet">$fig_d3</div>
+</div>
+
+<h2 id="s5">5. TO-BE: the agentic system</h2>
+<h3>5.1 Slide 5 as a process</h3>
+<p>Model 2.8 is slide 5 in BPMN: each agent and each module is a lane, the pipeline is a pool, the Memory Unit is a data store in the detailed models. A process model asks more than a drawing: where it starts and ends, who waits for whom, and what happens when an answer is NO. These are the choices that we had to make:</p>
+<ul>
+  <li><strong>Request for new preferences.</strong> The dashed arrow of the slide "Update preferences / request new analysis" is a message of the pipeline. It is sent in two cases: no model is approved, or the model in use is no longer good.</li>
+  <li><strong>Labels for the training.</strong> The pipeline learns from the past decisions of the professional. They come from the Memory Unit.</li>
+  <li><strong>Approval of the model.</strong> Fixed thresholds approve the model, not a person. This is open point 1 in section 8.</li>
+  <li><strong>Final authority.</strong> Every proposal goes to the professional. No decision is recorded without APPROVE PROPOSAL.</li>
+</ul>
+<div class="land">$fig_land_tobe</div>
+<div class="wide">
+<div class="sheet">$fig_28</div>
+<div class="sheet">
+<div class="txt">
+<h3>5.2 The four processes</h3>
+<p><strong>SET PREFERENCES.</strong> The Administrator Agent reads the past preferences in the Memory Unit and suggests the new ones together with a list of stocks. The professional corrects and confirms. The agent then sets rate limits, error handling, weights and thresholds. One conversation replaces the seven forms.</p>
+</div>
+$fig_29
+</div>
+<div class="sheet">
+<div class="txt">
+<p><strong>ANALYZE STOCK.</strong> The three agents work at the same time. Each one reads its four inputs with normal code and uses the language model only for the summary. The Feature Integration Module validates and combines the 12 features. In the development phase the session goes to the pipeline, otherwise to the Classification Module.</p>
+</div>
+<div style="--h:152mm">$fig_210</div>
+</div>
+<div class="sheet">
+<div class="txt">
+<p><strong>DECIDE INVESTMENT.</strong> The Classification Module gives three probabilities and not only a label. The Risk &amp; Decision Module calculates volatility, drawdown, ATR and liquidity, applies the limits and the preferences, and writes the final proposal. The Administrator Agent explains it. The professional approves, asks a question or chooses another action.</p>
+</div>
+$fig_211
+</div>
+<div class="sheet">
+<div class="txt">
+<p><strong>TRAIN MODEL.</strong> Training Module and Model Evaluation are the two lanes of the pipeline. If the classes are not balanced or a feature is not covered, sessions of similar stocks come from the Memory Unit, so nobody has to fill in a form. A model reaches the Classification Module only through MODEL APPROVED? = YES. The second start event is the evaluation: 50 decisions of the professional are compared with the predictions.</p>
+</div>
+$fig_212
+</div>
+</div>
+
+<h3>5.3 Where a language model is needed</h3>
+<p>The agents of the presentation do not need a language model for everything. In our models only <strong>six tasks</strong> use one: SUGGEST PREFERENCES AND STOCKS, the three SUMMARIZE tasks, EXPLAIN RESULTS and ANSWER QUESTION. Calculations are script tasks and fixed thresholds are business rule tasks, so they can be checked and repeated.</p>
+<p>The design follows the patterns of the lecture on agentic engineering:</p>
+$patterns_table
+<h3>5.4 Business rules</h3>
+$rules_table
+<p class="small-text">The first three rules use the same numbers as the forms of the AS-IS. The last two are our proposal: the presentation names constraints, weights and thresholds, but gives no values.</p>
+<h3>5.5 Data sources</h3>
+<p>The presentation says "Stock API" without a name. We checked Alpha Vantage, because it has a function for almost all the 12 inputs (pages read on 28 December 2026):</p>
+$data_table
+<p>For $stocks stocks one day needs $api_calls calls: news, congress trading, insider transactions and prices for each stock, and one call for the market index. The free key allows 25 calls a day. The Technical Analysis Agent can calculate SMA, EMA, RSI and the Bollinger Bands from the prices without any call, and the Memory Unit can keep the four company statements, which change once a quarter. News sentiment and the index data are marked as premium, so the team needs a premium plan (from $$49.99 per month) or the unlimited key that the provider offers to verified educational projects. Please check that such a key also opens the premium functions.</p>
+
+<h2 id="s6">6. Simulation</h2>
+<h3>6.1 Set-up</h3>
+<ul>
+  <li>The <strong>collapsed workflow</strong> keeps only the human tasks and the gateways, with one start and one end. A token is a raw session.</li>
+  <li><strong>One classifier needs $raw raw sessions:</strong> 500 for the development, 5,000 for the production and 50 for the evaluation, with $valid of the raw sessions valid. The horizon is five classifiers, so 30,000 tokens.</li>
+  <li>The duration of a task in seconds is equal to its cost, with a uniform variation of 5%. The tokens arrive slowly enough that nobody waits, 24 hours a day. In this way time and cost are the same number.</li>
+  <li>The seven configuration tasks are in series and not in parallel, because we measure the total work and not the elapsed time.</li>
+</ul>
+$prob_table
+<p>We calculated every scenario twice: the exact expected value with a Markov chain, and five simulated runs of 30,000 tokens. The two never differ by more than $sim_gap. The simulator is ours and reads the same parameters that BIMP reads from the .bpmn files. BIMP itself has not been run yet (Appendix C).</p>
+<h3>6.2 AS-IS</h3>
+<p><strong>The factory is not the problem, the desk is.</strong> One classifier costs $cost_asis units, and $desk_share of them are the five tasks of the professional. Inside the factory, $conf_share of the cost is configuration: with the probabilities of the brief one good group of learning sets needs 15 balancing checks, and every failed check opens the seven forms again.</p>
+<div class="wide"><div class="sheet">$fig_41</div><div class="sheet">$fig_h1</div><div class="sheet">$fig_h2</div></div>
+<h3>6.3 Three improvements</h3>
+<p>The TO-BE is the sum of three improvements, one for each level of the process. We simulated them one after the other, so each one has its own effect:</p>
+<ol>
+  <li><strong>Handoff level: one contact.</strong> The Administrator Agent replaces the seven forms with SET PREFERENCES, and the Memory Unit completes the learning sets. KPI: configurations and handoffs per classifier.</li>
+  <li><strong>Service level: agents and pipeline.</strong> The three agents and the Risk &amp; Decision Module do the analyses, the Model Training Pipeline does the training. KPI: executions of human tasks per session.</li>
+  <li><strong>Task level: an explained proposal.</strong> EXPLAIN RESULTS turns DECIDE INVESTMENT into APPROVE PROPOSAL, with ASK QUESTION when something is not clear. KPI: cost of one execution.</li>
+</ol>
+$kpi_table
+<p class="small-text">A handoff is a change of person between two consecutive human tasks of the same session (mean of the five runs). The desk changes a little also in the first step, because in the AS-IS a session that asks for a new configuration goes through the process again.</p>
+<div class="wide"><div class="sheet" style="--h:80mm">$fig_44a$fig_44b</div><div class="sheet">$fig_43</div><div class="sheet" style="--h:80mm">$fig_h3$fig_h4</div></div>
+<h3>6.4 Comparative discussion</h3>
+$discussion
+<h3>6.5 What if?</h3>
+<p><strong>What if the professional asks more questions?</strong> The explained proposal is cheaper than DECIDE INVESTMENT (26.00 units) only with fewer than one question every two proposals. So the quality of the first explanation matters.</p>
+$questions_table
+<p class="lead"><strong>What if a classifier is used for longer or shorter?</strong> The saving stays the same, because the desk grows with the sessions in both versions.</p>
+$production_table
+<p class="lead"><strong>What if something else changes?</strong></p>
+$whatif_table
+
+<h2 id="s7">7. Process mining</h2>
+<h3>7.1 The normative log</h3>
+<p>The log comes from the AS-IS model with the settings of the brief: 100 tokens, 1 second and 1 EUR for each task, 10 resources, 50% on each gateway. It has $log_events events ($log_human of human tasks), $log_variants variants and $log_arcs arcs between two consecutive activities. In $log_empty sessions no human task happens. Each session has an artificial START and END, as in the export of Disco.</p>
+<h3>7.2 Discovery and quality</h3>
+<p>We mined the log with two algorithms. The <strong>Inductive Miner</strong> builds the model from blocks (sequence, choice, parallel, loop). The <strong>map-based miner</strong> turns the transition map into a BPMN model, which is the same idea as the Split Miner of Apromore. Four numbers describe the quality of a model:</p>
+<ul>
+  <li><strong>Fitness:</strong> can the model replay the log? <code>1/2 (1 - m/c) + 1/2 (1 - r/p)</code> with produced, consumed, missing and remaining tokens.</li>
+  <li><strong>Precision:</strong> does the model allow only what the log contains? Mean of the activities seen in the log divided by the activities that the model allows, over all the events.</li>
+  <li><strong>Generalization:</strong> will the next session also fit? One minus the probability that the next event is new.</li>
+  <li><strong>Simplicity:</strong> is the model small? Different activities of the log divided by activities + gateways + sequence flows.</li>
+</ul>
+$quality_normal
+<ul>
+  <li>The normative model replays all the 100 sessions, so the models, the simulation and the log agree.</li>
+  <li>Its precision is $prec_norm and not 1. EVALUATE CLASSIFIER happens $n_eval times and a new configuration follows every time, so the branch CLASSIFIER GOOD? = YES never appears. With 100 tokens the log is not complete.</li>
+  <li>The Inductive Miner has a lower precision ($prec_im), because its blocks allow more combinations than the log contains. The noise filter 0.2 changes nothing here.</li>
+</ul>
+<div class="portrait">$fig_52</div>
+<div class="wide"><div class="sheet"><div style="--h:66mm">$fig_53m</div><div style="--h:98mm">$fig_53i</div></div></div>
+<h3>7.3 Three new cases</h3>
+<p>The brief asks for three realistic violations with three instances each. In ours <strong>a machine has already done the work, so a human task is skipped</strong>. Each one announces one part of the TO-BE:</p>
+$violation_table
+<p>The new log has $v_events events and $v_variants variants. In the transition map the five new arcs are orange.</p>
+<div class="portrait">$fig_55</div>
+<p class="lead"><strong>Conformance.</strong> We replayed all the 100 sessions on the normative model. The nine changed sessions do not fit and the other 91 do:</p>
+$conformance_table
+<p>Example: case 19 is START, CHECK RISK, DECIDE INVESTMENT, END. The replay produces 5 tokens and consumes 5, one is missing and one remains, so the fitness is 1/2 (1 - 1/5) + 1/2 (1 - 1/5) = 0.80.</p>
+<p>The alignment also says which tasks are missing. It names $found of the 9 violations correctly and never blames a normal session. The exception is case 45: that session ended right after CHECK DATA BALANCING, and for the algorithm it is cheaper to skip five development tasks than seven forms. The log says that something is missing, but not why.</p>
+<p class="lead"><strong>Mining again.</strong> The models that we discover from the new log accept the new cases, but they pay for it:</p>
+$quality_violated
+<ul>
+  <li>Discovery alone hides the problem. The Inductive Miner has fitness 1.000 on this log, because it learns the shortcuts as normal behaviour. Its precision falls from $prec_im to $prec_imv.</li>
+  <li>With the noise filter 0.2 the precision is $prec_im2, but only $fit_im2 of the 100 sessions fit.</li>
+</ul>
+<h3>7.4 The improved model</h3>
+<p>The improved model (file 5.7) is the normative model with one new gateway for each new case: NOTES READY? before the three analyses, SESSIONS IN MEMORY? after an unbalanced check, TRAINED BY THE PIPELINE? before the iterations. It replays all the 100 sessions of the new log with precision $prec_imp, better than the Inductive Miner. The price is a larger model, with 21 gateways instead of 16.</p>
+<div class="wide"><div class="sheet"><div style="--h:60mm">$fig_56m</div><div style="--h:104mm">$fig_56i</div></div><div class="sheet">$fig_57</div></div>
+<h3>7.5 Strengths and weaknesses of the business</h3>
+$swot_table
+<p>The log is simulated, so these points describe the design of the process and not the behaviour of real people. The three new gateways are the first step towards the TO-BE: when their answer is always YES, the skipped tasks disappear from the model.</p>
+
+<h2 id="s8">8. Open points for the team</h2>
+<ol>
+  <li><strong>Who approves the model?</strong> The presentation shows an approved model, but not who approves it. Here fixed thresholds do it. A person who reads the validation and the test report costs only $human_model units more for each classifier ($human_model_share). So the choice is about responsibility and not about cost.</li>
+  <li><strong>Approvals become labels.</strong> If the professional approves without reading, the evaluation always says that the model is good, and the next model learns from the proposals of the old one. Our suggestion is a blind evaluation: in the 50 evaluation sessions the professional decides before seeing the proposal. It costs $blind units more for each classifier ($blind_share).</li>
+  <li><strong>The cost of the machines is not in the simulation.</strong> The TO-BE makes about $llm_calls calls to a language model for each classifier: three summaries for each valid session, one explanation for each proposal, one answer for each question. The price depends on the model that the team chooses.</li>
+  <li><strong>The quality of the predictions is not measured.</strong> All the scenarios use the same probability that the classifier is still good (6/7). Whether the agents make the predictions better is a question for a real test.</li>
+  <li><strong>These numbers are our assumptions:</strong> $valid valid raw sessions, one question every four proposals, 80% of the proposals followed, 20 stocks, the limits in the mockups, and the salaries, which come from one website. The limits are in <code>scripts/mockups.py</code> and the rest is in <code>scripts/usecases.py</code>. After a change, run <code>scripts/build_all.py</code> and read this report again.</li>
+  <li><strong>The course tools.</strong> The simulations and the mining were done with our own scripts. The files are ready for BIMP, Disco, Apromore and ProM, and the team should run them and compare the numbers before the exam (Appendix C).</li>
+</ol>
+
+<h2 id="a" class="newpage">Appendix A. The 22 use cases</h2>
+<p class="small-text">Occ. = occurrence, Lev. = cognitive level, Cost = occurrence x level x normalised salary. IF and ELSE steps have the probability of the branch as their occurrence.</p>
+<div class="cases">$cases</div>
+
+<h2 id="b" class="newpage">Appendix B. Files</h2>
+$file_table
+<p>All the numbers in this report are read from the files in <code>results/</code> when the report is built.</p>
+
+<h2 id="c">Appendix C. Running the files in the course tools</h2>
+<ol>
+  <li><strong>BPMN editors</strong> (Signavio, Camunda Modeler, bpmn.io): import any .bpmn file. The layout is inside. The simulation files (4.2, 4.4, 4.5) give one warning about the BIMP data, which is normal. We tested the files only with bpmn.io.</li>
+  <li><strong>BIMP:</strong> upload 4.2, 4.4a, 4.4b and 4.4. Durations, costs, probabilities, resources and arrivals are already in the files. Compare the total cost with the table of section 6.3, and remember that the table is for one classifier and the files simulate five.</li>
+  <li><strong>Log with BIMP:</strong> upload 4.5, run it and save the MXML log. It replaces file 5.0. Numbers will change a little, because the random choices are different.</li>
+  <li><strong>Disco:</strong> open the MXML, then export a CSV with start and end points. It replaces file 5.1.</li>
+  <li><strong>ProM:</strong> import the XES files. Mine with the Inductive Miner (noise 0 and 0.2). For the conformance import the Petri net 4.1 and replay the log 5.4 on it.</li>
+  <li><strong>Apromore:</strong> import the XES files and discover the models with the Split Miner. For a simulation use fewer than 20,000 tokens, which is the default limit of a scenario.</li>
+</ol>
+
+<h2 id="d">Appendix D. Questions to expect</h2>
+<dl class="qa">
+  <dt>What did you change in the reference factory, and why?</dt>
+  <dd>Two things. We added DECIDE INVESTMENT, because the work of the professional is the subject of the presentation. And the expert label comes from that process, because the label is a decision.</dd>
+  <dt>Why are the configuration tasks parallel in 2.1 and in series in 4.1?</dt>
+  <dd>Model 2.1 shows how the work is organised, and the seven forms are independent. The simulation measures the total work, and tasks in parallel would hide part of it.</dd>
+  <dt>Where does the duration of a task come from?</dt>
+  <dd>From its steps: occurrence x cognitive level x normalised salary. We use the same number for seconds and for cost.</dd>
+  <dt>Why is there no waiting time?</dt>
+  <dd>Because the tokens arrive slowly enough. We want the pure human work, without queues.</dd>
+  <dt>Why do you need 15 balancing checks for one group of learning sets?</dt>
+  <dd>The brief gives 1/5 for balanced classes and 1/3 for a satisfied coverage. Both are needed, so one check out of 15 leads to the learning sets.</dd>
+  <dt>What is the difference between an agent and a module in your models?</dt>
+  <dd>An agent has at least one task with a language model. A module has only scripts, business rules and the trained classifier.</dd>
+  <dt>Why does the professional still see every proposal?</dt>
+  <dd>Because the presentation says that the professional keeps the final authority. These reviews are now almost all the human cost that is left.</dd>
+  <dt>Fitness is 1.000 on the new log. Is the discovered model good?</dt>
+  <dd>Not by itself. Fitness says that the log fits the model. The precision of the Inductive Miner falls to $prec_imv, so the model also allows many things that never happened.</dd>
+  <dt>Why did the alignment give the wrong name to one violation?</dt>
+  <dd>In case 45 two explanations are possible and the algorithm takes the one with fewer skipped tasks. The names of the activities alone cannot tell them apart. The answer of the gateway would have to be in the log.</dd>
+  <dt>How does the mining lead to the TO-BE?</dt>
+  <dd>Each new case skips a task that a machine has already done: the forms (Memory Unit), the training checks (pipeline) and the analyses (agents). These are the first two improvements of the TO-BE.</dd>
+</dl>
+
+<h2 id="e">Appendix E. Sources</h2>
+$sources
+</div>
+</body>
+</html>

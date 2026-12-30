@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1260 700" width="1260" height="700" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="blk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker>
+<marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#FFFFFF" stroke="#14213D"/></marker>
+<marker id="opn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#14213D"/></marker></defs>
+<rect x="0" y="0" width="1260" height="700" fill="#FFFFFF"/>
+<text x="28" y="29.3" font-size="18" fill="#14213D" text-anchor="start" font-weight="bold">Data model TO-BE: the four processes of the agentic system</text>
+<rect x="20" y="48" width="440" height="268" rx="12" fill="none" stroke="#5B43A8" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="480" y="48" width="760" height="268" rx="12" fill="none" stroke="#5B43A8" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="480" y="336" width="760" height="346" rx="12" fill="none" stroke="#5B43A8" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="20" y="336" width="440" height="346" rx="12" fill="none" stroke="#5B43A8" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="36" y="84" width="176" height="144" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="124" y="102" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">Preferences</text>
+<line x1="36" y1="110" x2="212" y2="110" stroke="#14213D"/>
+<text x="44" y="128" font-size="11" fill="#14213D">sectors: String[*]</text>
+<text x="44" y="143" font-size="11" fill="#14213D">horizon: SHORT|MEDIUM|LONG</text>
+<text x="44" y="159" font-size="11" fill="#14213D">risk: LOW|MEDIUM|HIGH</text>
+<text x="44" y="174" font-size="11" fill="#14213D">approach: String</text>
+<text x="44" y="190" font-size="11" fill="#14213D">largestPosition: Real</text>
+<text x="44" y="206" font-size="11" fill="#14213D">acceptedDrawdown: Real</text>
+<text x="44" y="221" font-size="11" fill="#14213D">stocks: String[20]</text>
+<rect x="272" y="84" width="172" height="118" rx="0" fill="#FFF7D6" stroke="#14213D" stroke-width="1.4"/>
+<text x="358" y="102" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">Memory Unit</text>
+<line x1="272" y1="110" x2="444" y2="110" stroke="#14213D"/>
+<text x="280" y="128" font-size="11" fill="#14213D">preferences [1..*]</text>
+<text x="280" y="143" font-size="11" fill="#14213D">sessions [*]</text>
+<text x="280" y="159" font-size="11" fill="#14213D">decisions [*]</text>
+<text x="280" y="174" font-size="11" fill="#14213D">questions [*]</text>
+<text x="280" y="190" font-size="11" fill="#14213D">last statements [*]</text>
+<rect x="272" y="228" width="172" height="76" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="358" y="246" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">SystemConfiguration</text>
+<line x1="272" y1="254" x2="444" y2="254" stroke="#14213D"/>
+<text x="280" y="272" font-size="11" fill="#14213D">rateLimit, retries: Integer</text>
+<text x="280" y="287" font-size="11" fill="#14213D">weights, thresholds: Real[*]</text>
+<text x="231" y="120.8" font-size="11" fill="#5A6478" text-anchor="middle">1..*</text>
+<text x="262" y="120.8" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<text x="139" y="241.8" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<text x="262" y="260.9" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<rect x="500" y="84" width="176" height="112" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="588" y="102" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">StockData</text>
+<line x1="500" y1="110" x2="676" y2="110" stroke="#14213D"/>
+<text x="508" y="128" font-size="11" fill="#14213D">sessionId: String</text>
+<text x="508" y="143" font-size="11" fill="#14213D">stock: String</text>
+<text x="508" y="159" font-size="11" fill="#14213D">tradingDay: Date</text>
+<text x="508" y="174" font-size="11" fill="#14213D">inputs: Map[12]</text>
+<text x="508" y="190" font-size="11" fill="#14213D">valid: Boolean</text>
+<text x="454" y="134.8" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<text x="490" y="134.8" font-size="11" fill="#5A6478" text-anchor="middle">*</text>
+<rect x="750" y="84" width="170" height="84" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="835" y="102" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">Analysis {abstract}</text>
+<line x1="750" y1="110" x2="920" y2="110" stroke="#14213D"/>
+<text x="758" y="128" font-size="11" fill="#14213D">sessionId: String</text>
+<text x="758" y="143" font-size="11" fill="#14213D">features: Real[4]</text>
+<text x="758" y="159" font-size="11" fill="#14213D">summary: String</text>
+<text x="686" y="120.8" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<text x="740" y="120.8" font-size="11" fill="#5A6478" text-anchor="middle">3</text>
+<rect x="1040" y="84" width="184" height="98" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="1132" y="102" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">PreparedSession</text>
+<line x1="1040" y1="110" x2="1224" y2="110" stroke="#14213D"/>
+<text x="1048" y="128" font-size="11" fill="#14213D">sessionId: String</text>
+<text x="1048" y="143" font-size="11" fill="#14213D">features: Real[12]</text>
+<text x="1048" y="159" font-size="11" fill="#14213D">summaries: String[3]</text>
+<text x="1048" y="174" font-size="11" fill="#14213D">label [0..1]: Action</text>
+<text x="930" y="120.8" font-size="11" fill="#5A6478" text-anchor="middle">3</text>
+<text x="1030" y="120.8" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<rect x="604" y="236" width="150" height="66" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="679" y="254" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">CompanyAnalysis</text>
+<line x1="604" y1="262" x2="754" y2="262" stroke="#14213D"/>
+<text x="612" y="280" font-size="11" fill="#14213D">four inputs of the</text>
+<text x="612" y="295" font-size="11" fill="#14213D">company</text>
+<rect x="768" y="236" width="150" height="66" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="843" y="254" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">SentimentAnalysis</text>
+<line x1="768" y1="262" x2="918" y2="262" stroke="#14213D"/>
+<text x="776" y="280" font-size="11" fill="#14213D">four inputs of the</text>
+<text x="776" y="295" font-size="11" fill="#14213D">market</text>
+<rect x="932" y="236" width="150" height="66" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="1007" y="254" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">TechnicalAnalysis</text>
+<line x1="932" y1="262" x2="1082" y2="262" stroke="#14213D"/>
+<text x="940" y="280" font-size="11" fill="#14213D">prices and three</text>
+<text x="940" y="295" font-size="11" fill="#14213D">indicators</text>
+<rect x="1040" y="384" width="184" height="98" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="1132" y="402" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">Prediction</text>
+<line x1="1040" y1="410" x2="1224" y2="410" stroke="#14213D"/>
+<text x="1048" y="428" font-size="11" fill="#14213D">sessionId, modelId: String</text>
+<text x="1048" y="443" font-size="11" fill="#14213D">pBuy: Real</text>
+<text x="1048" y="459" font-size="11" fill="#14213D">pHold: Real</text>
+<text x="1048" y="474" font-size="11" fill="#14213D">pSell: Real</text>
+<text x="1143" y="195.8" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<text x="1152" y="377.9" font-size="11" fill="#5A6478" text-anchor="middle">0..1</text>
+<rect x="1040" y="556" width="184" height="112" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="1132" y="574" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">RiskCheck</text>
+<line x1="1040" y1="582" x2="1224" y2="582" stroke="#14213D"/>
+<text x="1048" y="600" font-size="11" fill="#14213D">volatility: Real</text>
+<text x="1048" y="615" font-size="11" fill="#14213D">drawdown: Real</text>
+<text x="1048" y="631" font-size="11" fill="#14213D">atr: Real</text>
+<text x="1048" y="646" font-size="11" fill="#14213D">liquidity: Real</text>
+<text x="1048" y="662" font-size="11" fill="#14213D">insideLimits: Boolean</text>
+<rect x="770" y="384" width="184" height="98" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="862" y="402" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">Proposal</text>
+<line x1="770" y1="410" x2="954" y2="410" stroke="#14213D"/>
+<text x="778" y="428" font-size="11" fill="#14213D">action: Action</text>
+<text x="778" y="443" font-size="11" fill="#14213D">positionSize: Real</text>
+<text x="778" y="459" font-size="11" fill="#14213D">probability: Real</text>
+<text x="778" y="474" font-size="11" fill="#14213D">createdAt: DateTime</text>
+<text x="1030" y="426.9" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<text x="964" y="426.9" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<text x="1030" y="594.9" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<text x="911" y="495.9" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<rect x="646" y="556" width="184" height="98" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="738" y="574" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">Explanation</text>
+<line x1="646" y1="582" x2="830" y2="582" stroke="#14213D"/>
+<text x="654" y="600" font-size="11" fill="#14213D">company: String</text>
+<text x="654" y="615" font-size="11" fill="#14213D">sentiment: String</text>
+<text x="654" y="631" font-size="11" fill="#14213D">technical: String</text>
+<text x="654" y="646" font-size="11" fill="#14213D">sources: String[*]</text>
+<text x="811" y="549.9" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<text x="811" y="495.9" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<rect x="500" y="384" width="184" height="98" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="592" y="402" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">Decision</text>
+<line x1="500" y1="410" x2="684" y2="410" stroke="#14213D"/>
+<text x="508" y="428" font-size="11" fill="#14213D">action: Action</text>
+<text x="508" y="443" font-size="11" fill="#14213D">followed: Boolean</text>
+<text x="508" y="459" font-size="11" fill="#14213D">reason [0..1]: String</text>
+<text x="508" y="474" font-size="11" fill="#14213D">decidedAt: DateTime</text>
+<text x="760" y="426.9" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<text x="694" y="426.9" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<rect x="500" y="556" width="124" height="66" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="562" y="574" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">Question</text>
+<line x1="500" y1="582" x2="624" y2="582" stroke="#14213D"/>
+<text x="508" y="600" font-size="11" fill="#14213D">text: String</text>
+<text x="508" y="615" font-size="11" fill="#14213D">answer: String</text>
+<text x="760" y="456.9" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<text x="573" y="549.9" font-size="11" fill="#5A6478" text-anchor="middle">*</text>
+<rect x="36" y="384" width="176" height="98" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="124" y="402" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">LearningSets</text>
+<line x1="36" y1="410" x2="212" y2="410" stroke="#14213D"/>
+<text x="44" y="428" font-size="11" fill="#14213D">trainingSet [*]</text>
+<text x="44" y="443" font-size="11" fill="#14213D">validationSet [*]</text>
+<text x="44" y="459" font-size="11" fill="#14213D">testSet [*]</text>
+<text x="44" y="474" font-size="11" fill="#14213D">(in calendar order)</text>
+<rect x="262" y="384" width="182" height="144" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="353" y="402" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">Model</text>
+<line x1="262" y1="410" x2="444" y2="410" stroke="#14213D"/>
+<text x="270" y="428" font-size="11" fill="#14213D">id: String</text>
+<text x="270" y="443" font-size="11" fill="#14213D">layers, neurons: Integer</text>
+<text x="270" y="459" font-size="11" fill="#14213D">iterations: Integer</text>
+<text x="270" y="474" font-size="11" fill="#14213D">validationError: Real</text>
+<text x="270" y="490" font-size="11" fill="#14213D">testError: Real</text>
+<text x="270" y="506" font-size="11" fill="#14213D">approved: Boolean</text>
+<text x="270" y="521" font-size="11" fill="#14213D">inUse: Boolean</text>
+<text x="222" y="426.9" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<text x="243" y="426.9" font-size="11" fill="#5A6478" text-anchor="middle">1..*</text>
+<rect x="262" y="584" width="182" height="84" rx="0" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<text x="353" y="602" font-size="12" font-weight="bold" fill="#14213D" text-anchor="middle">ModelEvaluation</text>
+<line x1="262" y1="610" x2="444" y2="610" stroke="#14213D"/>
+<text x="270" y="628" font-size="11" fill="#14213D">errors: Integer</text>
+<text x="270" y="643" font-size="11" fill="#14213D">consecutiveErrors: Integer</text>
+<text x="270" y="659" font-size="11" fill="#14213D">stillGood: Boolean</text>
+<text x="364" y="541.9" font-size="11" fill="#5A6478" text-anchor="middle">1</text>
+<text x="373" y="577.9" font-size="11" fill="#5A6478" text-anchor="middle">0..1</text>
+<rect x="36" y="512" width="196" height="156" rx="5" fill="#FFF7D6" stroke="#B08900" stroke-width="1.4"/>
+<text x="44" y="536.6" font-size="11" fill="#14213D" text-anchor="start">Action = BUY | HOLD | SELL.</text>
+<text x="44" y="550.9" font-size="11" fill="#14213D" text-anchor="start"></text>
+<text x="44" y="565.2" font-size="11" fill="#14213D" text-anchor="start">The learning sets are built from the</text>
+<text x="44" y="579.5" font-size="11" fill="#14213D" text-anchor="start">sessions and the decisions of the</text>
+<text x="44" y="593.9" font-size="11" fill="#14213D" text-anchor="start">Memory Unit.</text>
+<text x="44" y="608.1" font-size="11" fill="#14213D" text-anchor="start"></text>
+<text x="44" y="622.5" font-size="11" fill="#14213D" text-anchor="start">The decisions of the evaluation</text>
+<text x="44" y="636.8" font-size="11" fill="#14213D" text-anchor="start">phase are the expert labels of</text>
+<text x="44" y="651.0" font-size="11" fill="#14213D" text-anchor="start">ModelEvaluation.</text>
+<polyline points="212,126 272,126" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="128,228 128,266 272,266" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="444,140 500,140" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="676,126 750,126" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="920,126 1040,126" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="835,212 835,168" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#inh)"/>
+<polyline points="679,236 679,212 835,212" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="843,236 843,212 835,212" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="1007,236 1007,212 835,212" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="1132,182 1132,384" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="1040,432 954,432" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="1040,600 900,600 900,482" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="800,556 800,482" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="770,432 684,432" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="770,462 730,462 730,520 562,520 562,556" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="212,432 262,432" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="353,528 353,584" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<rect x="26" y="52" width="142" height="20" fill="#FFFFFF"/>
+<text x="29" y="67" font-size="13" font-weight="bold" fill="#14213D">SET PREFERENCES</text>
+<rect x="486" y="52" width="122" height="20" fill="#FFFFFF"/>
+<text x="489" y="67" font-size="13" font-weight="bold" fill="#14213D">ANALYZE STOCK</text>
+<rect x="486" y="340" width="152" height="20" fill="#FFFFFF"/>
+<text x="489" y="355" font-size="13" font-weight="bold" fill="#14213D">DECIDE INVESTMENT</text>
+<rect x="26" y="340" width="102" height="20" fill="#FFFFFF"/>
+<text x="29" y="355" font-size="13" font-weight="bold" fill="#14213D">TRAIN MODEL</text>
+</svg>

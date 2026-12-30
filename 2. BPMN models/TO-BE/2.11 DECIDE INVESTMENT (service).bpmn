@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="DECIDE_TOBE" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <collaboration id="Collab_DECIDE_TOBE">
+    <participant id="P_DEC" name="DECIDE INVESTMENT" processRef="Process_P_DEC"/>
+    <participant id="P_FEA" name="FEATURE INTEGRATION MODULE"/>
+    <participant id="P_PIP" name="MODEL TRAINING PIPELINE"/>
+    <messageFlow id="Msg_P_FEA__start" sourceRef="P_FEA" targetRef="start"/>
+    <messageFlow id="Msg_P_PIP__predict" name="approved model" sourceRef="P_PIP" targetRef="predict"/>
+    <messageFlow id="Msg_e_eval__P_PIP" sourceRef="e_eval" targetRef="P_PIP"/>
+  </collaboration>
+  <process id="Process_P_DEC" name="DECIDE INVESTMENT" isExecutable="false">
+    <laneSet id="LaneSet_Process_P_DEC">
+      <lane id="L_IP" name="INVESTMENT PROFESSIONAL">
+        <flowNodeRef>approve</flowNodeRef>
+        <flowNodeRef>g_ask</flowNodeRef>
+        <flowNodeRef>ask</flowNodeRef>
+      </lane>
+      <lane id="L_ADM" name="ADMINISTRATOR AGENT">
+        <flowNodeRef>explain</flowNodeRef>
+        <flowNodeRef>j_app</flowNodeRef>
+        <flowNodeRef>answer</flowNodeRef>
+        <flowNodeRef>save</flowNodeRef>
+        <flowNodeRef>g_eval</flowNodeRef>
+        <flowNodeRef>e_eval</flowNodeRef>
+        <flowNodeRef>end</flowNodeRef>
+      </lane>
+      <lane id="L_CLA" name="CLASSIFICATION MODULE">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>predict</flowNodeRef>
+      </lane>
+      <lane id="L_RIS" name="RISK &amp; DECISION MODULE">
+        <flowNodeRef>calc</flowNodeRef>
+        <flowNodeRef>limits</flowNodeRef>
+        <flowNodeRef>apply</flowNodeRef>
+        <flowNodeRef>propose</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="PREPARED SESSION RECEIVED">
+      <outgoing>Flow_start__predict</outgoing>
+      <messageEventDefinition id="Def_start"/>
+    </startEvent>
+    <scriptTask id="predict" name="PREDICT BUY, HOLD AND SELL PROBABILITIES">
+      <incoming>Flow_start__predict</incoming>
+      <outgoing>Flow_predict__calc</outgoing>
+    </scriptTask>
+    <scriptTask id="calc" name="CALCULATE RISK INDICATORS">
+      <incoming>Flow_predict__calc</incoming>
+      <outgoing>Flow_calc__limits</outgoing>
+    </scriptTask>
+    <businessRuleTask id="limits" name="CHECK RISK CONSTRAINTS">
+      <incoming>Flow_calc__limits</incoming>
+      <outgoing>Flow_limits__apply</outgoing>
+    </businessRuleTask>
+    <businessRuleTask id="apply" name="APPLY INVESTMENT PREFERENCES">
+      <incoming>Flow_limits__apply</incoming>
+      <outgoing>Flow_apply__propose</outgoing>
+    </businessRuleTask>
+    <scriptTask id="propose" name="GENERATE FINAL PROPOSAL">
+      <incoming>Flow_apply__propose</incoming>
+      <outgoing>Flow_propose__explain</outgoing>
+    </scriptTask>
+    <serviceTask id="explain" name="EXPLAIN RESULTS">
+      <incoming>Flow_propose__explain</incoming>
+      <outgoing>Flow_explain__j_app</outgoing>
+    </serviceTask>
+    <exclusiveGateway id="j_app" name="" gatewayDirection="Converging">
+      <incoming>Flow_explain__j_app</incoming>
+      <incoming>Flow_answer__j_app</incoming>
+      <outgoing>Flow_j_app__approve</outgoing>
+    </exclusiveGateway>
+    <userTask id="approve" name="INVESTMENT PROFESSIONAL: APPROVE PROPOSAL">
+      <incoming>Flow_j_app__approve</incoming>
+      <outgoing>Flow_approve__g_ask</outgoing>
+    </userTask>
+    <exclusiveGateway id="g_ask" name="QUESTION?" gatewayDirection="Diverging">
+      <incoming>Flow_approve__g_ask</incoming>
+      <outgoing>Flow_g_ask__ask</outgoing>
+      <outgoing>Flow_g_ask__save</outgoing>
+    </exclusiveGateway>
+    <userTask id="ask" name="INVESTMENT PROFESSIONAL: ASK QUESTION">
+      <incoming>Flow_g_ask__ask</incoming>
+      <outgoing>Flow_ask__answer</outgoing>
+    </userTask>
+    <serviceTask id="answer" name="ANSWER QUESTION">
+      <incoming>Flow_ask__answer</incoming>
+      <outgoing>Flow_answer__j_app</outgoing>
+    </serviceTask>
+    <scriptTask id="save" name="SAVE DECISION">
+      <incoming>Flow_g_ask__save</incoming>
+      <outgoing>Flow_save__g_eval</outgoing>
+      <dataOutputAssociation id="DOA_save__memory"><targetRef>memory</targetRef></dataOutputAssociation>
+    </scriptTask>
+    <dataStoreReference id="memory" name="MEMORY UNIT"/>
+    <exclusiveGateway id="g_eval" name="EVALUATION PHASE?" gatewayDirection="Diverging">
+      <incoming>Flow_save__g_eval</incoming>
+      <outgoing>Flow_g_eval__e_eval</outgoing>
+      <outgoing>Flow_g_eval__end</outgoing>
+    </exclusiveGateway>
+    <endEvent id="e_eval" name="EXPERT LABEL SENT">
+      <incoming>Flow_g_eval__e_eval</incoming>
+      <messageEventDefinition id="Def_e_eval"/>
+    </endEvent>
+    <endEvent id="end" name="DECISION RECORDED">
+      <incoming>Flow_g_eval__end</incoming>
+    </endEvent>
+    <sequenceFlow id="Flow_start__predict" sourceRef="start" targetRef="predict"/>
+    <sequenceFlow id="Flow_predict__calc" sourceRef="predict" targetRef="calc"/>
+    <sequenceFlow id="Flow_calc__limits" sourceRef="calc" targetRef="limits"/>
+    <sequenceFlow id="Flow_limits__apply" sourceRef="limits" targetRef="apply"/>
+    <sequenceFlow id="Flow_apply__propose" sourceRef="apply" targetRef="propose"/>
+    <sequenceFlow id="Flow_propose__explain" sourceRef="propose" targetRef="explain"/>
+    <sequenceFlow id="Flow_explain__j_app" sourceRef="explain" targetRef="j_app"/>
+    <sequenceFlow id="Flow_j_app__approve" sourceRef="j_app" targetRef="approve"/>
+    <sequenceFlow id="Flow_approve__g_ask" sourceRef="approve" targetRef="g_ask"/>
+    <sequenceFlow id="Flow_g_ask__ask" name="YES" sourceRef="g_ask" targetRef="ask"/>
+    <sequenceFlow id="Flow_ask__answer" sourceRef="ask" targetRef="answer"/>
+    <sequenceFlow id="Flow_answer__j_app" sourceRef="answer" targetRef="j_app"/>
+    <sequenceFlow id="Flow_g_ask__save" name="NO" sourceRef="g_ask" targetRef="save"/>
+    <sequenceFlow id="Flow_save__g_eval" sourceRef="save" targetRef="g_eval"/>
+    <sequenceFlow id="Flow_g_eval__e_eval" name="YES" sourceRef="g_eval" targetRef="e_eval"/>
+    <sequenceFlow id="Flow_g_eval__end" name="NO" sourceRef="g_eval" targetRef="end"/>
+    <textAnnotation id="n_calc"><text>Volatility, drawdown, ATR, liquidity</text></textAnnotation>
+    <textAnnotation id="n_apply"><text>Weights and thresholds of the professional</text></textAnnotation>
+    <association id="Assoc_calc__n_calc" sourceRef="calc" targetRef="n_calc" associationDirection="None"/>
+    <association id="Assoc_apply__n_apply" sourceRef="apply" targetRef="n_apply" associationDirection="None"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_DECIDE_TOBE" name="2.11 DECIDE INVESTMENT (service)">
+    <bpmndi:BPMNPlane id="Plane_DECIDE_TOBE" bpmnElement="Collab_DECIDE_TOBE">
+      <bpmndi:BPMNShape id="DI_P_DEC" bpmnElement="P_DEC" isHorizontal="true"><omgdc:Bounds x="60" y="40" width="1800" height="680"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_IP" bpmnElement="L_IP" isHorizontal="true"><omgdc:Bounds x="90" y="40" width="1770" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_ADM" bpmnElement="L_ADM" isHorizontal="true"><omgdc:Bounds x="90" y="190" width="1770" height="200"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_CLA" bpmnElement="L_CLA" isHorizontal="true"><omgdc:Bounds x="90" y="390" width="1770" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_RIS" bpmnElement="L_RIS" isHorizontal="true"><omgdc:Bounds x="90" y="540" width="1770" height="180"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_FEA" bpmnElement="P_FEA" isHorizontal="true"><omgdc:Bounds x="60" y="760" width="210" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_PIP" bpmnElement="P_PIP" isHorizontal="true"><omgdc:Bounds x="285" y="760" width="1575" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="152" y="452" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="141.1" y="409.2" width="57.8" height="37.8"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_predict" bpmnElement="predict"><omgdc:Bounds x="240" y="425" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_calc" bpmnElement="calc"><omgdc:Bounds x="395" y="560" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_limits" bpmnElement="limits"><omgdc:Bounds x="549" y="560" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_apply" bpmnElement="apply"><omgdc:Bounds x="703" y="560" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_propose" bpmnElement="propose"><omgdc:Bounds x="857" y="560" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_n_calc" bpmnElement="n_calc"><omgdc:Bounds x="395" y="665" width="160" height="40"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_n_apply" bpmnElement="n_apply"><omgdc:Bounds x="703" y="665" width="160" height="40"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_explain" bpmnElement="explain"><omgdc:Bounds x="980" y="215" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_j_app" bpmnElement="j_app" isMarkerVisible="true"><omgdc:Bounds x="1135" y="230" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_approve" bpmnElement="approve"><omgdc:Bounds x="1090" y="80" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_ask" bpmnElement="g_ask" isMarkerVisible="true"><omgdc:Bounds x="1270" y="100" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1264.6" y="155" width="60.8" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_ask" bpmnElement="ask"><omgdc:Bounds x="1350" y="80" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_answer" bpmnElement="answer"><omgdc:Bounds x="1360" y="215" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_save" bpmnElement="save"><omgdc:Bounds x="1510" y="215" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_memory" bpmnElement="memory"><omgdc:Bounds x="1545" y="325" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1462.4" y="343.7" width="74.6" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_eval" bpmnElement="g_eval" isMarkerVisible="true"><omgdc:Bounds x="1655" y="230" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1646.7" y="199.8" width="66.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_eval" bpmnElement="e_eval"><omgdc:Bounds x="1662" y="332" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1706" y="337.4" width="77.9" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_end" bpmnElement="end"><omgdc:Bounds x="1772" y="237" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1760" y="278" width="60.1" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_start__predict" bpmnElement="Flow_start__predict">
+        <omgdi:waypoint x="188" y="470"/>
+        <omgdi:waypoint x="240" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_predict__calc" bpmnElement="Flow_predict__calc">
+        <omgdi:waypoint x="380" y="470"/>
+        <omgdi:waypoint x="455" y="470"/>
+        <omgdi:waypoint x="455" y="560"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_calc__limits" bpmnElement="Flow_calc__limits">
+        <omgdi:waypoint x="515" y="600"/>
+        <omgdi:waypoint x="549" y="600"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_limits__apply" bpmnElement="Flow_limits__apply">
+        <omgdi:waypoint x="669" y="600"/>
+        <omgdi:waypoint x="703" y="600"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_apply__propose" bpmnElement="Flow_apply__propose">
+        <omgdi:waypoint x="823" y="600"/>
+        <omgdi:waypoint x="857" y="600"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_propose__explain" bpmnElement="Flow_propose__explain">
+        <omgdi:waypoint x="977" y="600"/>
+        <omgdi:waypoint x="1040" y="600"/>
+        <omgdi:waypoint x="1040" y="295"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_explain__j_app" bpmnElement="Flow_explain__j_app">
+        <omgdi:waypoint x="1100" y="255"/>
+        <omgdi:waypoint x="1135" y="255"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_j_app__approve" bpmnElement="Flow_j_app__approve">
+        <omgdi:waypoint x="1160" y="230"/>
+        <omgdi:waypoint x="1160" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_approve__g_ask" bpmnElement="Flow_approve__g_ask">
+        <omgdi:waypoint x="1230" y="125"/>
+        <omgdi:waypoint x="1270" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_ask__ask" bpmnElement="Flow_g_ask__ask">
+        <omgdi:waypoint x="1320" y="125"/>
+        <omgdi:waypoint x="1350" y="125"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1326" y="107" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_ask__answer" bpmnElement="Flow_ask__answer">
+        <omgdi:waypoint x="1420" y="170"/>
+        <omgdi:waypoint x="1420" y="215"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_answer__j_app" bpmnElement="Flow_answer__j_app">
+        <omgdi:waypoint x="1360" y="255"/>
+        <omgdi:waypoint x="1185" y="255"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_ask__save" bpmnElement="Flow_g_ask__save">
+        <omgdi:waypoint x="1295" y="100"/>
+        <omgdi:waypoint x="1295" y="62"/>
+        <omgdi:waypoint x="1570" y="62"/>
+        <omgdi:waypoint x="1570" y="215"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1301" y="82" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_save__g_eval" bpmnElement="Flow_save__g_eval">
+        <omgdi:waypoint x="1630" y="255"/>
+        <omgdi:waypoint x="1655" y="255"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_eval__e_eval" bpmnElement="Flow_g_eval__e_eval">
+        <omgdi:waypoint x="1680" y="280"/>
+        <omgdi:waypoint x="1680" y="332"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1686" y="284" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_eval__end" bpmnElement="Flow_g_eval__end">
+        <omgdi:waypoint x="1705" y="255"/>
+        <omgdi:waypoint x="1772" y="255"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1711" y="237" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_P_FEA__start" bpmnElement="Msg_P_FEA__start">
+        <omgdi:waypoint x="170" y="760"/>
+        <omgdi:waypoint x="170" y="488"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_P_PIP__predict" bpmnElement="Msg_P_PIP__predict">
+        <omgdi:waypoint x="310" y="760"/>
+        <omgdi:waypoint x="310" y="515"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="218.6" y="623.5" width="86.8" height="13"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_e_eval__P_PIP" bpmnElement="Msg_e_eval__P_PIP">
+        <omgdi:waypoint x="1680" y="368"/>
+        <omgdi:waypoint x="1680" y="760"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_DOA_save__memory" bpmnElement="DOA_save__memory">
+        <omgdi:waypoint x="1570" y="295"/>
+        <omgdi:waypoint x="1570" y="325"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Assoc_calc__n_calc" bpmnElement="Assoc_calc__n_calc">
+        <omgdi:waypoint x="455" y="640"/>
+        <omgdi:waypoint x="455" y="665"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Assoc_apply__n_apply" bpmnElement="Assoc_apply__n_apply">
+        <omgdi:waypoint x="763" y="640"/>
+        <omgdi:waypoint x="763" y="665"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

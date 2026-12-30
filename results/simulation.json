@@ -1,0 +1,517 @@
+{
+ "instances": 30000,
+ "classifiers": 5,
+ "raw_sessions": 6000,
+ "scenarios": {
+  "AS-IS": {
+   "exact": {
+    "visits": {
+     "CONFIGURE INGESTION SYSTEM": 16.18119150877324,
+     "CONFIGURE PREPARATION SYSTEM": 16.18119150877324,
+     "CONFIGURE SEGREGATION SYSTEM": 16.18119150877324,
+     "CONFIGURE DEVELOPMENT SYSTEM": 16.18119150877324,
+     "CONFIGURE CLASSIFICATION SYSTEM": 16.18119150877324,
+     "CONFIGURE EVALUATION SYSTEM": 16.18119150877324,
+     "CONFIGURE CLIENT-SIDE SYSTEMS": 16.18119150877324,
+     "ANALYZE COMPANY PERFORMANCE": 5062.777486521149,
+     "ANALYZE MARKET SENTIMENT": 5062.777486521149,
+     "ANALYZE TECHNICAL INDICATORS": 5062.777486521149,
+     "CHECK RISK": 5062.777486521149,
+     "DECIDE INVESTMENT": 5062.777486521149,
+     "EVALUATE CLASSIFIER": 1.0025301853254207,
+     "CHECK DATA BALANCING": 15.037952913733983,
+     "CHECK COVERAGE": 3.007590582746796,
+     "SET #ITERATIONS": 5.276474540161437,
+     "CHECK LEARNING PLOT": 5.276474511749649,
+     "CHECK VALIDATION RESULTS": 1.0552949307617154,
+     "CHECK TEST RESULTS": 1.002530184223629
+    },
+    "cost_by_task": {
+     "CONFIGURE INGESTION SYSTEM": 15310.967029431413,
+     "CONFIGURE PREPARATION SYSTEM": 46383.223647983395,
+     "CONFIGURE SEGREGATION SYSTEM": 13084.92051356948,
+     "CONFIGURE DEVELOPMENT SYSTEM": 19511.604345108946,
+     "CONFIGURE CLASSIFICATION SYSTEM": 8105.806074404865,
+     "CONFIGURE EVALUATION SYSTEM": 7269.400285316377,
+     "CONFIGURE CLIENT-SIDE SYSTEMS": 30992.159720583557,
+     "ANALYZE COMPANY PERFORMANCE": 3167634.0653246706,
+     "ANALYZE MARKET SENTIMENT": 9990682.580801373,
+     "ANALYZE TECHNICAL INDICATORS": 6758402.922306812,
+     "CHECK RISK": 6905324.724965655,
+     "DECIDE INVESTMENT": 9091695.691630809,
+     "EVALUATE CLASSIFIER": 1364.028235425786,
+     "CHECK DATA BALANCING": 22699.489164223174,
+     "CHECK COVERAGE": 11109.538858007789,
+     "SET #ITERATIONS": 1156.8142781849936,
+     "CHECK LEARNING PLOT": 5244.224699533835,
+     "CHECK VALIDATION RESULTS": 1966.584315271687,
+     "CHECK TEST RESULTS": 953.5427498077624
+    },
+    "cost": 36098892.28894618,
+    "factory": 185152.3039168531,
+    "desk": 35913739.98502932,
+    "human": 36098892.288946174,
+    "agents": 0,
+    "executions": 25458.81462101586,
+    "executions_per_session": 4.24313577016931,
+    "agent_executions": 0.0,
+    "cost_per_execution": 1417.932956672189,
+    "configurations": 16.18119150877324,
+    "configuration_cost": 140658.08161639806
+   },
+   "simulated": {
+    "visits": {
+     "CONFIGURE CLASSIFICATION SYSTEM": 16.8,
+     "CONFIGURE INGESTION SYSTEM": 16.8,
+     "CONFIGURE PREPARATION SYSTEM": 16.8,
+     "CHECK COVERAGE": 6.4,
+     "CHECK DATA BALANCING": 16.0,
+     "CONFIGURE EVALUATION SYSTEM": 16.8,
+     "CONFIGURE SEGREGATION SYSTEM": 16.8,
+     "EVALUATE CLASSIFIER": 0.8,
+     "CHECK LEARNING PLOT": 8.6,
+     "CHECK TEST RESULTS": 2.4,
+     "CHECK VALIDATION RESULTS": 2.6,
+     "CONFIGURE DEVELOPMENT SYSTEM": 16.8,
+     "SET #ITERATIONS": 9.4,
+     "ANALYZE COMPANY PERFORMANCE": 5047.0,
+     "ANALYZE MARKET SENTIMENT": 5047.0,
+     "ANALYZE TECHNICAL INDICATORS": 5047.0,
+     "CHECK RISK": 5047.0,
+     "CONFIGURE CLIENT-SIDE SYSTEMS": 16.8,
+     "DECIDE INVESTMENT": 5047.0
+    },
+    "cost_by_task": {
+     "CONFIGURE CLASSIFICATION SYSTEM": 8415.792,
+     "CONFIGURE INGESTION SYSTEM": 15896.496,
+     "CONFIGURE PREPARATION SYSTEM": 48157.032,
+     "CHECK COVERAGE": 23640.53441952,
+     "CHECK DATA BALANCING": 24151.68,
+     "CONFIGURE EVALUATION SYSTEM": 7547.400000000001,
+     "CONFIGURE SEGREGATION SYSTEM": 13585.32,
+     "EVALUATE CLASSIFIER": 1088.46856116,
+     "CHECK LEARNING PLOT": 8547.4368,
+     "CHECK TEST RESULTS": 2282.72688,
+     "CHECK VALIDATION RESULTS": 4845.204,
+     "CONFIGURE DEVELOPMENT SYSTEM": 20257.775999999998,
+     "SET #ITERATIONS": 2060.856,
+     "ANALYZE COMPANY PERFORMANCE": 3157762.5464,
+     "ANALYZE MARKET SENTIMENT": 9959547.92,
+     "ANALYZE TECHNICAL INDICATORS": 6737341.24,
+     "CHECK RISK": 6883805.180000001,
+     "CONFIGURE CLIENT-SIDE SYSTEMS": 32177.376,
+     "DECIDE INVESTMENT": 9063362.60636072
+    },
+    "cost": 36014473.5914214,
+    "factory": 212654.09866067997,
+    "desk": 35801819.49276072,
+    "human": 36014473.591421396,
+    "agents": 0,
+    "executions": 25398.8,
+    "executions_per_session": 4.233133333333333,
+    "agent_executions": 0.0,
+    "cost_per_execution": 1417.959651299329,
+    "configurations": 16.8,
+    "configuration_cost": 146037.192,
+    "handoffs": 103.4,
+    "cost_measured": 36015994.08297195,
+    "waiting": 0.0
+   },
+   "replications": {
+    "cost_mean": 36132053.016106606,
+    "cost_sd": 89259.37531223579,
+    "factory_mean": 200265.27793673798,
+    "factory_sd": 12850.31753600389,
+    "handoffs_mean": 106.52,
+    "configurations_mean": 17.56,
+    "max_waiting": 0.0
+   }
+  },
+  "STEP1": {
+   "exact": {
+    "visits": {
+     "SUGGEST PREFERENCES AND STOCKS": 2.1430948661304976,
+     "SET PREFERENCES": 2.1430948661304976,
+     "ANALYZE COMPANY PERFORMANCE": 5050.962088512422,
+     "ANALYZE MARKET SENTIMENT": 5050.962088512422,
+     "ANALYZE TECHNICAL INDICATORS": 5050.962088512422,
+     "CHECK RISK": 5050.962088512422,
+     "DECIDE INVESTMENT": 5050.962088512422,
+     "EVALUATE CLASSIFIER": 1.0001905025748121,
+     "SET #ITERATIONS": 5.264160473341757,
+     "CHECK LEARNING PLOT": 5.264160444996277,
+     "CHECK VALIDATION RESULTS": 1.052832117344734,
+     "CHECK TEST RESULTS": 1.0001905114774976
+    },
+    "cost_by_task": {
+     "SUGGEST PREFERENCES AND STOCKS": 249.88486139081604,
+     "SET PREFERENCES": 8955.736274175413,
+     "ANALYZE COMPANY PERFORMANCE": 3160241.5110740736,
+     "ANALYZE MARKET SENTIMENT": 9967366.546986872,
+     "ANALYZE TECHNICAL INDICATORS": 6742630.311197003,
+     "CHECK RISK": 6889209.231005633,
+     "DECIDE INVESTMENT": 9070477.693514787,
+     "EVALUATE CLASSIFIER": 1360.8448965293787,
+     "SET #ITERATIONS": 1154.114542175447,
+     "CHECK LEARNING PLOT": 5231.985896356459,
+     "CHECK VALIDATION RESULTS": 1961.9947639566053,
+     "CHECK TEST RESULTS": 951.3174023627635
+    },
+    "cost": 35849791.17241532,
+    "factory": 19615.993775556068,
+    "desk": 35829925.29377837,
+    "human": 35849541.28755392,
+    "agents": 249.88486139081604,
+    "executions": 25270.535071477978,
+    "executions_per_session": 4.21175584524633,
+    "agent_executions": 2.143094866129104,
+    "cost_per_execution": 1418.6300838566779,
+    "configurations": 2.1430948661304976,
+    "configuration_cost": 8955.736274175413
+   },
+   "simulated": {
+    "visits": {
+     "SUGGEST PREFERENCES AND STOCKS": 1.4,
+     "EVALUATE CLASSIFIER": 0.6,
+     "CHECK LEARNING PLOT": 7.8,
+     "CHECK TEST RESULTS": 1.2,
+     "CHECK VALIDATION RESULTS": 1.2,
+     "SET #ITERATIONS": 8.0,
+     "ANALYZE COMPANY PERFORMANCE": 5038.2,
+     "ANALYZE MARKET SENTIMENT": 5038.2,
+     "ANALYZE TECHNICAL INDICATORS": 5038.2,
+     "CHECK RISK": 5038.2,
+     "DECIDE INVESTMENT": 5038.2,
+     "SET PREFERENCES": 1.4
+    },
+    "cost_by_task": {
+     "SUGGEST PREFERENCES AND STOCKS": 163.24,
+     "EVALUATE CLASSIFIER": 816.35142087,
+     "CHECK LEARNING PLOT": 7752.326399999999,
+     "CHECK TEST RESULTS": 1141.36344,
+     "CHECK VALIDATION RESULTS": 2236.248,
+     "SET #ITERATIONS": 1753.92,
+     "ANALYZE COMPANY PERFORMANCE": 3152256.63984,
+     "ANALYZE MARKET SENTIMENT": 9942182.352,
+     "ANALYZE TECHNICAL INDICATORS": 6725593.944,
+     "CHECK RISK": 6871802.508,
+     "DECIDE INVESTMENT": 9047559.636094032,
+     "SET PREFERENCES": 5850.432
+    },
+    "cost": 35759108.9611949,
+    "factory": 19550.641260869997,
+    "desk": 35739395.07993403,
+    "human": 35758945.7211949,
+    "agents": 163.24,
+    "executions": 25211.2,
+    "executions_per_session": 4.201866666666667,
+    "agent_executions": 1.3999999999978172,
+    "cost_per_execution": 1418.375393523311,
+    "configurations": 1.4,
+    "configuration_cost": 5850.432,
+    "handoffs": 1.8,
+    "cost_measured": 35758975.029584266,
+    "waiting": 0.0
+   },
+   "replications": {
+    "cost_mean": 35846378.47124396,
+    "cost_sd": 67870.98650357572,
+    "factory_mean": 21551.819025276,
+    "factory_sd": 2692.4127065694806,
+    "handoffs_mean": 2.2,
+    "configurations_mean": 2.2,
+    "max_waiting": 0.0
+   }
+  },
+  "STEP2": {
+   "exact": {
+    "visits": {
+     "SUGGEST PREFERENCES AND STOCKS": 1.152881032892254,
+     "SET PREFERENCES": 1.152881032892254,
+     "GET STOCK API DATA": 6000.152861032893,
+     "SUMMARIZE COMPANY PERFORMANCE": 5550.141396455425,
+     "SUMMARIZE MARKET SENTIMENT": 5550.141396455425,
+     "SUMMARIZE TECHNICAL SIGNALS": 5550.141396455425,
+     "DECIDE INVESTMENT": 5050.12865853603
+    },
+    "cost_by_task": {
+     "SUGGEST PREFERENCES AND STOCKS": 134.42592843523684,
+     "SET PREFERENCES": 4817.751490732783,
+     "GET STOCK API DATA": 97517.4843739371,
+     "SUMMARIZE COMPANY PERFORMANCE": 184375.69719024922,
+     "SUMMARIZE MARKET SENTIMENT": 347993.86555775517,
+     "SUMMARIZE TECHNICAL SIGNALS": 158734.04393862517,
+     "DECIDE INVESTMENT": 9068981.026567481
+    },
+    "cost": 9862554.295047216,
+    "factory": 4817.751490732783,
+    "desk": 9068981.026567481,
+    "human": 9073798.778058214,
+    "agents": 788755.5169890018,
+    "executions": 5051.281539568922,
+    "executions_per_session": 0.8418802565948204,
+    "agent_executions": 22651.72993143206,
+    "cost_per_execution": 1796.3359806772075,
+    "configurations": 1.152881032892254,
+    "configuration_cost": 4817.751490732783
+   },
+   "simulated": {
+    "visits": {
+     "GET STOCK API DATA": 6000.4,
+     "SUGGEST PREFERENCES AND STOCKS": 1.6,
+     "SUMMARIZE COMPANY PERFORMANCE": 5556.8,
+     "DECIDE INVESTMENT": 5069.2,
+     "SET PREFERENCES": 1.6,
+     "SUMMARIZE MARKET SENTIMENT": 5556.8,
+     "SUMMARIZE TECHNICAL SIGNALS": 5556.8
+    },
+    "cost_by_task": {
+     "GET STOCK API DATA": 97521.501,
+     "SUGGEST PREFERENCES AND STOCKS": 186.56000000000003,
+     "SUMMARIZE COMPANY PERFORMANCE": 184596.896,
+     "DECIDE INVESTMENT": 9103229.190442592,
+     "SET PREFERENCES": 6686.2080000000005,
+     "SUMMARIZE MARKET SENTIMENT": 348411.36000000004,
+     "SUMMARIZE TECHNICAL SIGNALS": 158924.48
+    },
+    "cost": 9899556.195442593,
+    "factory": 6686.2080000000005,
+    "desk": 9103229.190442592,
+    "human": 9109915.398442592,
+    "agents": 789640.797,
+    "executions": 5070.8,
+    "executions_per_session": 0.8451333333333334,
+    "agent_executions": 22672.4,
+    "cost_per_execution": 1796.5440164160668,
+    "configurations": 1.6,
+    "configuration_cost": 6686.2080000000005,
+    "handoffs": 0.0,
+    "cost_measured": 9896418.491396163,
+    "waiting": 0.0
+   },
+   "replications": {
+    "cost_mean": 9868714.692799048,
+    "cost_sd": 24189.089144846374,
+    "factory_mean": 5516.1216,
+    "factory_sd": 1924.1008465079997,
+    "handoffs_mean": 0.0,
+    "configurations_mean": 1.32,
+    "max_waiting": 0.0
+   }
+  },
+  "TO-BE": {
+   "exact": {
+    "visits": {
+     "SUGGEST PREFERENCES AND STOCKS": 1.1528810328922543,
+     "SET PREFERENCES": 1.1528810328922543,
+     "GET STOCK API DATA": 6000.152861032893,
+     "SUMMARIZE COMPANY PERFORMANCE": 5550.141396455425,
+     "SUMMARIZE MARKET SENTIMENT": 5550.141396455425,
+     "SUMMARIZE TECHNICAL SIGNALS": 5550.141396455425,
+     "EXPLAIN RESULTS": 5050.12865853603,
+     "APPROVE PROPOSAL": 6312.660823170037,
+     "ANSWER QUESTION": 1262.5321646340076,
+     "ASK QUESTION": 1262.5321646340076
+    },
+    "cost_by_task": {
+     "SUGGEST PREFERENCES AND STOCKS": 134.42592843523687,
+     "SET PREFERENCES": 4817.751490732784,
+     "GET STOCK API DATA": 97517.4843739371,
+     "SUMMARIZE COMPANY PERFORMANCE": 184375.69719024922,
+     "SUMMARIZE MARKET SENTIMENT": 347993.86555775517,
+     "SUMMARIZE TECHNICAL SIGNALS": 158734.04393862517,
+     "EXPLAIN RESULTS": 122213.11353657195,
+     "APPROVE PROPOSAL": 8448880.396116752,
+     "ANSWER QUESTION": 23609.351478655946,
+     "ASK QUESTION": 586218.9346828624
+    },
+    "cost": 9974495.064294579,
+    "factory": 4817.751490732784,
+    "desk": 9035099.330799615,
+    "human": 9039917.082290348,
+    "agents": 934577.9820042297,
+    "executions": 7576.345868836936,
+    "executions_per_session": 1.2627243114728226,
+    "agent_executions": 28964.3907546021,
+    "cost_per_execution": 1193.1763991231421,
+    "configurations": 1.1528810328922543,
+    "configuration_cost": 4817.751490732784
+   },
+   "simulated": {
+    "visits": {
+     "ANSWER QUESTION": 1289.4,
+     "EXPLAIN RESULTS": 5050.0,
+     "GET STOCK API DATA": 6000.2,
+     "SUGGEST PREFERENCES AND STOCKS": 0.8,
+     "SUMMARIZE COMPANY PERFORMANCE": 5549.8,
+     "APPROVE PROPOSAL": 6339.4,
+     "ASK QUESTION": 1289.4,
+     "SET PREFERENCES": 0.8,
+     "SUMMARIZE MARKET SENTIMENT": 5549.8,
+     "SUMMARIZE TECHNICAL SIGNALS": 5549.8
+    },
+    "cost_by_task": {
+     "ANSWER QUESTION": 24111.780000000006,
+     "EXPLAIN RESULTS": 122210.00000000001,
+     "GET STOCK API DATA": 97518.25050000001,
+     "SUGGEST PREFERENCES AND STOCKS": 93.28000000000002,
+     "SUMMARIZE COMPANY PERFORMANCE": 184364.356,
+     "APPROVE PROPOSAL": 8484668.17456,
+     "ASK QUESTION": 598694.208,
+     "SET PREFERENCES": 3343.1040000000003,
+     "SUMMARIZE MARKET SENTIMENT": 347972.46,
+     "SUMMARIZE TECHNICAL SIGNALS": 158724.28
+    },
+    "cost": 10021699.893059999,
+    "factory": 3343.1040000000003,
+    "desk": 9083362.38256,
+    "human": 9086705.48656,
+    "agents": 934994.4065,
+    "executions": 7629.599999999999,
+    "executions_per_session": 1.2715999999999998,
+    "agent_executions": 28989.800000000003,
+    "cost_per_execution": 1190.9805869980078,
+    "configurations": 0.8,
+    "configuration_cost": 3343.1040000000003,
+    "handoffs": 0.0,
+    "cost_measured": 10020502.925209183,
+    "waiting": 0.0
+   },
+   "replications": {
+    "cost_mean": 9985393.969804702,
+    "cost_sd": 45248.13811073741,
+    "factory_mean": 4011.7248,
+    "factory_sd": 699.2603703365434,
+    "handoffs_mean": 0.0,
+    "configurations_mean": 0.96,
+    "max_waiting": 0.0
+   }
+  }
+ },
+ "what_if": {
+  "questions": [
+   {
+    "p": 0,
+    "questions_per_proposal": 0.0,
+    "cost": 8302144.9590203725,
+    "per_proposal": 1486.8458793149778
+   },
+   {
+    "p": 0.1,
+    "questions_per_proposal": 0.11111111111111112,
+    "cost": 9045411.672475575,
+    "per_proposal": 1634.0274067318499
+   },
+   {
+    "p": 0.2,
+    "questions_per_proposal": 0.25,
+    "cost": 9974495.064294579,
+    "per_proposal": 1818.004316002939
+   },
+   {
+    "p": 0.3333333333333333,
+    "questions_per_proposal": 0.49999999999999994,
+    "cost": 11646845.975619819,
+    "per_proposal": 2149.162912304967
+   },
+   {
+    "p": 0.5,
+    "questions_per_proposal": 1.0,
+    "cost": 14991545.380117198,
+    "per_proposal": 2811.4796260668245
+   }
+  ],
+  "task_level_limit": {
+   "share_of_reviews_with_question": 0.18914492228023727,
+   "questions_per_proposal": 0.23326600212227702,
+   "share_of_followed_proposals": 0.8636518750000004
+  },
+  "production": [
+   {
+    "production": 1000,
+    "asis": 7688685.627463661,
+    "tobe": 2134242.1899939096
+   },
+   {
+    "production": 2500,
+    "asis": 18349208.348480146,
+    "tobe": 5074355.33853365
+   },
+   {
+    "production": 5000,
+    "asis": 36098892.11183525,
+    "tobe": 9974494.977484463
+   },
+   {
+    "production": 10000,
+    "asis": 71588499.66007133,
+    "tobe": 19774747.29302217
+   }
+  ],
+  "blind_evaluation": {
+   "extra": 337444.56,
+   "share": 0.03383074108763068
+  },
+  "human_model_approval": {
+   "extra": 2843.1072727272726,
+   "share": 0.0002850377141299778
+  },
+  "cold_start": {
+   "configurations_first": 15.186339951140912,
+   "configurations_mean": 3.9595728165419857,
+   "cost_mean": 9991214.606258579
+  },
+  "fourth_agent": {
+   "tobe_per_session": 118.49168316831683,
+   "asis_per_session": 1334.92
+  },
+  "salaries": [
+   {
+    "name": "ERI (used here)",
+    "asis": 36098892.28894618,
+    "tobe": 9974495.064294579,
+    "ratio": 0.27631028078246217
+   },
+   {
+    "name": "all people paid the same",
+    "asis": 38351662.24069895,
+    "tobe": 10539879.264996057,
+    "ratio": 0.2748219672682425
+   },
+   {
+    "name": "professional paid twice as much",
+    "asis": 72043624.43369606,
+    "tobe": 19014412.146584924,
+    "ratio": 0.26392914426570063
+   },
+   {
+    "name": "agents ten times more expensive",
+    "asis": 36098892.28894618,
+    "tobe": 18385696.902332645,
+    "ratio": 0.5093147112428853
+   }
+  ],
+  "agents": {
+   "share_of_tobe": 0.09369677121298224,
+   "break_even_factor": 28.95314861647722,
+   "retry": [
+    {
+     "retry": 0,
+     "cost": 9889533.42956692
+    },
+    {
+     "retry": 0.1,
+     "cost": 9974495.064294577
+    },
+    {
+     "retry": 0.3,
+     "cost": 10144418.333749892
+    },
+    {
+     "retry": 1,
+     "cost": 10739149.776843492
+    }
+   ]
+  }
+ }
+}

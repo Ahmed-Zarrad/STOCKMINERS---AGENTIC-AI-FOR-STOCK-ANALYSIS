@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="CONFIGURE_H" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <collaboration id="Collab_CONFIGURE_H">
+    <participant id="P_CONFIGURE" name="CONFIGURE SYSTEMS" processRef="Process_P_CONFIGURE"/>
+  </collaboration>
+  <process id="Process_P_CONFIGURE" name="CONFIGURE SYSTEMS" isExecutable="false">
+    <laneSet id="LaneSet_Process_P_CONFIGURE">
+      <lane id="L_MSG" name="MESSAGING SYSTEM">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>split</flowNodeRef>
+        <flowNodeRef>join</flowNodeRef>
+        <flowNodeRef>end</flowNodeRef>
+      </lane>
+      <lane id="L_DA" name="DATA ADMINISTRATOR">
+        <flowNodeRef>t_da</flowNodeRef>
+      </lane>
+      <lane id="L_AN" name="DATA ANALYST">
+        <flowNodeRef>t_an</flowNodeRef>
+      </lane>
+      <lane id="L_SC" name="DATA SCIENTIST">
+        <flowNodeRef>t_sc</flowNodeRef>
+      </lane>
+      <lane id="L_IP" name="INVESTMENT PROFESSIONAL">
+        <flowNodeRef>t_ip</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="CONFIGURATION RECEIVED">
+      <outgoing>Flow_start__split</outgoing>
+      <messageEventDefinition id="Def_start"/>
+    </startEvent>
+    <parallelGateway id="split" name="" gatewayDirection="Diverging">
+      <incoming>Flow_start__split</incoming>
+      <outgoing>Flow_split__t_da</outgoing>
+      <outgoing>Flow_split__t_an</outgoing>
+      <outgoing>Flow_split__t_sc</outgoing>
+      <outgoing>Flow_split__t_ip</outgoing>
+    </parallelGateway>
+    <parallelGateway id="join" name="" gatewayDirection="Converging">
+      <incoming>Flow_t_da__join</incoming>
+      <incoming>Flow_t_an__join</incoming>
+      <incoming>Flow_t_sc__join</incoming>
+      <incoming>Flow_t_ip__join</incoming>
+      <outgoing>Flow_join__end</outgoing>
+    </parallelGateway>
+    <endEvent id="end" name="CONFIGURATION COMPLETED">
+      <incoming>Flow_join__end</incoming>
+      <messageEventDefinition id="Def_end"/>
+    </endEvent>
+    <userTask id="t_da" name="DATA ADMINISTRATOR: CONFIGURE INGESTION, PREPARATION AND CLASSIFICATION SYSTEMS">
+      <incoming>Flow_split__t_da</incoming>
+      <outgoing>Flow_t_da__join</outgoing>
+    </userTask>
+    <userTask id="t_an" name="DATA ANALYST: CONFIGURE SEGREGATION AND EVALUATION SYSTEMS">
+      <incoming>Flow_split__t_an</incoming>
+      <outgoing>Flow_t_an__join</outgoing>
+    </userTask>
+    <userTask id="t_sc" name="DATA SCIENTIST: CONFIGURE DEVELOPMENT SYSTEM">
+      <incoming>Flow_split__t_sc</incoming>
+      <outgoing>Flow_t_sc__join</outgoing>
+    </userTask>
+    <userTask id="t_ip" name="INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS">
+      <incoming>Flow_split__t_ip</incoming>
+      <outgoing>Flow_t_ip__join</outgoing>
+    </userTask>
+    <sequenceFlow id="Flow_start__split" sourceRef="start" targetRef="split"/>
+    <sequenceFlow id="Flow_split__t_da" sourceRef="split" targetRef="t_da"/>
+    <sequenceFlow id="Flow_t_da__join" sourceRef="t_da" targetRef="join"/>
+    <sequenceFlow id="Flow_split__t_an" sourceRef="split" targetRef="t_an"/>
+    <sequenceFlow id="Flow_t_an__join" sourceRef="t_an" targetRef="join"/>
+    <sequenceFlow id="Flow_split__t_sc" sourceRef="split" targetRef="t_sc"/>
+    <sequenceFlow id="Flow_t_sc__join" sourceRef="t_sc" targetRef="join"/>
+    <sequenceFlow id="Flow_split__t_ip" sourceRef="split" targetRef="t_ip"/>
+    <sequenceFlow id="Flow_t_ip__join" sourceRef="t_ip" targetRef="join"/>
+    <sequenceFlow id="Flow_join__end" sourceRef="join" targetRef="end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_CONFIGURE_H" name="2.1 CONFIGURE SYSTEMS (handoff)">
+    <bpmndi:BPMNPlane id="Plane_CONFIGURE_H" bpmnElement="Collab_CONFIGURE_H">
+      <bpmndi:BPMNShape id="DI_P_CONFIGURE" bpmnElement="P_CONFIGURE" isHorizontal="true"><omgdc:Bounds x="60" y="40" width="800" height="610"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_MSG" bpmnElement="L_MSG" isHorizontal="true"><omgdc:Bounds x="90" y="40" width="770" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_DA" bpmnElement="L_DA" isHorizontal="true"><omgdc:Bounds x="90" y="130" width="770" height="130"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_AN" bpmnElement="L_AN" isHorizontal="true"><omgdc:Bounds x="90" y="260" width="770" height="130"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_SC" bpmnElement="L_SC" isHorizontal="true"><omgdc:Bounds x="90" y="390" width="770" height="130"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_IP" bpmnElement="L_IP" isHorizontal="true"><omgdc:Bounds x="90" y="520" width="770" height="130"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="152" y="57" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="126" y="98" width="88.1" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_split" bpmnElement="split"><omgdc:Bounds x="265" y="50" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_join" bpmnElement="join"><omgdc:Bounds x="625" y="50" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_end" bpmnElement="end"><omgdc:Bounds x="752" y="57" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="726" y="98" width="88.1" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_t_da" bpmnElement="t_da"><omgdc:Bounds x="368" y="143" width="204" height="104"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_t_an" bpmnElement="t_an"><omgdc:Bounds x="368" y="273" width="204" height="104"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_t_sc" bpmnElement="t_sc"><omgdc:Bounds x="368" y="403" width="204" height="104"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_t_ip" bpmnElement="t_ip"><omgdc:Bounds x="368" y="533" width="204" height="104"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_start__split" bpmnElement="Flow_start__split">
+        <omgdi:waypoint x="188" y="75"/>
+        <omgdi:waypoint x="265" y="75"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_split__t_da" bpmnElement="Flow_split__t_da">
+        <omgdi:waypoint x="290" y="100"/>
+        <omgdi:waypoint x="290" y="195"/>
+        <omgdi:waypoint x="368" y="195"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_t_da__join" bpmnElement="Flow_t_da__join">
+        <omgdi:waypoint x="572" y="195"/>
+        <omgdi:waypoint x="650" y="195"/>
+        <omgdi:waypoint x="650" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_split__t_an" bpmnElement="Flow_split__t_an">
+        <omgdi:waypoint x="290" y="100"/>
+        <omgdi:waypoint x="290" y="325"/>
+        <omgdi:waypoint x="368" y="325"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_t_an__join" bpmnElement="Flow_t_an__join">
+        <omgdi:waypoint x="572" y="325"/>
+        <omgdi:waypoint x="650" y="325"/>
+        <omgdi:waypoint x="650" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_split__t_sc" bpmnElement="Flow_split__t_sc">
+        <omgdi:waypoint x="290" y="100"/>
+        <omgdi:waypoint x="290" y="455"/>
+        <omgdi:waypoint x="368" y="455"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_t_sc__join" bpmnElement="Flow_t_sc__join">
+        <omgdi:waypoint x="572" y="455"/>
+        <omgdi:waypoint x="650" y="455"/>
+        <omgdi:waypoint x="650" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_split__t_ip" bpmnElement="Flow_split__t_ip">
+        <omgdi:waypoint x="290" y="100"/>
+        <omgdi:waypoint x="290" y="585"/>
+        <omgdi:waypoint x="368" y="585"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_t_ip__join" bpmnElement="Flow_t_ip__join">
+        <omgdi:waypoint x="572" y="585"/>
+        <omgdi:waypoint x="650" y="585"/>
+        <omgdi:waypoint x="650" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_join__end" bpmnElement="Flow_join__end">
+        <omgdi:waypoint x="675" y="75"/>
+        <omgdi:waypoint x="752" y="75"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

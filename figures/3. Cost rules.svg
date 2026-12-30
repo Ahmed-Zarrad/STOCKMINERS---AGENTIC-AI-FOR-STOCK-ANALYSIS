@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1260 606" width="1260" height="606" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="blk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker>
+<marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#FFFFFF" stroke="#14213D"/></marker>
+<marker id="opn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#14213D"/></marker></defs>
+<rect x="0" y="0" width="1260" height="606" fill="#FFFFFF"/>
+<text x="28" y="28.6" font-size="16" fill="#14213D" text-anchor="start" font-weight="bold">Cost rules: cost of a step = occurrence x level x salary (brief, slides 29-37)</text>
+<text x="28" y="63.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Human scale</text>
+<rect x="20" y="72" width="100" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="70" y="87.7" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Human level</text>
+<rect x="120" y="72" width="120" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="180" y="87.7" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="240" y="72" width="380" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="430" y="87.7" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Used for</text>
+<rect x="20" y="96" width="100" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="70" y="116.7" font-size="10" fill="#14213D" text-anchor="middle">by memory</text>
+<rect x="120" y="96" width="120" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="180" y="116.7" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="240" y="96" width="380" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="430" y="116.7" font-size="10" fill="#14213D" text-anchor="middle">the same action every time: open, press a button, save, close</text>
+<rect x="20" y="130" width="100" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="70" y="150.7" font-size="10" fill="#14213D" text-anchor="middle">by category</text>
+<rect x="120" y="130" width="120" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="180" y="150.7" font-size="10" fill="#14213D" text-anchor="middle">2 x categories</text>
+<rect x="240" y="130" width="380" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="430" y="150.7" font-size="10" fill="#14213D" text-anchor="middle">choose one of n answers: yes or no = 2 x 2, BUY, HOLD or SELL = 2 x 3</text>
+<rect x="20" y="164" width="100" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="70" y="184.7" font-size="10" fill="#14213D" text-anchor="middle">by rule</text>
+<rect x="120" y="164" width="120" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="180" y="184.7" font-size="10" fill="#14213D" text-anchor="middle">3 x basic rules</text>
+<rect x="240" y="164" width="380" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="430" y="184.7" font-size="10" fill="#14213D" text-anchor="middle">read or write one value, compare one value with its limit</text>
+<rect x="20" y="198" width="100" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="70" y="218.7" font-size="10" fill="#14213D" text-anchor="middle">by experience</text>
+<rect x="120" y="198" width="120" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="180" y="218.7" font-size="10" fill="#14213D" text-anchor="middle">4 x criteria</text>
+<rect x="240" y="198" width="380" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="430" y="218.7" font-size="10" fill="#14213D" text-anchor="middle">judge a plot, a radar, four notes. The step names its criteria</text>
+<text x="648" y="63.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Agent scale</text>
+<rect x="640" y="72" width="110" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="695" y="87.7" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Agent level</text>
+<rect x="750" y="72" width="160" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="830" y="87.7" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="910" y="72" width="330" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1075" y="87.7" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Used for</text>
+<rect x="640" y="96" width="110" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="695" y="116.7" font-size="10" fill="#14213D" text-anchor="middle">by tool</text>
+<rect x="750" y="96" width="160" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="830" y="116.7" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="910" y="96" width="330" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1075" y="116.7" font-size="10" fill="#14213D" text-anchor="middle">one call without reasoning: read, save, send</text>
+<rect x="640" y="130" width="110" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="695" y="150.7" font-size="10" fill="#14213D" text-anchor="middle">by classification</text>
+<rect x="750" y="130" width="160" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="830" y="150.7" font-size="10" fill="#14213D" text-anchor="middle">2 x categories</text>
+<rect x="910" y="130" width="330" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1075" y="150.7" font-size="10" fill="#14213D" text-anchor="middle">choose a label: positive, neutral or negative = 2 x 3</text>
+<rect x="640" y="164" width="110" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="695" y="184.7" font-size="10" fill="#14213D" text-anchor="middle">by rule</text>
+<rect x="750" y="164" width="160" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="830" y="184.7" font-size="10" fill="#14213D" text-anchor="middle">3 x rules, script 1 x rules</text>
+<rect x="910" y="164" width="330" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1075" y="177.9" font-size="10" fill="#14213D" text-anchor="middle">a note of one line = 3 x 1. The rules of the indicators and the missing</text>
+<text x="1075" y="191.5" font-size="10" fill="#14213D" text-anchor="middle">samples run as a script</text>
+<rect x="640" y="198" width="110" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="695" y="218.7" font-size="10" fill="#14213D" text-anchor="middle">by interpretation</text>
+<rect x="750" y="198" width="160" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="830" y="218.7" font-size="10" fill="#14213D" text-anchor="middle">4 x criteria x modality</text>
+<rect x="910" y="198" width="330" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1075" y="211.9" font-size="10" fill="#14213D" text-anchor="middle">judge, or write a text with criteria (explanation, answer). Modality:</text>
+<text x="1075" y="225.5" font-size="10" fill="#14213D" text-anchor="middle">text or numbers 1, table 1.2, chart 1.5</text>
+<rect x="640" y="232" width="110" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="695" y="252.7" font-size="10" fill="#14213D" text-anchor="middle">repeated steps</text>
+<rect x="750" y="232" width="160" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="830" y="252.7" font-size="10" fill="#14213D" text-anchor="middle">sum x 1.10</text>
+<rect x="910" y="232" width="330" height="34" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1075" y="252.7" font-size="10" fill="#14213D" text-anchor="middle">retry 10 %: the example of slide 36, not measured yet</text>
+<text x="28" y="303.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Salaries, divided by the lowest one</text>
+<rect x="20" y="312" width="190" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="115" y="327.7" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Role</text>
+<rect x="210" y="312" width="200" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="310" y="327.7" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">European ICT profile</text>
+<rect x="410" y="312" width="440" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="630" y="327.7" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Why this profile</text>
+<rect x="850" y="312" width="190" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="945" y="327.7" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Job in the salary source</text>
+<rect x="1040" y="312" width="110" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1095" y="327.7" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Euro a year</text>
+<rect x="1150" y="312" width="90" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1195" y="327.7" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Salary</text>
+<rect x="20" y="336" width="190" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="115" y="354.7" font-size="10" fill="#14213D" text-anchor="middle">DATA ADMINISTRATOR</text>
+<rect x="210" y="336" width="200" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="310" y="354.7" font-size="10" fill="#14213D" text-anchor="middle">Data Administrator (profile 5)</text>
+<rect x="410" y="336" width="440" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="630" y="354.7" font-size="10" fill="#14213D" text-anchor="middle">administers the systems and watches over the consistency and the quality of the data</text>
+<rect x="850" y="336" width="190" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="945" y="354.7" font-size="10" fill="#14213D" text-anchor="middle">Database Administrator</text>
+<rect x="1040" y="336" width="110" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1095" y="354.7" font-size="10" fill="#14213D" text-anchor="middle">66,792</text>
+<rect x="1150" y="336" width="90" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1195" y="354.7" font-size="10" fill="#14213D" text-anchor="middle">27.83</text>
+<rect x="20" y="366" width="190" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="115" y="384.7" font-size="10" fill="#14213D" text-anchor="middle">DATA ANALYST</text>
+<rect x="210" y="366" width="200" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="310" y="384.7" font-size="10" fill="#14213D" text-anchor="middle">Data Specialist (profile 28)</text>
+<rect x="410" y="366" width="440" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="630" y="384.7" font-size="10" fill="#14213D" text-anchor="middle">delivers clean and checked data. The list has no profile called Data Analyst</text>
+<rect x="850" y="366" width="190" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="945" y="384.7" font-size="10" fill="#14213D" text-anchor="middle">Data Analyst</text>
+<rect x="1040" y="366" width="110" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1095" y="384.7" font-size="10" fill="#14213D" text-anchor="middle">71,869</text>
+<rect x="1150" y="366" width="90" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1195" y="384.7" font-size="10" fill="#14213D" text-anchor="middle">29.95</text>
+<rect x="20" y="396" width="190" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="115" y="414.7" font-size="10" fill="#14213D" text-anchor="middle">DATA SCIENTIST</text>
+<rect x="210" y="396" width="200" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="310" y="414.7" font-size="10" fill="#14213D" text-anchor="middle">Data Scientist (profile 27)</text>
+<rect x="410" y="396" width="440" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="630" y="414.7" font-size="10" fill="#14213D" text-anchor="middle">chooses the mathematical models and makes them better</text>
+<rect x="850" y="396" width="190" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="945" y="414.7" font-size="10" fill="#14213D" text-anchor="middle">Data Scientist</text>
+<rect x="1040" y="396" width="110" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1095" y="414.7" font-size="10" fill="#14213D" text-anchor="middle">87,692</text>
+<rect x="1150" y="396" width="90" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1195" y="414.7" font-size="10" fill="#14213D" text-anchor="middle">36.54</text>
+<rect x="20" y="426" width="190" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="115" y="444.7" font-size="10" fill="#14213D" text-anchor="middle">INVESTMENT PROFESSIONAL</text>
+<rect x="210" y="426" width="200" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="310" y="444.7" font-size="10" fill="#14213D" text-anchor="middle">none: not an ICT job</text>
+<rect x="410" y="426" width="440" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="630" y="444.7" font-size="10" fill="#14213D" text-anchor="middle">decides on the money. The closest job in the salary source is Portfolio Manager</text>
+<rect x="850" y="426" width="190" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="945" y="444.7" font-size="10" fill="#14213D" text-anchor="middle">Portfolio Manager</text>
+<rect x="1040" y="426" width="110" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1095" y="444.7" font-size="10" fill="#14213D" text-anchor="middle">69,656</text>
+<rect x="1150" y="426" width="90" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1195" y="444.7" font-size="10" fill="#14213D" text-anchor="middle">29.02</text>
+<rect x="20" y="456" width="190" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="115" y="474.7" font-size="10" fill="#14213D" text-anchor="middle">AI AGENTS (four)</text>
+<rect x="210" y="456" width="200" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="310" y="474.7" font-size="10" fill="#14213D" text-anchor="middle">none: not a person</text>
+<rect x="410" y="456" width="440" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="630" y="474.7" font-size="10" fill="#14213D" text-anchor="middle">one subscription of 200 dollars a month, the example of slide 29</text>
+<rect x="850" y="456" width="190" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="945" y="474.7" font-size="10" fill="#14213D" text-anchor="middle">subscription x 12 months</text>
+<rect x="1040" y="456" width="110" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1095" y="474.7" font-size="10" fill="#14213D" text-anchor="middle">2,400</text>
+<rect x="1150" y="456" width="90" height="30" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1195" y="474.7" font-size="10" fill="#14213D" text-anchor="middle">1.00</text>
+<rect x="20" y="500" width="1220" height="90" rx="5" fill="#FFF7D6" stroke="#B08900" stroke-width="1.4"/>
+<text x="28" y="527.4" font-size="11" fill="#14213D" text-anchor="start">Profiles: CWA 16458-1:2018, pages 13, 35 and 36. Salaries: average in Italy, one source for the four roles, read on 28 December 2026: ERI, erieri.com/salary/job/ ... /italy. One dollar is counted as one euro. The euro is worth more, so the agents</text>
+<text x="28" y="541.7" font-size="11" fill="#14213D" text-anchor="start">are really a little cheaper.</text>
+<text x="28" y="556.0" font-size="11" fill="#14213D" text-anchor="start">Assumption: the human scale counts mental effort and the agent scale counts computation. Only the salary makes them comparable (slide 37). The levels of the agents must be checked with 5-10 real runs (slide 35).</text>
+<text x="28" y="570.3" font-size="11" fill="#14213D" text-anchor="start">The same action has the same level in every task. Every new configuration is typed in full, also after a NO. This is a small part of the AS-IS, less than 1 % of its cost.</text>
+</svg>

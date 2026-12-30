@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 622" width="1200" height="622" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="blk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker>
+<marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#FFFFFF" stroke="#14213D"/></marker>
+<marker id="opn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#14213D"/></marker></defs>
+<rect x="0" y="0" width="1200" height="622" fill="#FFFFFF"/>
+<text x="28" y="29.3" font-size="18" fill="#14213D" text-anchor="start" font-weight="bold">Mockups 20-22: the three human tasks of the TO-BE (invented data)</text>
+<rect x="24" y="48" width="380" height="536" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<rect x="24" y="48" width="380" height="32" rx="8" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="32" y="68.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">20   INVESTMENT PROFESSIONAL: SET PREFERENCES</text>
+<rect x="36" y="90" width="330" height="40" rx="10" fill="#F0ECFA" stroke="none" stroke-width="1.4"/>
+<text x="44" y="106.4" font-size="12" fill="#14213D" text-anchor="start">Welcome back. Last time you chose technology and</text>
+<text x="44" y="122.0" font-size="12" fill="#14213D" text-anchor="start">healthcare. I start from there, change what you want.</text>
+<text x="44" y="157.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Sectors</text>
+<rect x="116" y="140" width="90" height="25" rx="12" fill="#F0ECFA" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="161" y="156.3" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">technology</text>
+<rect x="213" y="140" width="90" height="25" rx="12" fill="#F0ECFA" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="258" y="156.3" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">healthcare</text>
+<rect x="310" y="140" width="63" height="25" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="341" y="156.3" font-size="11" fill="#14213D" text-anchor="middle">energy</text>
+<text x="44" y="190.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Horizon</text>
+<rect x="116" y="173" width="57" height="25" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="144" y="189.3" font-size="11" fill="#14213D" text-anchor="middle">short</text>
+<rect x="180" y="173" width="63" height="25" rx="12" fill="#F0ECFA" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="211" y="189.3" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">medium</text>
+<rect x="250" y="173" width="50" height="25" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="275" y="189.3" font-size="11" fill="#14213D" text-anchor="middle">long</text>
+<text x="44" y="223.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Risk level</text>
+<rect x="116" y="206" width="43" height="25" rx="12" fill="#F0ECFA" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="137" y="222.3" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">low</text>
+<rect x="166" y="206" width="63" height="25" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="198" y="222.3" font-size="11" fill="#14213D" text-anchor="middle">medium</text>
+<rect x="237" y="206" width="50" height="25" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="262" y="222.3" font-size="11" fill="#14213D" text-anchor="middle">high</text>
+<text x="44" y="256.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Approach</text>
+<rect x="116" y="239" width="83" height="25" rx="12" fill="#F0ECFA" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="157" y="255.3" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">technical</text>
+<rect x="206" y="239" width="83" height="25" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="248" y="255.3" font-size="11" fill="#14213D" text-anchor="middle">sentiment</text>
+<text x="44" y="288.2" font-size="12" fill="#14213D" text-anchor="start">Largest position</text>
+<rect x="256" y="272" width="90" height="24" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="264" y="288.2" font-size="12" fill="#14213D" text-anchor="start">10 %</text>
+<text x="44" y="318.2" font-size="12" fill="#14213D" text-anchor="start">Largest accepted drawdown</text>
+<rect x="256" y="302" width="90" height="24" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="264" y="318.2" font-size="12" fill="#14213D" text-anchor="start">15 %</text>
+<rect x="36" y="340" width="356" height="52" rx="10" fill="#F0ECFA" stroke="none" stroke-width="1.4"/>
+<text x="44" y="354.6" font-size="12" fill="#14213D" text-anchor="start">I suggest 20 stocks, 12 of technology and 8 of healthcare. They</text>
+<text x="44" y="370.2" font-size="12" fill="#14213D" text-anchor="start">fit a low risk and a medium horizon: stable prices, clear trend.</text>
+<text x="44" y="385.8" font-size="12" fill="#14213D" text-anchor="start">Click one to replace it.</text>
+<rect x="36" y="400" width="82" height="23" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="77" y="415.4" font-size="11" fill="#14213D" text-anchor="middle">STOCK 01</text>
+<rect x="124" y="400" width="82" height="23" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="165" y="415.4" font-size="11" fill="#14213D" text-anchor="middle">STOCK 02</text>
+<rect x="212" y="400" width="82" height="23" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="253" y="415.4" font-size="11" fill="#14213D" text-anchor="middle">STOCK 03</text>
+<rect x="300" y="400" width="82" height="23" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="341" y="415.4" font-size="11" fill="#14213D" text-anchor="middle">STOCK 04</text>
+<rect x="36" y="428" width="82" height="23" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="44" y="443.7" font-size="12" fill="#14213D" text-anchor="start">New symbol</text>
+<rect x="124" y="428" width="82" height="23" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="165" y="443.4" font-size="11" fill="#14213D" text-anchor="middle">STOCK 06</text>
+<rect x="212" y="428" width="82" height="23" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="253" y="443.4" font-size="11" fill="#14213D" text-anchor="middle">STOCK 07</text>
+<rect x="300" y="428" width="82" height="23" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="341" y="443.4" font-size="11" fill="#14213D" text-anchor="middle">+ 13</text>
+<rect x="36" y="464" width="356" height="54" rx="10" fill="#F0ECFA" stroke="none" stroke-width="1.4"/>
+<text x="44" y="479.6" font-size="12" fill="#14213D" text-anchor="start">Summary: technology and healthcare, medium horizon, low</text>
+<text x="44" y="495.2" font-size="12" fill="#14213D" text-anchor="start">risk, technical approach, position up to 10%, drawdown up to</text>
+<text x="44" y="510.8" font-size="12" fill="#14213D" text-anchor="start">15%.</text>
+<rect x="36" y="540" width="84" height="32" rx="8" fill="#5B43A8" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="78" y="560.2" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold">CONFIRM</text>
+<rect x="132" y="540" width="68" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="166" y="560.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">CLOSE</text>
+<rect x="416" y="48" width="412" height="536" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<rect x="416" y="48" width="412" height="32" rx="8" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="424" y="68.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">21   INVESTMENT PROFESSIONAL: APPROVE PROPOSAL</text>
+<text x="436" y="103.8" font-size="11" fill="#5A6478" text-anchor="start">STOCK 07   ·   technology   ·   today</text>
+<rect x="428" y="116" width="180" height="40" rx="8" fill="#E7F4EC" stroke="#2C8754" stroke-width="1.4"/>
+<text x="518" y="141.2" font-size="15" fill="#2C8754" text-anchor="middle" font-weight="bold">Proposal: BUY</text>
+<text x="653" y="128.8" font-size="11" fill="#5A6478" text-anchor="middle">BUY</text>
+<text x="653" y="149.2" font-size="12" fill="#14213D" text-anchor="middle" font-weight="bold">62 %</text>
+<text x="717" y="128.8" font-size="11" fill="#5A6478" text-anchor="middle">HOLD</text>
+<text x="717" y="149.2" font-size="12" fill="#14213D" text-anchor="middle" font-weight="bold">27 %</text>
+<text x="781" y="128.8" font-size="11" fill="#5A6478" text-anchor="middle">SELL</text>
+<text x="781" y="149.2" font-size="12" fill="#14213D" text-anchor="middle" font-weight="bold">11 %</text>
+<text x="436" y="182.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Risk check</text>
+<rect x="428" y="192" width="91" height="24" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="473" y="207.8" font-size="11" fill="#2C8754" text-anchor="middle" font-weight="bold">✓ Volatility</text>
+<rect x="525" y="192" width="91" height="24" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="570" y="207.8" font-size="11" fill="#2C8754" text-anchor="middle" font-weight="bold">✓ Drawdown</text>
+<rect x="622" y="192" width="91" height="24" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="667" y="207.8" font-size="11" fill="#2C8754" text-anchor="middle" font-weight="bold">✓ ATR</text>
+<rect x="719" y="192" width="91" height="24" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="764" y="207.8" font-size="11" fill="#2C8754" text-anchor="middle" font-weight="bold">✓ Liquidity</text>
+<text x="436" y="242.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Why</text>
+<text x="436" y="274.2" font-size="12" fill="#2C8754" text-anchor="start" font-weight="bold">Company</text>
+<text x="516" y="266.4" font-size="12" fill="#14213D" text-anchor="start">Revenue and cash flow are higher than in the last</text>
+<text x="516" y="282.0" font-size="12" fill="#14213D" text-anchor="start">statement, debt is lower.</text>
+<text x="436" y="316.2" font-size="12" fill="#2C8754" text-anchor="start" font-weight="bold">Sentiment</text>
+<text x="516" y="308.4" font-size="12" fill="#14213D" text-anchor="start">Three good news items of five. Congress: two</text>
+<text x="516" y="324.0" font-size="12" fill="#14213D" text-anchor="start">purchases. Insiders: one small sale.</text>
+<text x="436" y="358.2" font-size="12" fill="#2C8754" text-anchor="start" font-weight="bold">Technical</text>
+<text x="516" y="358.2" font-size="12" fill="#14213D" text-anchor="start">The price is above SMA and EMA, RSI is not extreme.</text>
+<rect x="428" y="376" width="388" height="36" rx="5" fill="#FFF7D6" stroke="#B08900" stroke-width="1.4"/>
+<text x="436" y="397.9" font-size="11" fill="#14213D" text-anchor="start">Your preferences: risk low, so the size of the position is 6% instead of 10%.</text>
+<text x="436" y="436.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Your decision</text>
+<rect x="428" y="446" width="120" height="32" rx="8" fill="#5B43A8" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="488" y="466.2" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold">APPROVE BUY</text>
+<rect x="558" y="446" width="78" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="597" y="466.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">ASK</text>
+<rect x="646" y="446" width="78" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="685" y="466.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">HOLD</text>
+<rect x="734" y="446" width="78" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="773" y="466.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">SELL</text>
+<rect x="428" y="488" width="388" height="32" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="436" y="508.2" font-size="12" fill="#5A6478" text-anchor="start">Reason (only if you choose another action: HOLD or SELL)</text>
+<text x="436" y="560.9" font-size="11" fill="#5A6478" text-anchor="start">Decision support. The final authority is yours.</text>
+<rect x="738" y="540" width="78" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="777" y="560.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">CLOSE</text>
+<rect x="840" y="48" width="336" height="536" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<rect x="840" y="48" width="336" height="32" rx="8" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="848" y="68.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">22   INVESTMENT PROFESSIONAL: ASK QUESTION</text>
+<text x="860" y="103.8" font-size="11" fill="#5A6478" text-anchor="start">STOCK 07   ·   proposal BUY, 62 %</text>
+<rect x="880" y="116" width="284" height="42" rx="10" fill="#EEF0F5" stroke="none" stroke-width="1.4"/>
+<text x="888" y="133.4" font-size="12" fill="#14213D" text-anchor="start">An insider sold shares. Why is the sentiment still</text>
+<text x="888" y="149.0" font-size="12" fill="#14213D" text-anchor="start">positive?</text>
+<rect x="852" y="170" width="290" height="116" rx="10" fill="#F0ECFA" stroke="none" stroke-width="1.4"/>
+<text x="860" y="208.8" font-size="12" fill="#14213D" text-anchor="start">It was one small sale of one person. The other</text>
+<text x="860" y="224.4" font-size="12" fill="#14213D" text-anchor="start">three sources are positive: three good news items</text>
+<text x="860" y="240.0" font-size="12" fill="#14213D" text-anchor="start">of five, a sector that grows, two purchases of the</text>
+<text x="860" y="255.6" font-size="12" fill="#14213D" text-anchor="start">congress. Together they weigh more.</text>
+<text x="860" y="313.7" font-size="11" fill="#5A6478" text-anchor="start">Sources: Insider Transactions, News Sentiment, Market</text>
+<text x="860" y="328.0" font-size="11" fill="#5A6478" text-anchor="start">Trends, Congress Trading.</text>
+<rect x="852" y="350" width="312" height="38" rx="5" fill="#FFF7D6" stroke="#B08900" stroke-width="1.4"/>
+<text x="860" y="365.7" font-size="11" fill="#14213D" text-anchor="start">After the answer the same proposal comes back, and the</text>
+<text x="860" y="380.0" font-size="11" fill="#14213D" text-anchor="start">professional decides.</text>
+<rect x="852" y="496" width="312" height="34" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="860" y="517.2" font-size="12" fill="#5A6478" text-anchor="start">Type your question</text>
+<rect x="852" y="540" width="59" height="32" rx="8" fill="#5B43A8" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="881" y="560.2" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold">SEND</text>
+<rect x="923" y="540" width="194" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="1020" y="560.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">BACK TO THE PROPOSAL</text>
+</svg>

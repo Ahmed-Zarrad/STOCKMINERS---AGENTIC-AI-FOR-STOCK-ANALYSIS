@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="DEVELOP_S" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <collaboration id="Collab_DEVELOP_S">
+    <participant id="P_DEV" name="DEVELOPMENT SYSTEM" processRef="Process_P_DEV"/>
+    <participant id="P_CLASS" name="CLASSIFICATION SYSTEM" processRef="Process_P_CLASS"/>
+    <participant id="P_SEG" name="SEGREGATION SYSTEM"/>
+    <participant id="P_MSG" name="MESSAGING SYSTEM"/>
+    <messageFlow id="Msg_P_SEG__start" sourceRef="P_SEG" targetRef="start"/>
+    <messageFlow id="Msg_e_sent__c_start" sourceRef="e_sent" targetRef="c_start"/>
+    <messageFlow id="Msg_c_end__P_MSG" sourceRef="c_end" targetRef="P_MSG"/>
+    <messageFlow id="Msg_e_fail__P_MSG" sourceRef="e_fail" targetRef="P_MSG"/>
+  </collaboration>
+  <process id="Process_P_DEV" name="DEVELOPMENT SYSTEM" isExecutable="false">
+    <startEvent id="start" name="SETS RECEIVED">
+      <outgoing>Flow_start__j1</outgoing>
+      <messageEventDefinition id="Def_start"/>
+    </startEvent>
+    <exclusiveGateway id="j1" name="" gatewayDirection="Converging">
+      <incoming>Flow_start__j1</incoming>
+      <incoming>Flow_g_val__j1</incoming>
+      <outgoing>Flow_j1__avg</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="avg" name="SET AVERAGE HYPERPARAMETERS">
+      <incoming>Flow_j1__avg</incoming>
+      <outgoing>Flow_avg__j2</outgoing>
+    </scriptTask>
+    <exclusiveGateway id="j2" name="" gatewayDirection="Converging">
+      <incoming>Flow_avg__j2</incoming>
+      <incoming>Flow_g_it__j2</incoming>
+      <outgoing>Flow_j2__set_it</outgoing>
+    </exclusiveGateway>
+    <userTask id="set_it" name="DATA SCIENTIST: SET #ITERATIONS">
+      <incoming>Flow_j2__set_it</incoming>
+      <outgoing>Flow_set_it__j3</outgoing>
+    </userTask>
+    <exclusiveGateway id="j3" name="" gatewayDirection="Converging">
+      <incoming>Flow_set_it__j3</incoming>
+      <incoming>Flow_g_on2__j3</incoming>
+      <outgoing>Flow_j3__train</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="train" name="TRAIN">
+      <incoming>Flow_j3__train</incoming>
+      <outgoing>Flow_train__g_on1</outgoing>
+    </scriptTask>
+    <exclusiveGateway id="g_on1" name="ONGOING VALIDATION?" gatewayDirection="Diverging">
+      <incoming>Flow_train__g_on1</incoming>
+      <outgoing>Flow_g_on1__rep_learn</outgoing>
+      <outgoing>Flow_g_on1__j4</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="rep_learn" name="GENERATE LEARNING REPORT">
+      <incoming>Flow_g_on1__rep_learn</incoming>
+      <outgoing>Flow_rep_learn__plot</outgoing>
+    </scriptTask>
+    <userTask id="plot" name="DATA SCIENTIST: CHECK LEARNING PLOT">
+      <incoming>Flow_rep_learn__plot</incoming>
+      <outgoing>Flow_plot__g_it</outgoing>
+    </userTask>
+    <exclusiveGateway id="g_it" name="#ITERATIONS FINE?" gatewayDirection="Diverging">
+      <incoming>Flow_plot__g_it</incoming>
+      <outgoing>Flow_g_it__j4</outgoing>
+      <outgoing>Flow_g_it__j2</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="j4" name="" gatewayDirection="Converging">
+      <incoming>Flow_g_on1__j4</incoming>
+      <incoming>Flow_g_it__j4</incoming>
+      <outgoing>Flow_j4__hyper</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="hyper" name="SET HYPERPARAMETERS">
+      <incoming>Flow_j4__hyper</incoming>
+      <outgoing>Flow_hyper__g_on2</outgoing>
+    </scriptTask>
+    <exclusiveGateway id="g_on2" name="ONGOING VALIDATION?" gatewayDirection="Diverging">
+      <incoming>Flow_hyper__g_on2</incoming>
+      <outgoing>Flow_g_on2__j3</outgoing>
+      <outgoing>Flow_g_on2__rep_val</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="rep_val" name="GENERATE VALIDATION REPORT">
+      <incoming>Flow_g_on2__rep_val</incoming>
+      <outgoing>Flow_rep_val__val</outgoing>
+    </scriptTask>
+    <userTask id="val" name="DATA SCIENTIST: CHECK VALIDATION RESULTS">
+      <incoming>Flow_rep_val__val</incoming>
+      <outgoing>Flow_val__g_val</outgoing>
+    </userTask>
+    <exclusiveGateway id="g_val" name="VALID CLASSIFIER?" gatewayDirection="Diverging">
+      <incoming>Flow_val__g_val</incoming>
+      <outgoing>Flow_g_val__rep_test</outgoing>
+      <outgoing>Flow_g_val__j1</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="rep_test" name="GENERATE TEST REPORT">
+      <incoming>Flow_g_val__rep_test</incoming>
+      <outgoing>Flow_rep_test__check</outgoing>
+    </scriptTask>
+    <userTask id="check" name="DATA SCIENTIST: CHECK TEST RESULTS">
+      <incoming>Flow_rep_test__check</incoming>
+      <outgoing>Flow_check__g_test</outgoing>
+    </userTask>
+    <exclusiveGateway id="g_test" name="TEST PASSED?" gatewayDirection="Diverging">
+      <incoming>Flow_check__g_test</incoming>
+      <outgoing>Flow_g_test__e_sent</outgoing>
+      <outgoing>Flow_g_test__e_fail</outgoing>
+    </exclusiveGateway>
+    <endEvent id="e_sent" name="CLASSIFIER SENT">
+      <incoming>Flow_g_test__e_sent</incoming>
+      <messageEventDefinition id="Def_e_sent"/>
+    </endEvent>
+    <endEvent id="e_fail" name="CONFIGURATION SENT">
+      <incoming>Flow_g_test__e_fail</incoming>
+      <messageEventDefinition id="Def_e_fail"/>
+    </endEvent>
+    <sequenceFlow id="Flow_start__j1" sourceRef="start" targetRef="j1"/>
+    <sequenceFlow id="Flow_j1__avg" sourceRef="j1" targetRef="avg"/>
+    <sequenceFlow id="Flow_avg__j2" sourceRef="avg" targetRef="j2"/>
+    <sequenceFlow id="Flow_j2__set_it" sourceRef="j2" targetRef="set_it"/>
+    <sequenceFlow id="Flow_set_it__j3" sourceRef="set_it" targetRef="j3"/>
+    <sequenceFlow id="Flow_j3__train" sourceRef="j3" targetRef="train"/>
+    <sequenceFlow id="Flow_train__g_on1" sourceRef="train" targetRef="g_on1"/>
+    <sequenceFlow id="Flow_g_on1__rep_learn" name="NO" sourceRef="g_on1" targetRef="rep_learn"/>
+    <sequenceFlow id="Flow_g_on1__j4" name="YES" sourceRef="g_on1" targetRef="j4"/>
+    <sequenceFlow id="Flow_rep_learn__plot" sourceRef="rep_learn" targetRef="plot"/>
+    <sequenceFlow id="Flow_plot__g_it" sourceRef="plot" targetRef="g_it"/>
+    <sequenceFlow id="Flow_g_it__j4" name="YES" sourceRef="g_it" targetRef="j4"/>
+    <sequenceFlow id="Flow_g_it__j2" name="NO" sourceRef="g_it" targetRef="j2"/>
+    <sequenceFlow id="Flow_j4__hyper" sourceRef="j4" targetRef="hyper"/>
+    <sequenceFlow id="Flow_hyper__g_on2" sourceRef="hyper" targetRef="g_on2"/>
+    <sequenceFlow id="Flow_g_on2__j3" name="YES" sourceRef="g_on2" targetRef="j3"/>
+    <sequenceFlow id="Flow_g_on2__rep_val" name="NO" sourceRef="g_on2" targetRef="rep_val"/>
+    <sequenceFlow id="Flow_rep_val__val" sourceRef="rep_val" targetRef="val"/>
+    <sequenceFlow id="Flow_val__g_val" sourceRef="val" targetRef="g_val"/>
+    <sequenceFlow id="Flow_g_val__rep_test" name="YES" sourceRef="g_val" targetRef="rep_test"/>
+    <sequenceFlow id="Flow_g_val__j1" name="NO" sourceRef="g_val" targetRef="j1"/>
+    <sequenceFlow id="Flow_rep_test__check" sourceRef="rep_test" targetRef="check"/>
+    <sequenceFlow id="Flow_check__g_test" sourceRef="check" targetRef="g_test"/>
+    <sequenceFlow id="Flow_g_test__e_sent" name="YES" sourceRef="g_test" targetRef="e_sent"/>
+    <sequenceFlow id="Flow_g_test__e_fail" name="NO" sourceRef="g_test" targetRef="e_fail"/>
+  </process>
+  <process id="Process_P_CLASS" name="CLASSIFICATION SYSTEM" isExecutable="false">
+    <startEvent id="c_start" name="CLASSIFIER RECEIVED">
+      <outgoing>Flow_c_start__deploy</outgoing>
+      <messageEventDefinition id="Def_c_start"/>
+    </startEvent>
+    <scriptTask id="deploy" name="DEPLOY CLASSIFIER">
+      <incoming>Flow_c_start__deploy</incoming>
+      <outgoing>Flow_deploy__c_end</outgoing>
+    </scriptTask>
+    <endEvent id="c_end" name="CONFIGURATION SENT">
+      <incoming>Flow_deploy__c_end</incoming>
+      <messageEventDefinition id="Def_c_end"/>
+    </endEvent>
+    <sequenceFlow id="Flow_c_start__deploy" sourceRef="c_start" targetRef="deploy"/>
+    <sequenceFlow id="Flow_deploy__c_end" sourceRef="deploy" targetRef="c_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_DEVELOP_S" name="2.4 DEVELOP CLASSIFIER (service)">
+    <bpmndi:BPMNPlane id="Plane_DEVELOP_S" bpmnElement="Collab_DEVELOP_S">
+      <bpmndi:BPMNShape id="DI_P_DEV" bpmnElement="P_DEV" isHorizontal="true"><omgdc:Bounds x="60" y="40" width="1930" height="510"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_CLASS" bpmnElement="P_CLASS" isHorizontal="true"><omgdc:Bounds x="1486" y="590" width="504" height="140"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_SEG" bpmnElement="P_SEG" isHorizontal="true"><omgdc:Bounds x="60" y="590" width="240" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_MSG" bpmnElement="P_MSG" isHorizontal="true"><omgdc:Bounds x="1358" y="770" width="632" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="122" y="167" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="97.9" y="149.4" width="84.2" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_j1" bpmnElement="j1" isMarkerVisible="true"><omgdc:Bounds x="194" y="160" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_avg" bpmnElement="avg"><omgdc:Bounds x="280" y="145" width="146" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_j2" bpmnElement="j2" isMarkerVisible="true"><omgdc:Bounds x="462" y="160" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_set_it" bpmnElement="set_it"><omgdc:Bounds x="548" y="140" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_j3" bpmnElement="j3" isMarkerVisible="true"><omgdc:Bounds x="724" y="160" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_train" bpmnElement="train"><omgdc:Bounds x="810" y="145" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_on1" bpmnElement="g_on1" isMarkerVisible="true"><omgdc:Bounds x="980" y="160" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="970.8" y="215" width="68.4" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_rep_learn" bpmnElement="rep_learn"><omgdc:Bounds x="1080" y="145" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_plot" bpmnElement="plot"><omgdc:Bounds x="1236" y="140" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_it" bpmnElement="g_it" isMarkerVisible="true"><omgdc:Bounds x="1418" y="160" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1408.5" y="129.8" width="69" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_j4" bpmnElement="j4" isMarkerVisible="true"><omgdc:Bounds x="1516" y="160" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_hyper" bpmnElement="hyper"><omgdc:Bounds x="1602" y="145" width="146" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_on2" bpmnElement="g_on2" isMarkerVisible="true"><omgdc:Bounds x="1798" y="160" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1856" y="172.4" width="68.4" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_rep_val" bpmnElement="rep_val"><omgdc:Bounds x="588" y="360" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_val" bpmnElement="val"><omgdc:Bounds x="763" y="355" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_val" bpmnElement="g_val" isMarkerVisible="true"><omgdc:Bounds x="958" y="375" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="949.3" y="344.8" width="67.3" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_rep_test" bpmnElement="rep_test"><omgdc:Bounds x="1063" y="360" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_check" bpmnElement="check"><omgdc:Bounds x="1238" y="355" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_test" bpmnElement="g_test" isMarkerVisible="true"><omgdc:Bounds x="1433" y="375" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1418.8" y="357.4" width="78.4" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_sent" bpmnElement="e_sent"><omgdc:Bounds x="1578" y="382" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1565.3" y="351.8" width="61.4" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_fail" bpmnElement="e_fail"><omgdc:Bounds x="1440" y="472" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1484" y="477.4" width="88.1" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_c_start" bpmnElement="c_start"><omgdc:Bounds x="1578" y="637" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1565.3" y="678" width="61.4" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_deploy" bpmnElement="deploy"><omgdc:Bounds x="1674" y="615" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_c_end" bpmnElement="c_end"><omgdc:Bounds x="1854" y="637" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1828" y="606.8" width="88.1" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_start__j1" bpmnElement="Flow_start__j1">
+        <omgdi:waypoint x="158" y="185"/>
+        <omgdi:waypoint x="194" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_j1__avg" bpmnElement="Flow_j1__avg">
+        <omgdi:waypoint x="244" y="185"/>
+        <omgdi:waypoint x="280" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_avg__j2" bpmnElement="Flow_avg__j2">
+        <omgdi:waypoint x="426" y="185"/>
+        <omgdi:waypoint x="462" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_j2__set_it" bpmnElement="Flow_j2__set_it">
+        <omgdi:waypoint x="512" y="185"/>
+        <omgdi:waypoint x="548" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_set_it__j3" bpmnElement="Flow_set_it__j3">
+        <omgdi:waypoint x="688" y="185"/>
+        <omgdi:waypoint x="724" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_j3__train" bpmnElement="Flow_j3__train">
+        <omgdi:waypoint x="774" y="185"/>
+        <omgdi:waypoint x="810" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_train__g_on1" bpmnElement="Flow_train__g_on1">
+        <omgdi:waypoint x="930" y="185"/>
+        <omgdi:waypoint x="980" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_on1__rep_learn" bpmnElement="Flow_g_on1__rep_learn">
+        <omgdi:waypoint x="1030" y="185"/>
+        <omgdi:waypoint x="1080" y="185"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1036" y="167" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_on1__j4" bpmnElement="Flow_g_on1__j4">
+        <omgdi:waypoint x="1005" y="160"/>
+        <omgdi:waypoint x="1005" y="90"/>
+        <omgdi:waypoint x="1541" y="90"/>
+        <omgdi:waypoint x="1541" y="160"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1011" y="142" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_rep_learn__plot" bpmnElement="Flow_rep_learn__plot">
+        <omgdi:waypoint x="1200" y="185"/>
+        <omgdi:waypoint x="1236" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_plot__g_it" bpmnElement="Flow_plot__g_it">
+        <omgdi:waypoint x="1376" y="185"/>
+        <omgdi:waypoint x="1418" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_it__j4" bpmnElement="Flow_g_it__j4">
+        <omgdi:waypoint x="1468" y="185"/>
+        <omgdi:waypoint x="1516" y="185"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1474" y="167" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_it__j2" bpmnElement="Flow_g_it__j2">
+        <omgdi:waypoint x="1443" y="210"/>
+        <omgdi:waypoint x="1443" y="270"/>
+        <omgdi:waypoint x="487" y="270"/>
+        <omgdi:waypoint x="487" y="210"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1449" y="214" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_j4__hyper" bpmnElement="Flow_j4__hyper">
+        <omgdi:waypoint x="1566" y="185"/>
+        <omgdi:waypoint x="1602" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_hyper__g_on2" bpmnElement="Flow_hyper__g_on2">
+        <omgdi:waypoint x="1748" y="185"/>
+        <omgdi:waypoint x="1798" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_on2__j3" bpmnElement="Flow_g_on2__j3">
+        <omgdi:waypoint x="1823" y="160"/>
+        <omgdi:waypoint x="1823" y="62"/>
+        <omgdi:waypoint x="749" y="62"/>
+        <omgdi:waypoint x="749" y="160"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1829" y="142" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_on2__rep_val" bpmnElement="Flow_g_on2__rep_val">
+        <omgdi:waypoint x="1823" y="210"/>
+        <omgdi:waypoint x="1823" y="300"/>
+        <omgdi:waypoint x="648" y="300"/>
+        <omgdi:waypoint x="648" y="360"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1829" y="214" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_rep_val__val" bpmnElement="Flow_rep_val__val">
+        <omgdi:waypoint x="708" y="400"/>
+        <omgdi:waypoint x="763" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_val__g_val" bpmnElement="Flow_val__g_val">
+        <omgdi:waypoint x="903" y="400"/>
+        <omgdi:waypoint x="958" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_val__rep_test" bpmnElement="Flow_g_val__rep_test">
+        <omgdi:waypoint x="1008" y="400"/>
+        <omgdi:waypoint x="1063" y="400"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1014" y="382" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_val__j1" bpmnElement="Flow_g_val__j1">
+        <omgdi:waypoint x="983" y="425"/>
+        <omgdi:waypoint x="983" y="515"/>
+        <omgdi:waypoint x="219" y="515"/>
+        <omgdi:waypoint x="219" y="210"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="989" y="429" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_rep_test__check" bpmnElement="Flow_rep_test__check">
+        <omgdi:waypoint x="1183" y="400"/>
+        <omgdi:waypoint x="1238" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_check__g_test" bpmnElement="Flow_check__g_test">
+        <omgdi:waypoint x="1378" y="400"/>
+        <omgdi:waypoint x="1433" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_test__e_sent" bpmnElement="Flow_g_test__e_sent">
+        <omgdi:waypoint x="1483" y="400"/>
+        <omgdi:waypoint x="1578" y="400"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1489" y="382" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_test__e_fail" bpmnElement="Flow_g_test__e_fail">
+        <omgdi:waypoint x="1458" y="425"/>
+        <omgdi:waypoint x="1458" y="472"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1464" y="429" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_c_start__deploy" bpmnElement="Flow_c_start__deploy">
+        <omgdi:waypoint x="1614" y="655"/>
+        <omgdi:waypoint x="1674" y="655"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_deploy__c_end" bpmnElement="Flow_deploy__c_end">
+        <omgdi:waypoint x="1794" y="655"/>
+        <omgdi:waypoint x="1854" y="655"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_P_SEG__start" bpmnElement="Msg_P_SEG__start">
+        <omgdi:waypoint x="140" y="590"/>
+        <omgdi:waypoint x="140" y="203"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_e_sent__c_start" bpmnElement="Msg_e_sent__c_start">
+        <omgdi:waypoint x="1596" y="418"/>
+        <omgdi:waypoint x="1596" y="637"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_c_end__P_MSG" bpmnElement="Msg_c_end__P_MSG">
+        <omgdi:waypoint x="1872" y="673"/>
+        <omgdi:waypoint x="1872" y="770"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_e_fail__P_MSG" bpmnElement="Msg_e_fail__P_MSG">
+        <omgdi:waypoint x="1458" y="508"/>
+        <omgdi:waypoint x="1458" y="770"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

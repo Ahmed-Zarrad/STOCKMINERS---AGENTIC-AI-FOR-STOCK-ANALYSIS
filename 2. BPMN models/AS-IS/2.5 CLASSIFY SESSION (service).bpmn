@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="CLASSIFY_S" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <collaboration id="Collab_CLASSIFY_S">
+    <participant id="P_PRE" name="PREPARATION SYSTEM"/>
+    <participant id="P_CLASS" name="CLASSIFICATION SYSTEM" processRef="Process_P_CLASS"/>
+    <participant id="P_EVAL" name="EVALUATION SYSTEM"/>
+    <participant id="P_CLIENT" name="CLIENT-SIDE SYSTEMS"/>
+    <messageFlow id="Msg_P_PRE__start" sourceRef="P_PRE" targetRef="start"/>
+    <messageFlow id="Msg_send__P_EVAL" sourceRef="send" targetRef="P_EVAL"/>
+    <messageFlow id="Msg_end__P_CLIENT" sourceRef="end" targetRef="P_CLIENT"/>
+  </collaboration>
+  <process id="Process_P_CLASS" name="CLASSIFICATION SYSTEM" isExecutable="false">
+    <startEvent id="start" name="PREPARED SESSION RECEIVED">
+      <outgoing>Flow_start__classify</outgoing>
+      <messageEventDefinition id="Def_start"/>
+    </startEvent>
+    <scriptTask id="classify" name="CLASSIFY">
+      <incoming>Flow_start__classify</incoming>
+      <outgoing>Flow_classify__g_eval</outgoing>
+    </scriptTask>
+    <exclusiveGateway id="g_eval" name="EVALUATION PHASE?" gatewayDirection="Diverging">
+      <incoming>Flow_classify__g_eval</incoming>
+      <outgoing>Flow_g_eval__send</outgoing>
+      <outgoing>Flow_g_eval__join</outgoing>
+    </exclusiveGateway>
+    <sendTask id="send" name="SEND LABEL">
+      <incoming>Flow_g_eval__send</incoming>
+      <outgoing>Flow_send__join</outgoing>
+    </sendTask>
+    <exclusiveGateway id="join" name="" gatewayDirection="Converging">
+      <incoming>Flow_g_eval__join</incoming>
+      <incoming>Flow_send__join</incoming>
+      <outgoing>Flow_join__end</outgoing>
+    </exclusiveGateway>
+    <endEvent id="end" name="LABEL SENT">
+      <incoming>Flow_join__end</incoming>
+      <messageEventDefinition id="Def_end"/>
+    </endEvent>
+    <sequenceFlow id="Flow_start__classify" sourceRef="start" targetRef="classify"/>
+    <sequenceFlow id="Flow_classify__g_eval" sourceRef="classify" targetRef="g_eval"/>
+    <sequenceFlow id="Flow_g_eval__send" name="YES" sourceRef="g_eval" targetRef="send"/>
+    <sequenceFlow id="Flow_g_eval__join" name="NO" sourceRef="g_eval" targetRef="join"/>
+    <sequenceFlow id="Flow_send__join" sourceRef="send" targetRef="join"/>
+    <sequenceFlow id="Flow_join__end" sourceRef="join" targetRef="end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_CLASSIFY_S" name="2.5 CLASSIFY SESSION (service)">
+    <bpmndi:BPMNPlane id="Plane_CLASSIFY_S" bpmnElement="Collab_CLASSIFY_S">
+      <bpmndi:BPMNShape id="DI_P_PRE" bpmnElement="P_PRE" isHorizontal="true"><omgdc:Bounds x="60" y="40" width="220" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_CLASS" bpmnElement="P_CLASS" isHorizontal="true"><omgdc:Bounds x="60" y="130" width="800" height="230"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_EVAL" bpmnElement="P_EVAL" isHorizontal="true"><omgdc:Bounds x="456" y="400" width="180" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_CLIENT" bpmnElement="P_CLIENT" isHorizontal="true"><omgdc:Bounds x="670" y="400" width="190" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="130" y="182" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="119.1" y="223" width="57.8" height="37.8"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_classify" bpmnElement="classify"><omgdc:Bounds x="226" y="160" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_eval" bpmnElement="g_eval" isMarkerVisible="true"><omgdc:Bounds x="406" y="175" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="397.7" y="144.8" width="66.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_send" bpmnElement="send"><omgdc:Bounds x="516" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_join" bpmnElement="join" isMarkerVisible="true"><omgdc:Bounds x="696" y="175" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_end" bpmnElement="end"><omgdc:Bounds x="806" y="182" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="792.1" y="164.4" width="63.8" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_start__classify" bpmnElement="Flow_start__classify">
+        <omgdi:waypoint x="166" y="200"/>
+        <omgdi:waypoint x="226" y="200"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_classify__g_eval" bpmnElement="Flow_classify__g_eval">
+        <omgdi:waypoint x="346" y="200"/>
+        <omgdi:waypoint x="406" y="200"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_eval__send" bpmnElement="Flow_g_eval__send">
+        <omgdi:waypoint x="431" y="225"/>
+        <omgdi:waypoint x="431" y="305"/>
+        <omgdi:waypoint x="516" y="305"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="437" y="229" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_eval__join" bpmnElement="Flow_g_eval__join">
+        <omgdi:waypoint x="456" y="200"/>
+        <omgdi:waypoint x="696" y="200"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="462" y="182" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_send__join" bpmnElement="Flow_send__join">
+        <omgdi:waypoint x="636" y="305"/>
+        <omgdi:waypoint x="721" y="305"/>
+        <omgdi:waypoint x="721" y="225"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_join__end" bpmnElement="Flow_join__end">
+        <omgdi:waypoint x="746" y="200"/>
+        <omgdi:waypoint x="806" y="200"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_P_PRE__start" bpmnElement="Msg_P_PRE__start">
+        <omgdi:waypoint x="148" y="90"/>
+        <omgdi:waypoint x="148" y="182"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_send__P_EVAL" bpmnElement="Msg_send__P_EVAL">
+        <omgdi:waypoint x="576" y="345"/>
+        <omgdi:waypoint x="576" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_end__P_CLIENT" bpmnElement="Msg_end__P_CLIENT">
+        <omgdi:waypoint x="824" y="218"/>
+        <omgdi:waypoint x="824" y="400"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

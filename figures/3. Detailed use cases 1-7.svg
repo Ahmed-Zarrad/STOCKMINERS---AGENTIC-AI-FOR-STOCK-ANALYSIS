@@ -1,0 +1,768 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1260 1395" width="1260" height="1395" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="blk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker>
+<marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#FFFFFF" stroke="#14213D"/></marker>
+<marker id="opn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#14213D"/></marker></defs>
+<rect x="0" y="0" width="1260" height="1395" fill="#FFFFFF"/>
+<text x="28" y="28.6" font-size="16" fill="#14213D" text-anchor="start" font-weight="bold">Detailed use cases 1-7: ACTOR is the role in the title, cost = occurrence x level x salary</text>
+<rect x="20" y="48" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="28" y="66.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">1   DATA ADMINISTRATOR: CONFIGURE INGESTION SYSTEM</text>
+<text x="28" y="95.8" font-size="11" fill="#5A6478" text-anchor="start">Tell the Ingestion System where the records come from and when a raw session is valid.</text>
+<rect x="20" y="110" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="110" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="123.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="448" y="110" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="494" y="110" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="556" y="110" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="20" y="130" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="56" y="130" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="143.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR opens the configuration form</text>
+<rect x="448" y="130" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="130" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="130" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">27.83</text>
+<rect x="20" y="149" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="56" y="149" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="162.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM shows the form with the last values</text>
+<rect x="448" y="149" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="149" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="149" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="168" width="36" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="187.5" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="56" y="168" width="392" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="181.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR types the address of the company, sentiment and price sources and of the</text>
+<text x="64" y="194.0" font-size="10" fill="#14213D" text-anchor="start">decisions</text>
+<rect x="448" y="168" width="46" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="187.5" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="494" y="168" width="62" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="187.5" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="168" width="58" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="187.5" font-size="10" fill="#14213D" text-anchor="middle">333.96</text>
+<rect x="20" y="200" width="36" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="219.5" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="56" y="200" width="392" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="213.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR types the addresses of the Preparation System and of the Evaluation</text>
+<text x="64" y="226.0" font-size="10" fill="#14213D" text-anchor="start">System</text>
+<rect x="448" y="200" width="46" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="219.5" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="494" y="200" width="62" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="219.5" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="200" width="58" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="219.5" font-size="10" fill="#14213D" text-anchor="middle">166.98</text>
+<rect x="20" y="232" width="36" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="251.5" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="56" y="232" width="392" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="245.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR types the number of records of a session: in production, and in development</text>
+<text x="64" y="258.0" font-size="10" fill="#14213D" text-anchor="start">and evaluation</text>
+<rect x="448" y="232" width="46" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="251.5" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="494" y="232" width="62" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="251.5" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="232" width="58" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="251.5" font-size="10" fill="#14213D" text-anchor="middle">166.98</text>
+<rect x="20" y="264" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="277.0" font-size="10" fill="#14213D" text-anchor="middle">6</text>
+<rect x="56" y="264" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="277.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR sets the maximum number of missing samples</text>
+<rect x="448" y="264" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="277.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="264" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="277.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="264" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="277.0" font-size="10" fill="#14213D" text-anchor="middle">83.49</text>
+<rect x="20" y="283" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="296.0" font-size="10" fill="#14213D" text-anchor="middle">7</text>
+<rect x="56" y="283" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="296.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR chooses the phase: development or production</text>
+<rect x="448" y="283" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="296.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="283" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="296.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 2</text>
+<rect x="556" y="283" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="296.0" font-size="10" fill="#14213D" text-anchor="middle">111.32</text>
+<rect x="20" y="302" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="315.0" font-size="10" fill="#14213D" text-anchor="middle">8</text>
+<rect x="56" y="302" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="315.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR presses CONFIGURE</text>
+<rect x="448" y="302" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="315.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="302" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="315.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="302" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="315.0" font-size="10" fill="#14213D" text-anchor="middle">27.83</text>
+<rect x="20" y="321" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="334.0" font-size="10" fill="#14213D" text-anchor="middle">9</text>
+<rect x="56" y="321" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="334.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM checks the values and shows a confirmation</text>
+<rect x="448" y="321" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="334.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="321" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="334.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="321" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="334.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="340" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="353.0" font-size="10" fill="#14213D" text-anchor="middle">10</text>
+<rect x="56" y="340" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="353.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR closes the form</text>
+<rect x="448" y="340" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="353.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="340" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="353.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="340" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="353.0" font-size="10" fill="#14213D" text-anchor="middle">27.83</text>
+<rect x="20" y="359" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="359" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="373.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 27.83)</text>
+<rect x="448" y="359" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="359" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="359" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="373.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">946.22</text>
+<rect x="20" y="399" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="28" y="417.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">2   DATA ADMINISTRATOR: CONFIGURE PREPARATION SYSTEM</text>
+<text x="28" y="446.9" font-size="11" fill="#5A6478" text-anchor="start">Choose the features and the limits used to clean the data.</text>
+<rect x="20" y="461" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="461" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="474.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="448" y="461" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="474.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="494" y="461" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="474.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="556" y="461" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="474.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="20" y="481" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="494.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="56" y="481" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="494.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR opens the configuration form</text>
+<rect x="448" y="481" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="494.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="481" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="494.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="481" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="494.0" font-size="10" fill="#14213D" text-anchor="middle">27.83</text>
+<rect x="20" y="500" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="513.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="56" y="500" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="513.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM shows the form with the last values</text>
+<rect x="448" y="500" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="513.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="500" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="513.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="500" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="513.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="519" width="36" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="538.5" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="56" y="519" width="392" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="532.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR types the addresses of the Segregation System and of the Classification</text>
+<text x="64" y="545.0" font-size="10" fill="#14213D" text-anchor="start">System</text>
+<rect x="448" y="519" width="46" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="538.5" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="494" y="519" width="62" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="538.5" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="519" width="58" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="538.5" font-size="10" fill="#14213D" text-anchor="middle">166.98</text>
+<rect x="20" y="551" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="564.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="56" y="551" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="564.0" font-size="10" fill="#14213D" text-anchor="start">FOR EACH of the 15 features of the list</text>
+<rect x="448" y="551" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="564.0" font-size="10" fill="#14213D" text-anchor="middle">15</text>
+<rect x="494" y="551" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="564.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="551" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="564.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="570" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="583.0" font-size="10" fill="#14213D" text-anchor="middle">4.1</text>
+<rect x="56" y="570" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="583.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR chooses whether to extract it (12 are ticked)</text>
+<rect x="448" y="570" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="583.0" font-size="10" fill="#14213D" text-anchor="middle">15</text>
+<rect x="494" y="570" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="583.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 2</text>
+<rect x="556" y="570" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="583.0" font-size="10" fill="#14213D" text-anchor="middle">1,669.80</text>
+<rect x="20" y="589" width="36" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="608.5" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="56" y="589" width="392" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="602.0" font-size="10" fill="#14213D" text-anchor="start">FOR EACH type of value (changes of the company, sentiment, purchases - sales,</text>
+<text x="64" y="615.0" font-size="10" fill="#14213D" text-anchor="start">prices, volume)</text>
+<rect x="448" y="589" width="46" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="608.5" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="494" y="589" width="62" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="608.5" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="589" width="58" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="608.5" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="621" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="634.0" font-size="10" fill="#14213D" text-anchor="middle">5.1</text>
+<rect x="56" y="621" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="634.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR sets the minimum and the maximum</text>
+<rect x="448" y="621" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="634.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="494" y="621" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="634.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 2</text>
+<rect x="556" y="621" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="634.0" font-size="10" fill="#14213D" text-anchor="middle">834.90</text>
+<rect x="20" y="640" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="653.0" font-size="10" fill="#14213D" text-anchor="middle">6</text>
+<rect x="56" y="640" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="653.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR chooses the phase: development or production</text>
+<rect x="448" y="640" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="653.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="640" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="653.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 2</text>
+<rect x="556" y="640" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="653.0" font-size="10" fill="#14213D" text-anchor="middle">111.32</text>
+<rect x="20" y="659" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="672.0" font-size="10" fill="#14213D" text-anchor="middle">7</text>
+<rect x="56" y="659" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="672.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR presses CONFIGURE</text>
+<rect x="448" y="659" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="672.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="659" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="672.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="659" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="672.0" font-size="10" fill="#14213D" text-anchor="middle">27.83</text>
+<rect x="20" y="678" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="691.0" font-size="10" fill="#14213D" text-anchor="middle">8</text>
+<rect x="56" y="678" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="691.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM checks the values and shows a confirmation</text>
+<rect x="448" y="678" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="691.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="678" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="691.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="678" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="691.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="697" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="710.0" font-size="10" fill="#14213D" text-anchor="middle">9</text>
+<rect x="56" y="697" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="710.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR closes the form</text>
+<rect x="448" y="697" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="710.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="697" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="710.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="697" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="710.0" font-size="10" fill="#14213D" text-anchor="middle">27.83</text>
+<rect x="20" y="716" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="716" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="730.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 27.83)</text>
+<rect x="448" y="716" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="716" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="716" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="730.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">2,866.49</text>
+<rect x="20" y="756" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="28" y="774.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">3   DATA ANALYST: CONFIGURE SEGREGATION SYSTEM</text>
+<text x="28" y="803.9" font-size="11" fill="#5A6478" text-anchor="start">Define when the learning sets are large, balanced and complete enough.</text>
+<rect x="20" y="818" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="818" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="831.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="448" y="818" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="831.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="494" y="818" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="831.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="556" y="818" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="831.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="20" y="838" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="851.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="56" y="838" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="851.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR opens the configuration form</text>
+<rect x="448" y="838" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="851.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="838" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="851.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="838" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="851.0" font-size="10" fill="#14213D" text-anchor="middle">29.95</text>
+<rect x="20" y="857" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="870.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="56" y="857" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="870.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM shows the form with the last values</text>
+<rect x="448" y="857" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="870.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="857" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="870.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="857" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="870.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="876" width="36" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="895.5" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="56" y="876" width="392" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="889.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR types the addresses of the Development System and of the Messaging</text>
+<text x="64" y="902.0" font-size="10" fill="#14213D" text-anchor="start">System</text>
+<rect x="448" y="876" width="46" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="895.5" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="494" y="876" width="62" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="895.5" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="876" width="58" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="895.5" font-size="10" fill="#14213D" text-anchor="middle">179.70</text>
+<rect x="20" y="908" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="921.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="56" y="908" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="921.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR sets the number of sessions to collect</text>
+<rect x="448" y="908" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="921.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="908" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="921.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="908" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="921.0" font-size="10" fill="#14213D" text-anchor="middle">89.85</text>
+<rect x="20" y="927" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="940.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="56" y="927" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="940.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR sets the minimum number of sessions for each class</text>
+<rect x="448" y="927" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="940.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="927" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="940.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="927" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="940.0" font-size="10" fill="#14213D" text-anchor="middle">89.85</text>
+<rect x="20" y="946" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="959.0" font-size="10" fill="#14213D" text-anchor="middle">6</text>
+<rect x="56" y="946" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="959.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR sets the tolerance for the balance of the classes</text>
+<rect x="448" y="946" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="959.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="946" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="959.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="946" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="959.0" font-size="10" fill="#14213D" text-anchor="middle">89.85</text>
+<rect x="20" y="965" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="978.0" font-size="10" fill="#14213D" text-anchor="middle">7</text>
+<rect x="56" y="965" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="978.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR sets the size of the training, validation and test sets</text>
+<rect x="448" y="965" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="978.0" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="494" y="965" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="978.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="965" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="978.0" font-size="10" fill="#14213D" text-anchor="middle">269.55</text>
+<rect x="20" y="984" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="997.0" font-size="10" fill="#14213D" text-anchor="middle">8</text>
+<rect x="56" y="984" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="997.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR presses CONFIGURE</text>
+<rect x="448" y="984" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="997.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="984" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="997.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="984" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="997.0" font-size="10" fill="#14213D" text-anchor="middle">29.95</text>
+<rect x="20" y="1003" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="1016.0" font-size="10" fill="#14213D" text-anchor="middle">9</text>
+<rect x="56" y="1003" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1016.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM checks the values and shows a confirmation</text>
+<rect x="448" y="1003" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="1016.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="1003" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="1016.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="1003" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1016.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="1022" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="1035.0" font-size="10" fill="#14213D" text-anchor="middle">10</text>
+<rect x="56" y="1022" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1035.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR closes the form</text>
+<rect x="448" y="1022" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="1035.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="1022" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="1035.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="1022" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1035.0" font-size="10" fill="#14213D" text-anchor="middle">29.95</text>
+<rect x="20" y="1041" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="1041" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1055.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 29.95)</text>
+<rect x="448" y="1041" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="1041" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="1041" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1055.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">808.65</text>
+<rect x="20" y="1081" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="28" y="1099.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">4   DATA SCIENTIST: CONFIGURE DEVELOPMENT SYSTEM</text>
+<text x="28" y="1128.8" font-size="11" fill="#5A6478" text-anchor="start">Define the grid of the classifiers to try and the tolerances.</text>
+<rect x="20" y="1143" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="1143" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1156.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="448" y="1143" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="1156.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="494" y="1143" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="1156.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="556" y="1143" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1156.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="20" y="1163" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="1176.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="56" y="1163" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1176.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR opens the configuration form</text>
+<rect x="448" y="1163" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="1176.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="1163" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="1176.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="1163" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1176.0" font-size="10" fill="#14213D" text-anchor="middle">36.54</text>
+<rect x="20" y="1182" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="1195.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="56" y="1182" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1195.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM shows the form with the last values</text>
+<rect x="448" y="1182" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="1195.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="1182" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="1195.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="1182" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1195.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="1201" width="36" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="1220.5" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="56" y="1201" width="392" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1214.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR types the addresses of the Classification System and of the Messaging</text>
+<text x="64" y="1227.0" font-size="10" fill="#14213D" text-anchor="start">System</text>
+<rect x="448" y="1201" width="46" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="1220.5" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="494" y="1201" width="62" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="1220.5" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="1201" width="58" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1220.5" font-size="10" fill="#14213D" text-anchor="middle">219.24</text>
+<rect x="20" y="1233" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="1246.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="56" y="1233" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1246.0" font-size="10" fill="#14213D" text-anchor="start">FOR EACH hyperparameter (number of layers, number of neurons)</text>
+<rect x="448" y="1233" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="1246.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="494" y="1233" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="1246.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="1233" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1246.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="1252" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="1265.0" font-size="10" fill="#14213D" text-anchor="middle">4.1</text>
+<rect x="56" y="1252" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="1265.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR sets the minimum, the variation step and the maximum</text>
+<rect x="448" y="1252" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="1265.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="494" y="1252" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="1265.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 3</text>
+<rect x="556" y="1252" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1265.0" font-size="10" fill="#14213D" text-anchor="middle">657.72</text>
+<rect x="20" y="1271" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="1284.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="56" y="1271" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1284.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR sets the overfitting and the generalization tolerance</text>
+<rect x="448" y="1271" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="1284.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="494" y="1271" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="1284.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="1271" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1284.0" font-size="10" fill="#14213D" text-anchor="middle">219.24</text>
+<rect x="20" y="1290" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="1303.0" font-size="10" fill="#14213D" text-anchor="middle">6</text>
+<rect x="56" y="1290" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1303.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR presses CONFIGURE</text>
+<rect x="448" y="1290" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="1303.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="1290" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="1303.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="1290" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1303.0" font-size="10" fill="#14213D" text-anchor="middle">36.54</text>
+<rect x="20" y="1309" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="1322.0" font-size="10" fill="#14213D" text-anchor="middle">7</text>
+<rect x="56" y="1309" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1322.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM checks the values and shows a confirmation</text>
+<rect x="448" y="1309" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="1322.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="1309" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="1322.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="1309" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1322.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="1328" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="1341.0" font-size="10" fill="#14213D" text-anchor="middle">8</text>
+<rect x="56" y="1328" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1341.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR closes the form</text>
+<rect x="448" y="1328" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="1341.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="1328" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="1341.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="1328" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1341.0" font-size="10" fill="#14213D" text-anchor="middle">36.54</text>
+<rect x="20" y="1347" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="1347" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1361.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 36.54)</text>
+<rect x="448" y="1347" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="1347" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="1347" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1361.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">1,205.82</text>
+<rect x="646" y="48" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="654" y="66.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">5   DATA ADMINISTRATOR: CONFIGURE CLASSIFICATION SYSTEM</text>
+<text x="654" y="95.8" font-size="11" fill="#5A6478" text-anchor="start">Tell the Classification System where the labels go and when the phase changes.</text>
+<rect x="646" y="110" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="110" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="123.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="1074" y="110" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="1120" y="110" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="1182" y="110" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="646" y="130" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="682" y="130" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="143.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR opens the configuration form</text>
+<rect x="1074" y="130" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="130" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="130" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">27.83</text>
+<rect x="646" y="149" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="682" y="149" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="162.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM shows the form with the last values</text>
+<rect x="1074" y="149" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="149" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="1182" y="149" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="646" y="168" width="36" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="187.5" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="682" y="168" width="392" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="181.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR types the addresses of the Evaluation System, of the client-side systems</text>
+<text x="690" y="194.0" font-size="10" fill="#14213D" text-anchor="start">and of the Messaging System</text>
+<rect x="1074" y="168" width="46" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="187.5" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="1120" y="168" width="62" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="187.5" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="1182" y="168" width="58" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="187.5" font-size="10" fill="#14213D" text-anchor="middle">250.47</text>
+<rect x="646" y="200" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="213.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="682" y="200" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="213.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR sets the number of production sessions and of evaluation sessions</text>
+<rect x="1074" y="200" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="213.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="1120" y="200" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="213.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="1182" y="200" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="213.0" font-size="10" fill="#14213D" text-anchor="middle">166.98</text>
+<rect x="646" y="219" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="232.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="682" y="219" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="232.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR presses CONFIGURE</text>
+<rect x="1074" y="219" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="232.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="219" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="232.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="219" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="232.0" font-size="10" fill="#14213D" text-anchor="middle">27.83</text>
+<rect x="646" y="238" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="251.0" font-size="10" fill="#14213D" text-anchor="middle">6</text>
+<rect x="682" y="238" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="251.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM checks the values and shows a confirmation</text>
+<rect x="1074" y="238" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="251.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="238" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="251.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="1182" y="238" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="251.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="646" y="257" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="270.0" font-size="10" fill="#14213D" text-anchor="middle">7</text>
+<rect x="682" y="257" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="270.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR closes the form</text>
+<rect x="1074" y="257" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="270.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="257" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="270.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="257" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="270.0" font-size="10" fill="#14213D" text-anchor="middle">27.83</text>
+<rect x="646" y="276" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="276" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="290.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 27.83)</text>
+<rect x="1074" y="276" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1120" y="276" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1182" y="276" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="290.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">500.94</text>
+<rect x="646" y="316" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="654" y="334.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">6   DATA ANALYST: CONFIGURE EVALUATION SYSTEM</text>
+<text x="654" y="363.9" font-size="11" fill="#5A6478" text-anchor="start">Define when a classifier in use is no longer good.</text>
+<rect x="646" y="378" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="378" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="391.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="1074" y="378" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="391.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="1120" y="378" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="391.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="1182" y="378" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="391.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="646" y="398" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="411.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="682" y="398" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="411.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR opens the configuration form</text>
+<rect x="1074" y="398" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="411.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="398" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="411.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="398" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="411.0" font-size="10" fill="#14213D" text-anchor="middle">29.95</text>
+<rect x="646" y="417" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="430.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="682" y="417" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="430.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM shows the form with the last values</text>
+<rect x="1074" y="417" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="430.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="417" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="430.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="1182" y="417" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="430.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="646" y="436" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="449.0" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="682" y="436" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="449.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR types the address of the Messaging System</text>
+<rect x="1074" y="436" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="449.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="436" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="449.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="1182" y="436" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="449.0" font-size="10" fill="#14213D" text-anchor="middle">89.85</text>
+<rect x="646" y="455" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="468.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="682" y="455" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="468.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR sets the number of sufficient labels</text>
+<rect x="1074" y="455" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="468.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="455" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="468.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="1182" y="455" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="468.0" font-size="10" fill="#14213D" text-anchor="middle">89.85</text>
+<rect x="646" y="474" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="487.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="682" y="474" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="487.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR sets the maximum number of errors and of consecutive errors</text>
+<rect x="1074" y="474" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="487.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="1120" y="474" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="487.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="1182" y="474" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="487.0" font-size="10" fill="#14213D" text-anchor="middle">179.70</text>
+<rect x="646" y="493" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="506.0" font-size="10" fill="#14213D" text-anchor="middle">6</text>
+<rect x="682" y="493" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="506.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR presses CONFIGURE</text>
+<rect x="1074" y="493" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="506.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="493" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="506.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="493" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="506.0" font-size="10" fill="#14213D" text-anchor="middle">29.95</text>
+<rect x="646" y="512" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="525.0" font-size="10" fill="#14213D" text-anchor="middle">7</text>
+<rect x="682" y="512" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="525.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM checks the values and shows a confirmation</text>
+<rect x="1074" y="512" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="525.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="512" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="525.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="1182" y="512" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="525.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="646" y="531" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="544.0" font-size="10" fill="#14213D" text-anchor="middle">8</text>
+<rect x="682" y="531" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="544.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR closes the form</text>
+<rect x="1074" y="531" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="544.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="531" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="544.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="531" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="544.0" font-size="10" fill="#14213D" text-anchor="middle">29.95</text>
+<rect x="646" y="550" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="550" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="564.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 29.95)</text>
+<rect x="1074" y="550" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1120" y="550" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1182" y="550" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="564.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">449.25</text>
+<rect x="646" y="590" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="654" y="608.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">7   INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS</text>
+<text x="654" y="637.9" font-size="11" fill="#5A6478" text-anchor="start">Enter the watchlist of stocks to follow.</text>
+<rect x="646" y="652" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="652" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="665.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="1074" y="652" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="665.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="1120" y="652" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="665.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="1182" y="652" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="665.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="646" y="672" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="685.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="682" y="672" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="685.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR opens the configuration form</text>
+<rect x="1074" y="672" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="685.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="672" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="685.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="672" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="685.0" font-size="10" fill="#14213D" text-anchor="middle">29.02</text>
+<rect x="646" y="691" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="704.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="682" y="691" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="704.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM shows the form with the last values</text>
+<rect x="1074" y="691" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="704.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="691" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="704.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="1182" y="691" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="704.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="646" y="710" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="723.0" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="682" y="710" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="723.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR types the 20 stock symbols of the watchlist</text>
+<rect x="1074" y="710" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="723.0" font-size="10" fill="#14213D" text-anchor="middle">20</text>
+<rect x="1120" y="710" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="723.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="1182" y="710" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="723.0" font-size="10" fill="#14213D" text-anchor="middle">1,741.20</text>
+<rect x="646" y="729" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="742.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="682" y="729" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="742.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR types the address of the Ingestion System</text>
+<rect x="1074" y="729" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="742.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="729" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="742.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="1182" y="729" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="742.0" font-size="10" fill="#14213D" text-anchor="middle">87.06</text>
+<rect x="646" y="748" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="761.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="682" y="748" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="761.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR presses CONFIGURE</text>
+<rect x="1074" y="748" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="761.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="748" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="761.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="748" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="761.0" font-size="10" fill="#14213D" text-anchor="middle">29.02</text>
+<rect x="646" y="767" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="780.0" font-size="10" fill="#14213D" text-anchor="middle">6</text>
+<rect x="682" y="767" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="780.0" font-size="10" fill="#14213D" text-anchor="start">SYSTEM checks the values and shows a confirmation</text>
+<rect x="1074" y="767" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="780.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="767" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="780.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="1182" y="767" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="780.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="646" y="786" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="799.0" font-size="10" fill="#14213D" text-anchor="middle">7</text>
+<rect x="682" y="786" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="799.0" font-size="10" fill="#14213D" text-anchor="start">ACTOR closes the form</text>
+<rect x="1074" y="786" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="799.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="786" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="799.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="786" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="799.0" font-size="10" fill="#14213D" text-anchor="middle">29.02</text>
+<rect x="646" y="805" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="805" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="819.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 29.02)</text>
+<rect x="1074" y="805" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1120" y="805" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1182" y="805" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="819.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">1,915.32</text>
+</svg>

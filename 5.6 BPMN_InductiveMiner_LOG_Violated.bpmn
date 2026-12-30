@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="IM_LOG_Violated_0" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <process id="Process_IM_LOG_Violated_0" name="Inductive Miner of 5.4 LOG_Violated" isExecutable="false">
+    <startEvent id="start" name="START">
+      <outgoing>f54</outgoing>
+    </startEvent>
+    <exclusiveGateway id="xor1" name="" gatewayDirection="Diverging">
+      <incoming>f54</incoming>
+      <outgoing>f1</outgoing>
+      <outgoing>f52</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="xor2" name="" gatewayDirection="Converging">
+      <incoming>f1</incoming>
+      <incoming>f53</incoming>
+      <outgoing>f55</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="xor3" name="" gatewayDirection="Converging">
+      <incoming>f51</incoming>
+      <incoming>f52</incoming>
+      <outgoing>f49</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="xor4" name="" gatewayDirection="Diverging">
+      <incoming>f49</incoming>
+      <outgoing>f2</outgoing>
+      <outgoing>f3</outgoing>
+      <outgoing>f7</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="xor5" name="" gatewayDirection="Converging">
+      <incoming>f2</incoming>
+      <incoming>f4</incoming>
+      <incoming>f8</incoming>
+      <outgoing>f13</outgoing>
+    </exclusiveGateway>
+    <userTask id="user1" name="DATA ANALYST: CHECK DATA BALANCING">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+    </userTask>
+    <userTask id="user2" name="INVESTMENT PROFESSIONAL: ANALYZE COMPANY PERFORMANCE">
+      <incoming>f7</incoming>
+      <outgoing>f5</outgoing>
+    </userTask>
+    <userTask id="user3" name="INVESTMENT PROFESSIONAL: ANALYZE MARKET SENTIMENT">
+      <incoming>f5</incoming>
+      <outgoing>f6</outgoing>
+    </userTask>
+    <userTask id="user4" name="INVESTMENT PROFESSIONAL: ANALYZE TECHNICAL INDICATORS">
+      <incoming>f6</incoming>
+      <outgoing>f8</outgoing>
+    </userTask>
+    <exclusiveGateway id="xor6" name="" gatewayDirection="Diverging">
+      <incoming>f13</incoming>
+      <outgoing>f9</outgoing>
+      <outgoing>f11</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="xor7" name="" gatewayDirection="Converging">
+      <incoming>f9</incoming>
+      <incoming>f12</incoming>
+      <outgoing>f48</outgoing>
+    </exclusiveGateway>
+    <userTask id="user5" name="INVESTMENT PROFESSIONAL: CHECK RISK">
+      <incoming>f11</incoming>
+      <outgoing>f10</outgoing>
+    </userTask>
+    <userTask id="user6" name="INVESTMENT PROFESSIONAL: DECIDE INVESTMENT">
+      <incoming>f10</incoming>
+      <outgoing>f12</outgoing>
+    </userTask>
+    <exclusiveGateway id="xor8" name="" gatewayDirection="Diverging">
+      <incoming>f48</incoming>
+      <outgoing>f14</outgoing>
+      <outgoing>f46</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="xor9" name="" gatewayDirection="Converging">
+      <incoming>f14</incoming>
+      <incoming>f47</incoming>
+      <outgoing>f50</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="xor10" name="" gatewayDirection="Diverging">
+      <incoming>f46</incoming>
+      <outgoing>f15</outgoing>
+      <outgoing>f16</outgoing>
+      <outgoing>f18</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="xor11" name="" gatewayDirection="Converging">
+      <incoming>f15</incoming>
+      <incoming>f17</incoming>
+      <incoming>f19</incoming>
+      <outgoing>f41</outgoing>
+    </exclusiveGateway>
+    <userTask id="user7" name="DATA ANALYST: CHECK COVERAGE">
+      <incoming>f16</incoming>
+      <outgoing>f17</outgoing>
+    </userTask>
+    <userTask id="user8" name="DATA ANALYST: EVALUATE CLASSIFIER">
+      <incoming>f18</incoming>
+      <outgoing>f19</outgoing>
+    </userTask>
+    <exclusiveGateway id="xor12" name="" gatewayDirection="Diverging">
+      <incoming>f41</incoming>
+      <outgoing>f25</outgoing>
+      <outgoing>f39</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="xor13" name="" gatewayDirection="Converging">
+      <incoming>f26</incoming>
+      <incoming>f40</incoming>
+      <outgoing>f45</outgoing>
+    </exclusiveGateway>
+    <userTask id="user9" name="DATA ADMINISTRATOR: CONFIGURE INGESTION SYSTEM">
+      <incoming>f25</incoming>
+      <outgoing>f20</outgoing>
+    </userTask>
+    <userTask id="user10" name="DATA ADMINISTRATOR: CONFIGURE PREPARATION SYSTEM">
+      <incoming>f20</incoming>
+      <outgoing>f21</outgoing>
+    </userTask>
+    <userTask id="user11" name="DATA ANALYST: CONFIGURE SEGREGATION SYSTEM">
+      <incoming>f21</incoming>
+      <outgoing>f22</outgoing>
+    </userTask>
+    <userTask id="user12" name="DATA SCIENTIST: CONFIGURE DEVELOPMENT SYSTEM">
+      <incoming>f22</incoming>
+      <outgoing>f23</outgoing>
+    </userTask>
+    <userTask id="user13" name="DATA ADMINISTRATOR: CONFIGURE CLASSIFICATION SYSTEM">
+      <incoming>f23</incoming>
+      <outgoing>f24</outgoing>
+    </userTask>
+    <userTask id="user14" name="DATA ANALYST: CONFIGURE EVALUATION SYSTEM">
+      <incoming>f24</incoming>
+      <outgoing>f26</outgoing>
+    </userTask>
+    <exclusiveGateway id="xor14" name="" gatewayDirection="Converging">
+      <incoming>f37</incoming>
+      <incoming>f39</incoming>
+      <outgoing>f35</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="xor15" name="" gatewayDirection="Diverging">
+      <incoming>f35</incoming>
+      <outgoing>f27</outgoing>
+      <outgoing>f32</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="xor16" name="" gatewayDirection="Converging">
+      <incoming>f27</incoming>
+      <incoming>f33</incoming>
+      <outgoing>f34</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="xor17" name="" gatewayDirection="Converging">
+      <incoming>f31</incoming>
+      <incoming>f32</incoming>
+      <outgoing>f29</outgoing>
+    </exclusiveGateway>
+    <userTask id="user15" name="DATA SCIENTIST: SET #ITERATIONS">
+      <incoming>f29</incoming>
+      <outgoing>f28</outgoing>
+    </userTask>
+    <userTask id="user16" name="DATA SCIENTIST: CHECK LEARNING PLOT">
+      <incoming>f28</incoming>
+      <outgoing>f30</outgoing>
+    </userTask>
+    <exclusiveGateway id="xor18" name="" gatewayDirection="Diverging">
+      <incoming>f30</incoming>
+      <outgoing>f31</outgoing>
+      <outgoing>f33</outgoing>
+    </exclusiveGateway>
+    <userTask id="user17" name="DATA SCIENTIST: CHECK VALIDATION RESULTS">
+      <incoming>f34</incoming>
+      <outgoing>f36</outgoing>
+    </userTask>
+    <exclusiveGateway id="xor19" name="" gatewayDirection="Diverging">
+      <incoming>f36</incoming>
+      <outgoing>f37</outgoing>
+      <outgoing>f38</outgoing>
+    </exclusiveGateway>
+    <userTask id="user18" name="DATA SCIENTIST: CHECK TEST RESULTS">
+      <incoming>f38</incoming>
+      <outgoing>f40</outgoing>
+    </userTask>
+    <exclusiveGateway id="xor20" name="" gatewayDirection="Diverging">
+      <incoming>f45</incoming>
+      <outgoing>f42</outgoing>
+      <outgoing>f43</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="xor21" name="" gatewayDirection="Converging">
+      <incoming>f42</incoming>
+      <incoming>f44</incoming>
+      <outgoing>f47</outgoing>
+    </exclusiveGateway>
+    <userTask id="user19" name="INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS">
+      <incoming>f43</incoming>
+      <outgoing>f44</outgoing>
+    </userTask>
+    <exclusiveGateway id="xor22" name="" gatewayDirection="Diverging">
+      <incoming>f50</incoming>
+      <outgoing>f51</outgoing>
+      <outgoing>f53</outgoing>
+    </exclusiveGateway>
+    <endEvent id="end" name="END">
+      <incoming>f55</incoming>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="xor1" targetRef="xor2"/>
+    <sequenceFlow id="f2" sourceRef="xor4" targetRef="xor5"/>
+    <sequenceFlow id="f3" sourceRef="xor4" targetRef="user1"/>
+    <sequenceFlow id="f4" sourceRef="user1" targetRef="xor5"/>
+    <sequenceFlow id="f5" sourceRef="user2" targetRef="user3"/>
+    <sequenceFlow id="f6" sourceRef="user3" targetRef="user4"/>
+    <sequenceFlow id="f7" sourceRef="xor4" targetRef="user2"/>
+    <sequenceFlow id="f8" sourceRef="user4" targetRef="xor5"/>
+    <sequenceFlow id="f9" sourceRef="xor6" targetRef="xor7"/>
+    <sequenceFlow id="f10" sourceRef="user5" targetRef="user6"/>
+    <sequenceFlow id="f11" sourceRef="xor6" targetRef="user5"/>
+    <sequenceFlow id="f12" sourceRef="user6" targetRef="xor7"/>
+    <sequenceFlow id="f13" sourceRef="xor5" targetRef="xor6"/>
+    <sequenceFlow id="f14" sourceRef="xor8" targetRef="xor9"/>
+    <sequenceFlow id="f15" sourceRef="xor10" targetRef="xor11"/>
+    <sequenceFlow id="f16" sourceRef="xor10" targetRef="user7"/>
+    <sequenceFlow id="f17" sourceRef="user7" targetRef="xor11"/>
+    <sequenceFlow id="f18" sourceRef="xor10" targetRef="user8"/>
+    <sequenceFlow id="f19" sourceRef="user8" targetRef="xor11"/>
+    <sequenceFlow id="f20" sourceRef="user9" targetRef="user10"/>
+    <sequenceFlow id="f21" sourceRef="user10" targetRef="user11"/>
+    <sequenceFlow id="f22" sourceRef="user11" targetRef="user12"/>
+    <sequenceFlow id="f23" sourceRef="user12" targetRef="user13"/>
+    <sequenceFlow id="f24" sourceRef="user13" targetRef="user14"/>
+    <sequenceFlow id="f25" sourceRef="xor12" targetRef="user9"/>
+    <sequenceFlow id="f26" sourceRef="user14" targetRef="xor13"/>
+    <sequenceFlow id="f27" sourceRef="xor15" targetRef="xor16"/>
+    <sequenceFlow id="f28" sourceRef="user15" targetRef="user16"/>
+    <sequenceFlow id="f29" sourceRef="xor17" targetRef="user15"/>
+    <sequenceFlow id="f30" sourceRef="user16" targetRef="xor18"/>
+    <sequenceFlow id="f31" sourceRef="xor18" targetRef="xor17"/>
+    <sequenceFlow id="f32" sourceRef="xor15" targetRef="xor17"/>
+    <sequenceFlow id="f33" sourceRef="xor18" targetRef="xor16"/>
+    <sequenceFlow id="f34" sourceRef="xor16" targetRef="user17"/>
+    <sequenceFlow id="f35" sourceRef="xor14" targetRef="xor15"/>
+    <sequenceFlow id="f36" sourceRef="user17" targetRef="xor19"/>
+    <sequenceFlow id="f37" sourceRef="xor19" targetRef="xor14"/>
+    <sequenceFlow id="f38" sourceRef="xor19" targetRef="user18"/>
+    <sequenceFlow id="f39" sourceRef="xor12" targetRef="xor14"/>
+    <sequenceFlow id="f40" sourceRef="user18" targetRef="xor13"/>
+    <sequenceFlow id="f41" sourceRef="xor11" targetRef="xor12"/>
+    <sequenceFlow id="f42" sourceRef="xor20" targetRef="xor21"/>
+    <sequenceFlow id="f43" sourceRef="xor20" targetRef="user19"/>
+    <sequenceFlow id="f44" sourceRef="user19" targetRef="xor21"/>
+    <sequenceFlow id="f45" sourceRef="xor13" targetRef="xor20"/>
+    <sequenceFlow id="f46" sourceRef="xor8" targetRef="xor10"/>
+    <sequenceFlow id="f47" sourceRef="xor21" targetRef="xor9"/>
+    <sequenceFlow id="f48" sourceRef="xor7" targetRef="xor8"/>
+    <sequenceFlow id="f49" sourceRef="xor3" targetRef="xor4"/>
+    <sequenceFlow id="f50" sourceRef="xor9" targetRef="xor22"/>
+    <sequenceFlow id="f51" sourceRef="xor22" targetRef="xor3"/>
+    <sequenceFlow id="f52" sourceRef="xor1" targetRef="xor3"/>
+    <sequenceFlow id="f53" sourceRef="xor22" targetRef="xor2"/>
+    <sequenceFlow id="f54" sourceRef="start" targetRef="xor1"/>
+    <sequenceFlow id="f55" sourceRef="xor2" targetRef="end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_IM_LOG_Violated_0" name="Inductive Miner of 5.4 LOG_Violated">
+    <bpmndi:BPMNPlane id="Plane_IM_LOG_Violated_0" bpmnElement="Process_IM_LOG_Violated_0">
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="42" y="122" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="42.8" y="163" width="34.4" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor1" bpmnElement="xor1" isMarkerVisible="true"><omgdc:Bounds x="108" y="115" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor2" bpmnElement="xor2" isMarkerVisible="true"><omgdc:Bounds x="1932" y="1081" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor3" bpmnElement="xor3" isMarkerVisible="true"><omgdc:Bounds x="188" y="115" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor4" bpmnElement="xor4" isMarkerVisible="true"><omgdc:Bounds x="298" y="115" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor5" bpmnElement="xor5" isMarkerVisible="true"><omgdc:Bounds x="876" y="115" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user1" bpmnElement="user1"><omgdc:Bounds x="378" y="96" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user2" bpmnElement="user2"><omgdc:Bounds x="378" y="214" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user3" bpmnElement="user3"><omgdc:Bounds x="544" y="214" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user4" bpmnElement="user4"><omgdc:Bounds x="710" y="214" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor6" bpmnElement="xor6" isMarkerVisible="true"><omgdc:Bounds x="956" y="115" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor7" bpmnElement="xor7" isMarkerVisible="true"><omgdc:Bounds x="1368" y="115" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user5" bpmnElement="user5"><omgdc:Bounds x="1036" y="96" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user6" bpmnElement="user6"><omgdc:Bounds x="1202" y="96" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor8" bpmnElement="xor8" isMarkerVisible="true"><omgdc:Bounds x="298" y="437" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor9" bpmnElement="xor9" isMarkerVisible="true"><omgdc:Bounds x="1742" y="1081" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor10" bpmnElement="xor10" isMarkerVisible="true"><omgdc:Bounds x="408" y="437" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor11" bpmnElement="xor11" isMarkerVisible="true"><omgdc:Bounds x="654" y="437" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user7" bpmnElement="user7"><omgdc:Bounds x="488" y="418" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user8" bpmnElement="user8"><omgdc:Bounds x="488" y="536" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor12" bpmnElement="xor12" isMarkerVisible="true"><omgdc:Bounds x="408" y="703" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor13" bpmnElement="xor13" isMarkerVisible="true"><omgdc:Bounds x="1632" y="703" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user9" bpmnElement="user9"><omgdc:Bounds x="488" y="684" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user10" bpmnElement="user10"><omgdc:Bounds x="654" y="684" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user11" bpmnElement="user11"><omgdc:Bounds x="820" y="684" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user12" bpmnElement="user12"><omgdc:Bounds x="986" y="684" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user13" bpmnElement="user13"><omgdc:Bounds x="1152" y="684" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user14" bpmnElement="user14"><omgdc:Bounds x="1318" y="684" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor14" bpmnElement="xor14" isMarkerVisible="true"><omgdc:Bounds x="488" y="849" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor15" bpmnElement="xor15" isMarkerVisible="true"><omgdc:Bounds x="568" y="849" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor16" bpmnElement="xor16" isMarkerVisible="true"><omgdc:Bounds x="1140" y="849" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor17" bpmnElement="xor17" isMarkerVisible="true"><omgdc:Bounds x="648" y="849" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user15" bpmnElement="user15"><omgdc:Bounds x="728" y="830" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user16" bpmnElement="user16"><omgdc:Bounds x="894" y="830" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor18" bpmnElement="xor18" isMarkerVisible="true"><omgdc:Bounds x="1060" y="849" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user17" bpmnElement="user17"><omgdc:Bounds x="1220" y="830" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor19" bpmnElement="xor19" isMarkerVisible="true"><omgdc:Bounds x="1386" y="849" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user18" bpmnElement="user18"><omgdc:Bounds x="1466" y="830" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor20" bpmnElement="xor20" isMarkerVisible="true"><omgdc:Bounds x="408" y="1081" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor21" bpmnElement="xor21" isMarkerVisible="true"><omgdc:Bounds x="654" y="1081" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_user19" bpmnElement="user19"><omgdc:Bounds x="488" y="1062" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_xor22" bpmnElement="xor22" isMarkerVisible="true"><omgdc:Bounds x="1852" y="1081" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_end" bpmnElement="end"><omgdc:Bounds x="2012" y="1088" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="2018.9" y="1129" width="22.2" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_f1" bpmnElement="f1">
+        <omgdi:waypoint x="133" y="115"/>
+        <omgdi:waypoint x="133" y="46"/>
+        <omgdi:waypoint x="1957" y="46"/>
+        <omgdi:waypoint x="1957" y="1081"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f2" bpmnElement="f2">
+        <omgdi:waypoint x="323" y="115"/>
+        <omgdi:waypoint x="323" y="74"/>
+        <omgdi:waypoint x="901" y="74"/>
+        <omgdi:waypoint x="901" y="115"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f3" bpmnElement="f3">
+        <omgdi:waypoint x="348" y="140"/>
+        <omgdi:waypoint x="378" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f4" bpmnElement="f4">
+        <omgdi:waypoint x="514" y="140"/>
+        <omgdi:waypoint x="876" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f5" bpmnElement="f5">
+        <omgdi:waypoint x="514" y="258"/>
+        <omgdi:waypoint x="544" y="258"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f6" bpmnElement="f6">
+        <omgdi:waypoint x="680" y="258"/>
+        <omgdi:waypoint x="710" y="258"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f7" bpmnElement="f7">
+        <omgdi:waypoint x="323" y="165"/>
+        <omgdi:waypoint x="323" y="258"/>
+        <omgdi:waypoint x="378" y="258"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f8" bpmnElement="f8">
+        <omgdi:waypoint x="846" y="258"/>
+        <omgdi:waypoint x="901" y="258"/>
+        <omgdi:waypoint x="901" y="165"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f9" bpmnElement="f9">
+        <omgdi:waypoint x="981" y="115"/>
+        <omgdi:waypoint x="981" y="74"/>
+        <omgdi:waypoint x="1393" y="74"/>
+        <omgdi:waypoint x="1393" y="115"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f10" bpmnElement="f10">
+        <omgdi:waypoint x="1172" y="140"/>
+        <omgdi:waypoint x="1202" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f11" bpmnElement="f11">
+        <omgdi:waypoint x="1006" y="140"/>
+        <omgdi:waypoint x="1036" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f12" bpmnElement="f12">
+        <omgdi:waypoint x="1338" y="140"/>
+        <omgdi:waypoint x="1368" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f13" bpmnElement="f13">
+        <omgdi:waypoint x="926" y="140"/>
+        <omgdi:waypoint x="956" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f14" bpmnElement="f14">
+        <omgdi:waypoint x="323" y="437"/>
+        <omgdi:waypoint x="323" y="368"/>
+        <omgdi:waypoint x="1767" y="368"/>
+        <omgdi:waypoint x="1767" y="1081"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f15" bpmnElement="f15">
+        <omgdi:waypoint x="433" y="437"/>
+        <omgdi:waypoint x="433" y="396"/>
+        <omgdi:waypoint x="679" y="396"/>
+        <omgdi:waypoint x="679" y="437"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f16" bpmnElement="f16">
+        <omgdi:waypoint x="458" y="462"/>
+        <omgdi:waypoint x="488" y="462"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f17" bpmnElement="f17">
+        <omgdi:waypoint x="624" y="462"/>
+        <omgdi:waypoint x="654" y="462"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f18" bpmnElement="f18">
+        <omgdi:waypoint x="433" y="487"/>
+        <omgdi:waypoint x="433" y="580"/>
+        <omgdi:waypoint x="488" y="580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f19" bpmnElement="f19">
+        <omgdi:waypoint x="624" y="580"/>
+        <omgdi:waypoint x="679" y="580"/>
+        <omgdi:waypoint x="679" y="487"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f20" bpmnElement="f20">
+        <omgdi:waypoint x="624" y="728"/>
+        <omgdi:waypoint x="654" y="728"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f21" bpmnElement="f21">
+        <omgdi:waypoint x="790" y="728"/>
+        <omgdi:waypoint x="820" y="728"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f22" bpmnElement="f22">
+        <omgdi:waypoint x="956" y="728"/>
+        <omgdi:waypoint x="986" y="728"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f23" bpmnElement="f23">
+        <omgdi:waypoint x="1122" y="728"/>
+        <omgdi:waypoint x="1152" y="728"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f24" bpmnElement="f24">
+        <omgdi:waypoint x="1288" y="728"/>
+        <omgdi:waypoint x="1318" y="728"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f25" bpmnElement="f25">
+        <omgdi:waypoint x="458" y="728"/>
+        <omgdi:waypoint x="488" y="728"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f26" bpmnElement="f26">
+        <omgdi:waypoint x="1454" y="728"/>
+        <omgdi:waypoint x="1632" y="728"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f27" bpmnElement="f27">
+        <omgdi:waypoint x="593" y="849"/>
+        <omgdi:waypoint x="593" y="808"/>
+        <omgdi:waypoint x="1165" y="808"/>
+        <omgdi:waypoint x="1165" y="849"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f28" bpmnElement="f28">
+        <omgdi:waypoint x="864" y="874"/>
+        <omgdi:waypoint x="894" y="874"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f29" bpmnElement="f29">
+        <omgdi:waypoint x="698" y="874"/>
+        <omgdi:waypoint x="728" y="874"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f30" bpmnElement="f30">
+        <omgdi:waypoint x="1030" y="874"/>
+        <omgdi:waypoint x="1060" y="874"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f31" bpmnElement="f31">
+        <omgdi:waypoint x="1085" y="899"/>
+        <omgdi:waypoint x="1085" y="940"/>
+        <omgdi:waypoint x="673" y="940"/>
+        <omgdi:waypoint x="673" y="899"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f32" bpmnElement="f32">
+        <omgdi:waypoint x="618" y="874"/>
+        <omgdi:waypoint x="648" y="874"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f33" bpmnElement="f33">
+        <omgdi:waypoint x="1110" y="874"/>
+        <omgdi:waypoint x="1140" y="874"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f34" bpmnElement="f34">
+        <omgdi:waypoint x="1190" y="874"/>
+        <omgdi:waypoint x="1220" y="874"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f35" bpmnElement="f35">
+        <omgdi:waypoint x="538" y="874"/>
+        <omgdi:waypoint x="568" y="874"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f36" bpmnElement="f36">
+        <omgdi:waypoint x="1356" y="874"/>
+        <omgdi:waypoint x="1386" y="874"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f37" bpmnElement="f37">
+        <omgdi:waypoint x="1411" y="899"/>
+        <omgdi:waypoint x="1411" y="968"/>
+        <omgdi:waypoint x="513" y="968"/>
+        <omgdi:waypoint x="513" y="899"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f38" bpmnElement="f38">
+        <omgdi:waypoint x="1436" y="874"/>
+        <omgdi:waypoint x="1466" y="874"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f39" bpmnElement="f39">
+        <omgdi:waypoint x="433" y="753"/>
+        <omgdi:waypoint x="433" y="874"/>
+        <omgdi:waypoint x="488" y="874"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f40" bpmnElement="f40">
+        <omgdi:waypoint x="1602" y="874"/>
+        <omgdi:waypoint x="1657" y="874"/>
+        <omgdi:waypoint x="1657" y="753"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f41" bpmnElement="f41">
+        <omgdi:waypoint x="704" y="462"/>
+        <omgdi:waypoint x="1706" y="462"/>
+        <omgdi:waypoint x="1706" y="654"/>
+        <omgdi:waypoint x="384" y="654"/>
+        <omgdi:waypoint x="384" y="728"/>
+        <omgdi:waypoint x="408" y="728"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f42" bpmnElement="f42">
+        <omgdi:waypoint x="433" y="1081"/>
+        <omgdi:waypoint x="433" y="1040"/>
+        <omgdi:waypoint x="679" y="1040"/>
+        <omgdi:waypoint x="679" y="1081"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f43" bpmnElement="f43">
+        <omgdi:waypoint x="458" y="1106"/>
+        <omgdi:waypoint x="488" y="1106"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f44" bpmnElement="f44">
+        <omgdi:waypoint x="624" y="1106"/>
+        <omgdi:waypoint x="654" y="1106"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f45" bpmnElement="f45">
+        <omgdi:waypoint x="1682" y="728"/>
+        <omgdi:waypoint x="1706" y="728"/>
+        <omgdi:waypoint x="1706" y="1004"/>
+        <omgdi:waypoint x="384" y="1004"/>
+        <omgdi:waypoint x="384" y="1106"/>
+        <omgdi:waypoint x="408" y="1106"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f46" bpmnElement="f46">
+        <omgdi:waypoint x="348" y="462"/>
+        <omgdi:waypoint x="408" y="462"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f47" bpmnElement="f47">
+        <omgdi:waypoint x="704" y="1106"/>
+        <omgdi:waypoint x="1742" y="1106"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f48" bpmnElement="f48">
+        <omgdi:waypoint x="1418" y="140"/>
+        <omgdi:waypoint x="1816" y="140"/>
+        <omgdi:waypoint x="1816" y="332"/>
+        <omgdi:waypoint x="274" y="332"/>
+        <omgdi:waypoint x="274" y="462"/>
+        <omgdi:waypoint x="298" y="462"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f49" bpmnElement="f49">
+        <omgdi:waypoint x="238" y="140"/>
+        <omgdi:waypoint x="298" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f50" bpmnElement="f50">
+        <omgdi:waypoint x="1792" y="1106"/>
+        <omgdi:waypoint x="1852" y="1106"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f51" bpmnElement="f51">
+        <omgdi:waypoint x="1877" y="1131"/>
+        <omgdi:waypoint x="1877" y="1172"/>
+        <omgdi:waypoint x="213" y="1172"/>
+        <omgdi:waypoint x="213" y="165"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f52" bpmnElement="f52">
+        <omgdi:waypoint x="158" y="140"/>
+        <omgdi:waypoint x="188" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f53" bpmnElement="f53">
+        <omgdi:waypoint x="1902" y="1106"/>
+        <omgdi:waypoint x="1932" y="1106"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f54" bpmnElement="f54">
+        <omgdi:waypoint x="78" y="140"/>
+        <omgdi:waypoint x="108" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_f55" bpmnElement="f55">
+        <omgdi:waypoint x="1982" y="1106"/>
+        <omgdi:waypoint x="2012" y="1106"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

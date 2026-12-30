@@ -1,0 +1,7 @@
+examples: ok
+random maps, seed 9: 200 ok
+random logs, seed 1: 100 ok (61 models with a parallel part)
+random logs, seed 2: 100 ok (62 models with a parallel part)
+random logs, seed 3: 100 ok (53 models with a parallel part)
+random logs, seed 4: 100 ok (67 models with a parallel part)
+all checks passed

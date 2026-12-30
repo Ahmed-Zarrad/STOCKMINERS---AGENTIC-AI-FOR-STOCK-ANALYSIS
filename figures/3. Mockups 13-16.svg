@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 954" width="1200" height="954" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="blk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker>
+<marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#FFFFFF" stroke="#14213D"/></marker>
+<marker id="opn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#14213D"/></marker></defs>
+<rect x="0" y="0" width="1200" height="954" fill="#FFFFFF"/>
+<text x="28" y="29.3" font-size="18" fill="#14213D" text-anchor="start" font-weight="bold">Mockups 13-16: test, analysis of the stock (invented data)</text>
+<rect x="24" y="48" width="565" height="458" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<rect x="24" y="48" width="565" height="32" rx="8" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="32" y="68.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">13   DATA SCIENTIST: CHECK TEST RESULTS</text>
+<text x="44" y="103.8" font-size="11" fill="#5A6478" text-anchor="start">Test report   ·   classifier D on sessions that it has never seen</text>
+<rect x="36" y="116" width="160" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="196" y="116" width="90" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="241" y="131.8" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">Classifier D</text>
+<rect x="36" y="140" width="160" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="116" y="155.8" font-size="11" fill="#14213D" text-anchor="middle">Validation error</text>
+<rect x="196" y="140" width="90" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="241" y="155.8" font-size="11" fill="#14213D" text-anchor="middle">0.048</text>
+<rect x="36" y="164" width="160" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="116" y="179.8" font-size="11" fill="#14213D" text-anchor="middle">Test error</text>
+<rect x="196" y="164" width="90" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="241" y="179.8" font-size="11" fill="#14213D" text-anchor="middle">0.055</text>
+<rect x="36" y="188" width="160" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="116" y="203.8" font-size="11" fill="#14213D" text-anchor="middle">Difference</text>
+<rect x="196" y="188" width="90" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="241" y="203.8" font-size="11" fill="#14213D" text-anchor="middle">15 %</text>
+<rect x="36" y="212" width="160" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="116" y="227.8" font-size="11" fill="#14213D" text-anchor="middle">Tolerance</text>
+<rect x="196" y="212" width="90" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="241" y="227.8" font-size="11" fill="#14213D" text-anchor="middle">50 %</text>
+<rect x="305" y="116" width="161" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="385" y="131.8" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">Professional ↓  Classifier →</text>
+<rect x="466" y="116" width="37" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="484" y="131.8" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">BUY</text>
+<rect x="503" y="116" width="37" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="521" y="131.8" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">HOLD</text>
+<rect x="540" y="116" width="37" height="24" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="558" y="131.8" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">SELL</text>
+<rect x="305" y="140" width="161" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="385" y="155.8" font-size="11" fill="#14213D" text-anchor="middle">BUY</text>
+<rect x="466" y="140" width="37" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="484" y="155.8" font-size="11" fill="#14213D" text-anchor="middle">22</text>
+<rect x="503" y="140" width="37" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="521" y="155.8" font-size="11" fill="#BF4343" text-anchor="middle" font-weight="bold">2</text>
+<rect x="540" y="140" width="37" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="558" y="155.8" font-size="11" fill="#BF4343" text-anchor="middle" font-weight="bold">1</text>
+<rect x="305" y="164" width="161" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="385" y="179.8" font-size="11" fill="#14213D" text-anchor="middle">HOLD</text>
+<rect x="466" y="164" width="37" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="484" y="179.8" font-size="11" fill="#BF4343" text-anchor="middle" font-weight="bold">2</text>
+<rect x="503" y="164" width="37" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="521" y="179.8" font-size="11" fill="#14213D" text-anchor="middle">21</text>
+<rect x="540" y="164" width="37" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="558" y="179.8" font-size="11" fill="#BF4343" text-anchor="middle" font-weight="bold">2</text>
+<rect x="305" y="188" width="161" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="385" y="203.8" font-size="11" fill="#14213D" text-anchor="middle">SELL</text>
+<rect x="466" y="188" width="37" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="484" y="203.8" font-size="11" fill="#BF4343" text-anchor="middle" font-weight="bold">1</text>
+<rect x="503" y="188" width="37" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="521" y="203.8" font-size="11" fill="#BF4343" text-anchor="middle" font-weight="bold">3</text>
+<rect x="540" y="188" width="37" height="24" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="558" y="203.8" font-size="11" fill="#14213D" text-anchor="middle">21</text>
+<text x="44" y="254.7" font-size="11" fill="#5A6478" text-anchor="start">Test set: 75 sessions, from 27 to 30 October. Technology sector: + 3.1 % in the training period, - 0.4 % in</text>
+<text x="44" y="269.0" font-size="11" fill="#5A6478" text-anchor="start">the test period, + 0.6 % last week.</text>
+<text x="44" y="291.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">What I must judge</text>
+<text x="44" y="309.7" font-size="11" fill="#5A6478" text-anchor="start">The difference of the two errors:</text>
+<text x="44" y="324.0" font-size="11" fill="#5A6478" text-anchor="start">chance, or a real loss?</text>
+<rect x="36" y="328" width="173" height="22" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="44" y="342.9" font-size="11" fill="#14213D" text-anchor="start">chance: 15 % is inside 50 %</text>
+<text x="227" y="309.7" font-size="11" fill="#5A6478" text-anchor="start">BUY - SELL errors cost the</text>
+<text x="227" y="324.0" font-size="11" fill="#5A6478" text-anchor="start">most: are there many?</text>
+<rect x="219" y="328" width="173" height="22" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="227" y="342.9" font-size="11" fill="#14213D" text-anchor="start">2 of 75: few</text>
+<text x="410" y="309.7" font-size="11" fill="#5A6478" text-anchor="start">Is the market of the test period</text>
+<text x="410" y="324.0" font-size="11" fill="#5A6478" text-anchor="start">like the market of today?</text>
+<rect x="402" y="328" width="173" height="22" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="410" y="342.9" font-size="11" fill="#14213D" text-anchor="start">yes: both are calm</text>
+<rect x="36" y="426" width="541" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="44" y="443.9" font-size="11" fill="#5A6478" text-anchor="start">Reason (only after a NO)</text>
+<text x="44" y="416.9" font-size="11" fill="#5A6478" text-anchor="start">After a NO the classifier is not deployed, and all the systems get a new configuration.</text>
+<text x="44" y="387.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Is the test passed?</text>
+<rect x="269" y="370" width="46" height="26" rx="12" fill="#F0ECFA" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="292" y="386.9" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">YES</text>
+<rect x="323" y="370" width="38" height="26" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="342" y="386.9" font-size="11" fill="#14213D" text-anchor="middle">NO</text>
+<rect x="36" y="462" width="76" height="32" rx="8" fill="#5B43A8" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="74" y="482.2" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold">SUBMIT</text>
+<rect x="124" y="462" width="68" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="158" y="482.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">CLOSE</text>
+<rect x="611" y="48" width="565" height="458" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<rect x="611" y="48" width="565" height="32" rx="8" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="619" y="68.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">14   INVESTMENT PROFESSIONAL: ANALYZE COMPANY PERFORMANCE</text>
+<text x="631" y="103.8" font-size="11" fill="#5A6478" text-anchor="start">STOCK 07   ·   technology</text>
+<rect x="623" y="116" width="170" height="25" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="708" y="132.3" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">Statement</text>
+<rect x="793" y="116" width="110" height="25" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="848" y="132.3" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">Last release</text>
+<rect x="903" y="116" width="130" height="25" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="968" y="132.3" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">Change</text>
+<rect x="1033" y="116" width="130" height="25" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1098" y="132.3" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">New?</text>
+<rect x="623" y="141" width="170" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="708" y="157.3" font-size="11" fill="#14213D" text-anchor="middle">Income Statement</text>
+<rect x="793" y="141" width="110" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="848" y="157.3" font-size="11" fill="#14213D" text-anchor="middle">5 November</text>
+<rect x="903" y="141" width="130" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="968" y="157.3" font-size="11" fill="#14213D" text-anchor="middle">revenue + 6 %</text>
+<rect x="1033" y="141" width="130" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1098" y="157.3" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">YES</text>
+<rect x="623" y="166" width="170" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="708" y="182.3" font-size="11" fill="#14213D" text-anchor="middle">Cash Flow</text>
+<rect x="793" y="166" width="110" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="848" y="182.3" font-size="11" fill="#14213D" text-anchor="middle">5 November</text>
+<rect x="903" y="166" width="130" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="968" y="182.3" font-size="11" fill="#14213D" text-anchor="middle">+ 9 %</text>
+<rect x="1033" y="166" width="130" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1098" y="182.3" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">YES</text>
+<rect x="623" y="191" width="170" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="708" y="207.3" font-size="11" fill="#14213D" text-anchor="middle">Balance Sheet</text>
+<rect x="793" y="191" width="110" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="848" y="207.3" font-size="11" fill="#14213D" text-anchor="middle">5 November</text>
+<rect x="903" y="191" width="130" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="968" y="207.3" font-size="11" fill="#14213D" text-anchor="middle">debt - 2 %</text>
+<rect x="1033" y="191" width="130" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1098" y="207.3" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">YES</text>
+<rect x="623" y="216" width="170" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="708" y="232.3" font-size="11" fill="#14213D" text-anchor="middle">Shares Outstanding</text>
+<rect x="793" y="216" width="110" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="848" y="232.3" font-size="11" fill="#14213D" text-anchor="middle">5 November</text>
+<rect x="903" y="216" width="130" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="968" y="232.3" font-size="11" fill="#14213D" text-anchor="middle">- 1 %</text>
+<rect x="1033" y="216" width="130" height="25" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1098" y="232.3" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">YES</text>
+<text x="631" y="272.2" font-size="12" fill="#14213D" text-anchor="start">Last judgement of the company (6 August)</text>
+<rect x="943" y="256" width="200" height="24" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="951" y="272.2" font-size="12" fill="#14213D" text-anchor="start">Stable</text>
+<text x="631" y="309.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Judgement today</text>
+<rect x="856" y="292" width="71" height="26" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="891" y="308.9" font-size="11" fill="#14213D" text-anchor="middle">Weaker</text>
+<rect x="935" y="292" width="71" height="26" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="970" y="308.9" font-size="11" fill="#14213D" text-anchor="middle">Stable</text>
+<rect x="1014" y="292" width="87" height="26" rx="12" fill="#F0ECFA" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="1058" y="308.9" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">Stronger</text>
+<rect x="623" y="330" width="541" height="44" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="631" y="356.2" font-size="12" fill="#14213D" text-anchor="start">Note: revenue and cash flow grow, debt goes down.</text>
+<rect x="623" y="462" width="59" height="32" rx="8" fill="#5B43A8" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="652" y="482.2" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold">SAVE</text>
+<rect x="694" y="462" width="68" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="728" y="482.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">CLOSE</text>
+<rect x="24" y="524" width="565" height="410" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<rect x="24" y="524" width="565" height="32" rx="8" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="32" y="544.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">15   INVESTMENT PROFESSIONAL: ANALYZE MARKET SENTIMENT</text>
+<text x="44" y="579.9" font-size="11" fill="#5A6478" text-anchor="start">STOCK 07   ·   news of the day and three market sources</text>
+<rect x="36" y="592" width="420" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="246" y="606.9" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">News</text>
+<rect x="456" y="592" width="120" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="516" y="606.9" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">I read it as</text>
+<rect x="36" y="614" width="420" height="22" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="246" y="628.9" font-size="11" fill="#14213D" text-anchor="middle">The company opens a new plant</text>
+<rect x="456" y="614" width="120" height="22" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="516" y="628.9" font-size="11" fill="#2C8754" text-anchor="middle" font-weight="bold">positive</text>
+<rect x="36" y="636" width="420" height="22" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="246" y="650.9" font-size="11" fill="#14213D" text-anchor="middle">A supplier announces delays</text>
+<rect x="456" y="636" width="120" height="22" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="516" y="650.9" font-size="11" fill="#BF4343" text-anchor="middle" font-weight="bold">negative</text>
+<rect x="36" y="658" width="420" height="22" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="246" y="672.9" font-size="11" fill="#14213D" text-anchor="middle">Analysts expect higher sales</text>
+<rect x="456" y="658" width="120" height="22" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="516" y="672.9" font-size="11" fill="#2C8754" text-anchor="middle" font-weight="bold">positive</text>
+<rect x="36" y="680" width="420" height="22" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="246" y="694.9" font-size="11" fill="#14213D" text-anchor="middle">The sector index does not move</text>
+<rect x="456" y="680" width="120" height="22" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="516" y="694.9" font-size="11" fill="#14213D" text-anchor="middle">neutral</text>
+<rect x="36" y="702" width="420" height="22" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="246" y="716.9" font-size="11" fill="#14213D" text-anchor="middle">New contract with a public customer</text>
+<rect x="456" y="702" width="120" height="22" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="516" y="716.9" font-size="11" fill="#2C8754" text-anchor="middle" font-weight="bold">positive</text>
+<text x="44" y="747.2" font-size="12" fill="#14213D" text-anchor="start">Market Trends</text>
+<text x="244" y="747.2" font-size="12" fill="#14213D" text-anchor="start">sector + 0.8 % this week</text>
+<text x="44" y="770.2" font-size="12" fill="#14213D" text-anchor="start">Congress Trading</text>
+<text x="244" y="770.2" font-size="12" fill="#14213D" text-anchor="start">2 purchases, no sales</text>
+<text x="44" y="793.2" font-size="12" fill="#14213D" text-anchor="start">Insider Transactions</text>
+<text x="244" y="793.2" font-size="12" fill="#14213D" text-anchor="start">1 sale, small</text>
+<text x="44" y="826.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Sentiment</text>
+<rect x="269" y="809" width="87" height="26" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="312" y="825.9" font-size="11" fill="#14213D" text-anchor="middle">Negative</text>
+<rect x="364" y="809" width="79" height="26" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="404" y="825.9" font-size="11" fill="#14213D" text-anchor="middle">Neutral</text>
+<rect x="452" y="809" width="87" height="26" rx="12" fill="#F0ECFA" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="495" y="825.9" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">Positive</text>
+<rect x="36" y="843" width="541" height="26" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="44" y="860.2" font-size="12" fill="#14213D" text-anchor="start">Note: more good news than bad, politicians are buying.</text>
+<rect x="36" y="890" width="59" height="32" rx="8" fill="#5B43A8" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="65" y="910.2" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold">SAVE</text>
+<rect x="107" y="890" width="68" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="141" y="910.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">CLOSE</text>
+<rect x="611" y="524" width="565" height="410" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<rect x="611" y="524" width="565" height="32" rx="8" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="619" y="544.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">16   INVESTMENT PROFESSIONAL: ANALYZE TECHNICAL INDICATORS</text>
+<text x="631" y="579.9" font-size="11" fill="#5A6478" text-anchor="start">STOCK 07   ·   daily prices, last 50 trading days</text>
+<image x="621" y="588" width="326" height="206" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjYgMjA2IiB3aWR0aD0iMzI2IiBoZWlnaHQ9IjIwNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiPjxyZWN0IHdpZHRoPSIzMjYiIGhlaWdodD0iMjA2IiBmaWxsPSIjRkZGRkZGIi8+PHBvbHlnb24gcG9pbnRzPSIzMC4wLDgxLjYgMzUuNyw4MC45IDQxLjQsNzkuNyA0Ny4xLDgwLjcgNTIuOCw4MC4xIDU4LjUsNzkuNCA2NC4yLDc4LjAgNjkuOSw3OC4wIDc1LjYsNzcuNiA4MS4zLDc1LjMgODcuMCw3NC4wIDkyLjcsNzMuMCA5OC40LDcxLjQgMTA0LjEsNjguMyAxMDkuOCw2Ny43IDExNS41LDY3LjcgMTIxLjIsNjYuNSAxMjYuOSw2NC40IDEzMi42LDYzLjcgMTM4LjMsNjIuMyAxNDQuMCw1OS41IDE0OS43LDU3LjEgMTU1LjQsNTUuNCAxNjEuMSw1NS4yIDE2Ni44LDU0LjYgMTcyLjUsNTMuMyAxNzguMiw1MS43IDE4My45LDUxLjIgMTg5LjYsNTAuNiAxOTUuMyw1MC4wIDIwMS4wLDUwLjUgMjA2LjcsNDkuNyAyMTIuNCw0OS40IDIxOC4xLDQ2LjggMjIzLjgsNDYuMiAyMjkuNSw0NC45IDIzNS4yLDQyLjkgMjQwLjksNDEuNyAyNDYuNiw0MS44IDI1Mi4zLDQxLjkgMjU4LjAsNDEuNiAyNjMuNyw0MC44IDI2OS40LDM4LjEgMjc1LjEsMzcuMSAyODAuOCwzNy4xIDI4Ni41LDM2LjIgMjkyLjIsMzQuNyAyOTcuOSwzMi4zIDMwMy42LDMwLjcgMzA5LjMsMjkuMSAzMTUuMCwyOS4xIDMxNS4wLDU3LjkgMzA5LjMsNjEuNSAzMDMuNiw2Mi42IDI5Ny45LDYyLjkgMjkyLjIsNjMuMyAyODYuNSw2My43IDI4MC44LDY0LjYgMjc1LjEsNjYuNCAyNjkuNCw2Ny4zIDI2My43LDY2LjkgMjU4LjAsNjcuMiAyNTIuMyw2Ny41IDI0Ni42LDY5LjIgMjQwLjksNzEuMSAyMzUuMiw3MS43IDIyOS41LDcyLjUgMjIzLjgsNzMuNyAyMTguMSw3Ni41IDIxMi40LDc2LjEgMjA2LjcsNzcuOSAyMDEuMCw3OS45IDE5NS4zLDgxLjYgMTg5LjYsODIuNyAxODMuOSw4NS4yIDE3OC4yLDg3LjAgMTcyLjUsODcuNiAxNjYuOCw4OC43IDE2MS4xLDkwLjAgMTU1LjQsOTMuMCAxNDkuNyw5My44IDE0NC4wLDk0LjcgMTM4LjMsOTUuMyAxMzIuNiw5Ni40IDEyNi45LDk4LjQgMTIxLjIsOTkuNiAxMTUuNSwxMDEuMyAxMDkuOCwxMDQuOCAxMDQuMSwxMDUuNyA5OC40LDEwNS4yIDkyLjcsMTA1LjAgODcuMCwxMDQuOCA4MS4zLDEwNC40IDc1LjYsMTA0LjAgNjkuOSwxMDUuMCA2NC4yLDEwNy41IDU4LjUsMTA5LjMgNTIuOCwxMTEuNSA0Ny4xLDExMy45IDQxLjQsMTE3LjYgMzUuNywxMTkuMiAzMC4wLDEyMC45IiBmaWxsPSIjRjBFQ0ZBIi8+PHBvbHlsaW5lIHBvaW50cz0iMzAuMCwxMDEuMiAzNS43LDEwMC4wIDQxLjQsOTguNiA0Ny4xLDk3LjMgNTIuOCw5NS44IDU4LjUsOTQuMyA2NC4yLDkyLjggNjkuOSw5MS41IDc1LjYsOTAuOCA4MS4zLDg5LjkgODcuMCw4OS40IDkyLjcsODkuMCA5OC40LDg4LjMgMTA0LjEsODcuMCAxMDkuOCw4Ni4zIDExNS41LDg0LjUgMTIxLjIsODMuMCAxMjYuOSw4MS40IDEzMi42LDgwLjAgMTM4LjMsNzguOCAxNDQuMCw3Ny4xIDE0OS43LDc1LjUgMTU1LjQsNzQuMiAxNjEuMSw3Mi42IDE2Ni44LDcxLjYgMTcyLjUsNzAuNCAxNzguMiw2OS40IDE4My45LDY4LjIgMTg5LjYsNjYuNiAxOTUuMyw2NS44IDIwMS4wLDY1LjIgMjA2LjcsNjMuOCAyMTIuNCw2Mi44IDIxOC4xLDYxLjcgMjIzLjgsNjAuMCAyMjkuNSw1OC43IDIzNS4yLDU3LjMgMjQwLjksNTYuNCAyNDYuNiw1NS41IDI1Mi4zLDU0LjcgMjU4LjAsNTQuNCAyNjMuNyw1My45IDI2OS40LDUyLjcgMjc1LjEsNTEuNyAyODAuOCw1MC44IDI4Ni41LDUwLjAgMjkyLjIsNDkuMCAyOTcuOSw0Ny42IDMwMy42LDQ2LjcgMzA5LjMsNDUuMyAzMTUuMCw0My41IiBmaWxsPSJub25lIiBzdHJva2U9IiNDNDZBMDAiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBvbHlsaW5lIHBvaW50cz0iMzAuMCw5Ny4xIDM1LjcsOTYuMSA0MS40LDk0LjUgNDcuMSw5NC4zIDUyLjgsOTIuNyA1OC41LDkxLjEgNjQuMiw4OS4xIDY5LjksODguMiA3NS42LDg3LjggODEuMyw4Ni4wIDg3LjAsODQuOCA5Mi43LDg0LjAgOTguNCw4Mi44IDEwNC4xLDgwLjYgMTA5LjgsODAuNSAxMTUuNSw3OS4yIDEyMS4yLDc3LjggMTI2LjksNzUuOCAxMzIuNiw3NC43IDEzOC4zLDczLjUgMTQ0LjAsNzEuMSAxNDkuNyw2OS4xIDE1NS40LDY3LjcgMTYxLjEsNjYuOCAxNjYuOCw2Ni4zIDE3Mi41LDY1LjIgMTc4LjIsNjQuMCAxODMuOSw2My4yIDE4OS42LDYxLjkgMTk1LjMsNjEuNSAyMDEuMCw2Mi4xIDIwNi43LDYwLjcgMjEyLjQsNTkuOCAyMTguMSw1Ny44IDIyMy44LDU1LjkgMjI5LjUsNTQuNSAyMzUuMiw1Mi43IDI0MC45LDUxLjggMjQ2LjYsNTEuNiAyNTIuMyw1MS40IDI1OC4wLDUxLjUgMjYzLjcsNTAuOSAyNjkuNCw0OC43IDI3NS4xLDQ3LjcgMjgwLjgsNDcuNSAyODYuNSw0Ni41IDI5Mi4yLDQ1LjMgMjk3LjksNDMuMiAzMDMuNiw0MS45IDMwOS4zLDQwLjMgMzE1LjAsMzguOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMkM4NzU0IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWRhc2hhcnJheT0iNSAzIi8+PHBvbHlsaW5lIHBvaW50cz0iMzAuMCw5Mi41IDM1LjcsOTAuNSA0MS40LDg1LjkgNDcuMSw5My4xIDUyLjgsODMuNyA1OC41LDgyLjMgNjQuMiw3OC41IDY5LjksODMuMCA3NS42LDg1LjQgODEuMyw3Ni4yIDg3LjAsNzguMiA5Mi43LDc5LjUgOTguNCw3Ni40IDEwNC4xLDY4LjYgMTA5LjgsODAuMCAxMTUuNSw3MS45IDEyMS4yLDY5LjkgMTI2LjksNjQuNyAxMzIuNiw2OS4xIDEzOC4zLDY2LjggMTQ0LjAsNTguMCAxNDkuNyw1Ny44IDE1NS40LDYwLjMgMTYxLjEsNjEuOCAxNjYuOCw2My43IDE3Mi41LDU5LjAgMTc4LjIsNTcuMyAxODMuOSw1OS4xIDE4OS42LDU0LjQgMTk1LjMsNTkuMiAyMDEuMCw2NS43IDIwNi43LDUyLjcgMjEyLjQsNTUuMiAyMTguMSw0Ni4zIDIyMy44LDQ2LjAgMjI5LjUsNDYuNCAyMzUuMiw0My4xIDI0MC45LDQ2LjcgMjQ2LjYsNTAuMiAyNTIuMyw1MC42IDI1OC4wLDUxLjggMjYzLjcsNDcuNSAyNjkuNCwzNy4wIDI3NS4xLDQyLjIgMjgwLjgsNDUuOSAyODYuNSw0MS40IDI5Mi4yLDM4LjIgMjk3LjksMzEuOCAzMDMuNiwzNC45IDMwOS4zLDMxLjIgMzE1LjAsMzAuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTQyMTNEIiBzdHJva2Utd2lkdGg9IjEuOCIvPjxyZWN0IHg9IjMwIiB5PSIxNjcuOCIgd2lkdGg9IjI5MCIgaGVpZ2h0PSIxOC40IiBmaWxsPSIjRUVGMEY1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMzAuMCwxNzAuNCAzNS43LDE3MC4zIDQxLjQsMTcxLjQgNDcuMSwxNzYuNSA1Mi44LDE3NS41IDU4LjUsMTc0LjcgNjQuMiwxNzIuOSA2OS45LDE3Mi45IDc1LjYsMTczLjcgODEuMywxNjUuMyA4Ny4wLDE2OC4zIDkyLjcsMTY5LjUgOTguNCwxNjkuMCAxMDQuMSwxNjguMiAxMDkuOCwxNzIuOSAxMTUuNSwxNzEuNCAxMjEuMiwxNzIuMCAxMjYuOSwxNjcuOSAxMzIuNiwxNzIuMCAxMzguMywxNzEuNyAxNDQuMCwxNzAuNSAxNDkuNywxNjguNSAxNTUuNCwxNjguNSAxNjEuMSwxNzEuNSAxNjYuOCwxNzEuNSAxNzIuNSwxNjkuNiAxNzguMiwxNzAuMCAxODMuOSwxNzMuMSAxODkuNiwxNjUuMiAxOTUuMywxNzAuNyAyMDEuMCwxNzUuMSAyMDYuNywxNzIuMyAyMTIuNCwxNzEuNCAyMTguMSwxNjkuNiAyMjMuOCwxNzIuMCAyMjkuNSwxNzIuMiAyMzUuMiwxNjkuOSAyNDAuOSwxNzEuMCAyNDYuNiwxNzEuOCAyNTIuMywxNzMuNSAyNTguMCwxNzQuNyAyNjMuNywxNzIuNCAyNjkuNCwxNzAuNyAyNzUuMSwxNzAuOSAyODAuOCwxNjkuNSAyODYuNSwxNzIuMSAyOTIuMiwxNjkuNiAyOTcuOSwxNzAuNCAzMDMuNiwxNzIuMiAzMDkuMywxNzAuOCAzMTUuMCwxNzEuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMkI1OEE1IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjMwLjAiIHk9IjE1MC4wIiBmb250LXNpemU9IjkuNSIgZmlsbD0iIzJCNThBNSIgdGV4dC1hbmNob3I9InN0YXJ0Ij5SU0kgKGdyZXk6IDMwIHRvIDcwKTwvdGV4dD48dGV4dCB4PSIzNC4wIiB5PSIxMC4wIiBmb250LXNpemU9IjkuNSIgZmlsbD0iIzE0MjEzRCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iYm9sZCI+UHJpY2U8L3RleHQ+PHRleHQgeD0iNzQuMCIgeT0iMTAuMCIgZm9udC1zaXplPSI5LjUiIGZpbGw9IiNDNDZBMDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9ImJvbGQiPlNNQSAyMDwvdGV4dD48dGV4dCB4PSIxMjYuMCIgeT0iMTAuMCIgZm9udC1zaXplPSI5LjUiIGZpbGw9IiMyQzg3NTQiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9ImJvbGQiPkVNQSAxMjwvdGV4dD48dGV4dCB4PSIxNzguMCIgeT0iMTAuMCIgZm9udC1zaXplPSI5LjUiIGZpbGw9IiM4RjdGQzciIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9ImJvbGQiPkJvbGxpbmdlciBCYW5kczwvdGV4dD48L3N2Zz4="/>
+<rect x="961" y="592" width="203" height="150" rx="5" fill="#FFF7D6" stroke="#B08900" stroke-width="1.4"/>
+<text x="969" y="628.0" font-size="11" fill="#14213D" text-anchor="start">SMA and EMA: price above both</text>
+<text x="969" y="642.2" font-size="11" fill="#14213D" text-anchor="start">averages, up.</text>
+<text x="969" y="656.6" font-size="11" fill="#14213D" text-anchor="start"></text>
+<text x="969" y="670.9" font-size="11" fill="#14213D" text-anchor="start">RSI: between 30 and 70, no extreme.</text>
+<text x="969" y="685.2" font-size="11" fill="#14213D" text-anchor="start"></text>
+<text x="969" y="699.5" font-size="11" fill="#14213D" text-anchor="start">Bollinger Bands: price inside the</text>
+<text x="969" y="713.8" font-size="11" fill="#14213D" text-anchor="start">bands.</text>
+<text x="631" y="823.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Trend</text>
+<rect x="856" y="806" width="54" height="26" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="883" y="822.9" font-size="11" fill="#14213D" text-anchor="middle">Down</text>
+<rect x="918" y="806" width="87" height="26" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="962" y="822.9" font-size="11" fill="#14213D" text-anchor="middle">Sideways</text>
+<rect x="1014" y="806" width="38" height="26" rx="12" fill="#F0ECFA" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="1033" y="822.9" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">Up</text>
+<rect x="623" y="840" width="541" height="26" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="631" y="857.2" font-size="12" fill="#14213D" text-anchor="start">Note: clear upward trend, not overbought.</text>
+<rect x="623" y="890" width="59" height="32" rx="8" fill="#5B43A8" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="652" y="910.2" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold">SAVE</text>
+<rect x="694" y="890" width="68" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="728" y="910.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">CLOSE</text>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1260 594" width="1260" height="594" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="blk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker>
+<marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#FFFFFF" stroke="#14213D"/></marker>
+<marker id="opn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#14213D"/></marker></defs>
+<rect x="0" y="0" width="1260" height="594" fill="#FFFFFF"/>
+<text x="44" y="29.3" font-size="18" fill="#14213D" text-anchor="start" font-weight="bold">Process landscape, TO-BE: the four processes of the agentic system</text>
+<text x="44" y="49.9" font-size="11" fill="#5A6478" text-anchor="start">Same names and colours as in the presentation. The two activities of the Investment Professional have a thick border.</text>
+<rect x="44" y="72" width="350" height="200" rx="12" fill="none" stroke="#5B43A8" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="58" y="154" width="130" height="58" rx="8" fill="#F0ECFA" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="123" y="172.5" font-size="11" fill="#14213D" text-anchor="middle">SUGGEST</text>
+<text x="123" y="186.8" font-size="11" fill="#14213D" text-anchor="middle">PREFERENCES AND</text>
+<text x="123" y="201.1" font-size="11" fill="#14213D" text-anchor="middle">STOCKS</text>
+<rect x="250" y="154" width="130" height="58" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/>
+<text x="315" y="186.8" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">SET PREFERENCES</text>
+<rect x="466" y="72" width="542" height="200" rx="12" fill="none" stroke="#5B43A8" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="480" y="154" width="130" height="58" rx="8" fill="#F0ECFA" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="545" y="186.8" font-size="11" fill="#14213D" text-anchor="middle">GET STOCK API DATA</text>
+<rect x="864" y="154" width="130" height="58" rx="8" fill="#EAF0FC" stroke="#2B58A5" stroke-width="1.4"/>
+<text x="929" y="172.5" font-size="11" fill="#14213D" text-anchor="middle">VALIDATE AND</text>
+<text x="929" y="186.8" font-size="11" fill="#14213D" text-anchor="middle">COMBINE 12</text>
+<text x="929" y="201.1" font-size="11" fill="#14213D" text-anchor="middle">FEATURES</text>
+<rect x="661" y="109" width="152" height="42" rx="8" fill="#E7F4EC" stroke="#2C8754" stroke-width="1.4"/>
+<text x="737" y="126.7" font-size="11" fill="#14213D" text-anchor="middle">COMPANY</text>
+<text x="737" y="141.0" font-size="11" fill="#14213D" text-anchor="middle">PERFORMANCE AGENT</text>
+<rect x="661" y="162" width="152" height="42" rx="8" fill="#E7F4EC" stroke="#2C8754" stroke-width="1.4"/>
+<text x="737" y="179.7" font-size="11" fill="#14213D" text-anchor="middle">MARKET SENTIMENT</text>
+<text x="737" y="194.0" font-size="11" fill="#14213D" text-anchor="middle">AGENT</text>
+<rect x="661" y="215" width="152" height="42" rx="8" fill="#E7F4EC" stroke="#2C8754" stroke-width="1.4"/>
+<text x="737" y="232.7" font-size="11" fill="#14213D" text-anchor="middle">TECHNICAL ANALYSIS</text>
+<text x="737" y="247.0" font-size="11" fill="#14213D" text-anchor="middle">AGENT</text>
+<rect x="44" y="372" width="350" height="108" rx="12" fill="none" stroke="#5B43A8" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="58" y="408" width="130" height="58" rx="8" fill="#EAF0FC" stroke="#2B58A5" stroke-width="1.4"/>
+<text x="123" y="440.9" font-size="11" fill="#14213D" text-anchor="middle">TRAINING MODULE</text>
+<rect x="250" y="408" width="130" height="58" rx="8" fill="#EAF0FC" stroke="#2B58A5" stroke-width="1.4"/>
+<text x="315" y="440.9" font-size="11" fill="#14213D" text-anchor="middle">MODEL EVALUATION</text>
+<rect x="466" y="372" width="734" height="108" rx="12" fill="none" stroke="#5B43A8" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="480" y="408" width="130" height="58" rx="8" fill="#FCEDED" stroke="#BF4343" stroke-width="1.4"/>
+<text x="545" y="433.7" font-size="11" fill="#14213D" text-anchor="middle">PREDICT BUY, HOLD,</text>
+<text x="545" y="448.0" font-size="11" fill="#14213D" text-anchor="middle">SELL PROBABILITIES</text>
+<rect x="672" y="408" width="130" height="58" rx="8" fill="#FFF0DC" stroke="#C46A00" stroke-width="1.4"/>
+<text x="737" y="433.7" font-size="11" fill="#14213D" text-anchor="middle">CHECK RISK AND</text>
+<text x="737" y="448.0" font-size="11" fill="#14213D" text-anchor="middle">PROPOSE</text>
+<rect x="864" y="408" width="130" height="58" rx="8" fill="#F0ECFA" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="929" y="440.9" font-size="11" fill="#14213D" text-anchor="middle">EXPLAIN RESULTS</text>
+<rect x="1056" y="408" width="130" height="58" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/>
+<text x="1121" y="426.6" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">APPROVE</text>
+<text x="1121" y="440.9" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">PROPOSAL OR ASK</text>
+<text x="1121" y="455.2" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">QUESTION</text>
+<rect x="44" y="528" width="1194" height="52" rx="5" fill="#FFF7D6" stroke="#B08900" stroke-width="1.4"/>
+<text x="52" y="550.7" font-size="11" fill="#14213D" text-anchor="start">Dashed arrow: the pipeline asks for new preferences only when no model is approved, or when the model in use is no longer good. The data come from the Stock API, and the Memory Unit keeps preferences, sessions and decisions. An</text>
+<text x="52" y="565.0" font-size="11" fill="#14213D" text-anchor="start">approved model serves 5,000 production and 50 evaluation sessions.</text>
+<polyline points="188,183 250,183" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<rect x="206" y="174" width="24" height="16" fill="#FFFFFF"/>
+<text x="219" y="187" font-size="11" font-weight="bold" fill="#5B43A8" text-anchor="middle">1:1</text>
+<polyline points="610,183 634,183 634,130 661,130" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<polyline points="813,130 840,130 840,183 864,183" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<polyline points="610,183 661,183" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<polyline points="813,183 864,183" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<polyline points="610,183 634,183 634,236 661,236" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<polyline points="813,236 840,236 840,183 864,183" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<polyline points="188,437 250,437" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<rect x="205" y="428" width="26" height="16" fill="#FFFFFF"/>
+<text x="219" y="441" font-size="11" font-weight="bold" fill="#5B43A8" text-anchor="middle">N:1</text>
+<polyline points="610,437 672,437" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<rect x="628" y="428" width="24" height="16" fill="#FFFFFF"/>
+<text x="641" y="441" font-size="11" font-weight="bold" fill="#5B43A8" text-anchor="middle">1:1</text>
+<polyline points="802,437 864,437" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<rect x="820" y="428" width="24" height="16" fill="#FFFFFF"/>
+<text x="833" y="441" font-size="11" font-weight="bold" fill="#5B43A8" text-anchor="middle">1:1</text>
+<polyline points="994,437 1056,437" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<rect x="1012" y="428" width="24" height="16" fill="#FFFFFF"/>
+<text x="1025" y="441" font-size="11" font-weight="bold" fill="#5B43A8" text-anchor="middle">1:1</text>
+<polyline points="380,183 480,183" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<rect x="416" y="174" width="26" height="16" fill="#FFFFFF"/>
+<text x="430" y="187" font-size="11" font-weight="bold" fill="#5B43A8" text-anchor="middle">1:N</text>
+<polyline points="899,212 899,304 123,304 123,408" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<rect x="455" y="295" width="110" height="16" fill="#FFFFFF"/>
+<text x="511" y="308" font-size="11" font-weight="bold" fill="#5B43A8" text-anchor="middle">500:1  development</text>
+<polyline points="959,212 959,338 545,338 545,408" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<rect x="669" y="329" width="164" height="16" fill="#FFFFFF"/>
+<text x="752" y="342" font-size="11" font-weight="bold" fill="#5B43A8" text-anchor="middle">1:1  production and evaluation</text>
+<polyline points="380,437 480,437" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<rect x="406" y="428" width="46" height="16" fill="#FFFFFF"/>
+<text x="430" y="441" font-size="11" font-weight="bold" fill="#5B43A8" text-anchor="middle">1:5,050</text>
+<polyline points="1121,466 1121,504 315,504 315,466" fill="none" stroke="#14213D" stroke-width="1.5" marker-end="url(#blk)"/>
+<rect x="634" y="495" width="167" height="16" fill="#FFFFFF"/>
+<text x="718" y="508" font-size="11" font-weight="bold" fill="#5B43A8" text-anchor="middle">50:1  evaluation (expert labels)</text>
+<polyline points="44,437 22,437 22,183 44,183" fill="none" stroke="#14213D" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#blk)"/>
+<rect x="50" y="76" width="142" height="20" fill="#FFFFFF"/>
+<text x="53" y="91" font-size="13" font-weight="bold" fill="#14213D">SET PREFERENCES</text>
+<rect x="472" y="76" width="122" height="20" fill="#FFFFFF"/>
+<text x="475" y="91" font-size="13" font-weight="bold" fill="#14213D">ANALYZE STOCK</text>
+<rect x="50" y="376" width="102" height="20" fill="#FFFFFF"/>
+<text x="53" y="391" font-size="13" font-weight="bold" fill="#14213D">TRAIN MODEL</text>
+<rect x="472" y="376" width="152" height="20" fill="#FFFFFF"/>
+<text x="475" y="391" font-size="13" font-weight="bold" fill="#14213D">DECIDE INVESTMENT</text>
+</svg>

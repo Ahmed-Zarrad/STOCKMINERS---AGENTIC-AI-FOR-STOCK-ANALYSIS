@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="PREFERENCES_TOBE" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <collaboration id="Collab_PREFERENCES_TOBE">
+    <participant id="P_SETP" name="SET PREFERENCES" processRef="Process_P_SETP"/>
+    <participant id="P_PIP" name="MODEL TRAINING PIPELINE"/>
+    <messageFlow id="Msg_P_PIP__start" name="only if a model is not approved" sourceRef="P_PIP" targetRef="start"/>
+  </collaboration>
+  <process id="Process_P_SETP" name="SET PREFERENCES" isExecutable="false">
+    <laneSet id="LaneSet_Process_P_SETP">
+      <lane id="L_IP" name="INVESTMENT PROFESSIONAL">
+        <flowNodeRef>pref</flowNodeRef>
+      </lane>
+      <lane id="L_ADM" name="ADMINISTRATOR AGENT">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>read</flowNodeRef>
+        <flowNodeRef>suggest</flowNodeRef>
+        <flowNodeRef>save</flowNodeRef>
+        <flowNodeRef>conf</flowNodeRef>
+        <flowNodeRef>end</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="PREFERENCES NEEDED">
+      <outgoing>Flow_start__read</outgoing>
+      <messageEventDefinition id="Def_start"/>
+    </startEvent>
+    <scriptTask id="read" name="READ PAST PREFERENCES">
+      <incoming>Flow_start__read</incoming>
+      <outgoing>Flow_read__suggest</outgoing>
+      <property id="Prop_DIA_memory__read" name="__targetRef_placeholder"/>
+      <dataInputAssociation id="DIA_memory__read"><sourceRef>memory</sourceRef><targetRef>Prop_DIA_memory__read</targetRef></dataInputAssociation>
+    </scriptTask>
+    <serviceTask id="suggest" name="SUGGEST PREFERENCES AND STOCKS">
+      <incoming>Flow_read__suggest</incoming>
+      <outgoing>Flow_suggest__pref</outgoing>
+    </serviceTask>
+    <userTask id="pref" name="INVESTMENT PROFESSIONAL: SET PREFERENCES">
+      <incoming>Flow_suggest__pref</incoming>
+      <outgoing>Flow_pref__save</outgoing>
+    </userTask>
+    <scriptTask id="save" name="SAVE PREFERENCES">
+      <incoming>Flow_pref__save</incoming>
+      <outgoing>Flow_save__conf</outgoing>
+      <dataOutputAssociation id="DOA_save__memory"><targetRef>memory</targetRef></dataOutputAssociation>
+    </scriptTask>
+    <scriptTask id="conf" name="CONFIGURE SYSTEM">
+      <incoming>Flow_save__conf</incoming>
+      <outgoing>Flow_conf__end</outgoing>
+    </scriptTask>
+    <endEvent id="end" name="SYSTEM CONFIGURED">
+      <incoming>Flow_conf__end</incoming>
+    </endEvent>
+    <dataStoreReference id="memory" name="MEMORY UNIT"/>
+    <sequenceFlow id="Flow_start__read" sourceRef="start" targetRef="read"/>
+    <sequenceFlow id="Flow_read__suggest" sourceRef="read" targetRef="suggest"/>
+    <sequenceFlow id="Flow_suggest__pref" sourceRef="suggest" targetRef="pref"/>
+    <sequenceFlow id="Flow_pref__save" sourceRef="pref" targetRef="save"/>
+    <sequenceFlow id="Flow_save__conf" sourceRef="save" targetRef="conf"/>
+    <sequenceFlow id="Flow_conf__end" sourceRef="conf" targetRef="end"/>
+    <textAnnotation id="n_conf"><text>Rate limits, error handling, weights, thresholds</text></textAnnotation>
+    <association id="Assoc_conf__n_conf" sourceRef="conf" targetRef="n_conf" associationDirection="None"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_PREFERENCES_TOBE" name="2.9 SET PREFERENCES (service)">
+    <bpmndi:BPMNPlane id="Plane_PREFERENCES_TOBE" bpmnElement="Collab_PREFERENCES_TOBE">
+      <bpmndi:BPMNShape id="DI_P_SETP" bpmnElement="P_SETP" isHorizontal="true"><omgdc:Bounds x="60" y="40" width="1100" height="360"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_IP" bpmnElement="L_IP" isHorizontal="true"><omgdc:Bounds x="90" y="40" width="1070" height="130"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_ADM" bpmnElement="L_ADM" isHorizontal="true"><omgdc:Bounds x="90" y="170" width="1070" height="230"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_PIP" bpmnElement="P_PIP" isHorizontal="true"><omgdc:Bounds x="60" y="440" width="340" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="150" y="232" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="128.6" y="201.8" width="78.9" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_read" bpmnElement="read"><omgdc:Bounds x="241" y="210" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_suggest" bpmnElement="suggest"><omgdc:Bounds x="416" y="210" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_pref" bpmnElement="pref"><omgdc:Bounds x="571" y="60" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_save" bpmnElement="save"><omgdc:Bounds x="736" y="210" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_conf" bpmnElement="conf"><omgdc:Bounds x="911" y="210" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_end" bpmnElement="end"><omgdc:Bounds x="1086" y="232" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1068.7" y="273" width="70.6" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_memory" bpmnElement="memory"><omgdc:Bounds x="616" y="325" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="603.7" y="380" width="74.6" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_n_conf" bpmnElement="n_conf"><omgdc:Bounds x="911" y="336" width="170" height="44"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_start__read" bpmnElement="Flow_start__read">
+        <omgdi:waypoint x="186" y="250"/>
+        <omgdi:waypoint x="241" y="250"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_read__suggest" bpmnElement="Flow_read__suggest">
+        <omgdi:waypoint x="361" y="250"/>
+        <omgdi:waypoint x="416" y="250"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_suggest__pref" bpmnElement="Flow_suggest__pref">
+        <omgdi:waypoint x="546" y="250"/>
+        <omgdi:waypoint x="641" y="250"/>
+        <omgdi:waypoint x="641" y="150"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_pref__save" bpmnElement="Flow_pref__save">
+        <omgdi:waypoint x="711" y="105"/>
+        <omgdi:waypoint x="796" y="105"/>
+        <omgdi:waypoint x="796" y="210"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_save__conf" bpmnElement="Flow_save__conf">
+        <omgdi:waypoint x="856" y="250"/>
+        <omgdi:waypoint x="911" y="250"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_conf__end" bpmnElement="Flow_conf__end">
+        <omgdi:waypoint x="1031" y="250"/>
+        <omgdi:waypoint x="1086" y="250"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_P_PIP__start" bpmnElement="Msg_P_PIP__start">
+        <omgdi:waypoint x="168" y="440"/>
+        <omgdi:waypoint x="168" y="268"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="175" y="314.5" width="90" height="39"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_DIA_memory__read" bpmnElement="DIA_memory__read">
+        <omgdi:waypoint x="616" y="350"/>
+        <omgdi:waypoint x="301" y="350"/>
+        <omgdi:waypoint x="301" y="290"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_DOA_save__memory" bpmnElement="DOA_save__memory">
+        <omgdi:waypoint x="796" y="290"/>
+        <omgdi:waypoint x="796" y="350"/>
+        <omgdi:waypoint x="666" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Assoc_conf__n_conf" bpmnElement="Assoc_conf__n_conf">
+        <omgdi:waypoint x="971" y="290"/>
+        <omgdi:waypoint x="971" y="336"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

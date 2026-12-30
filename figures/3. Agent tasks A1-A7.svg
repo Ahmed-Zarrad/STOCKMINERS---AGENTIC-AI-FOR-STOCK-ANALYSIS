@@ -1,0 +1,540 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1260 1066" width="1260" height="1066" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="blk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker>
+<marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#FFFFFF" stroke="#14213D"/></marker>
+<marker id="opn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#14213D"/></marker></defs>
+<rect x="0" y="0" width="1260" height="1066" fill="#FFFFFF"/>
+<text x="28" y="28.6" font-size="16" fill="#14213D" text-anchor="start" font-weight="bold">Agent tasks A1-A7: the work of the AI agents, with the agent levels of slides 33-36</text>
+<rect x="20" y="48" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="28" y="66.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">A1   ADMINISTRATOR AGENT: SUGGEST PREFERENCES AND STOCKS</text>
+<text x="28" y="95.8" font-size="11" fill="#5A6478" text-anchor="start">Start the conversation from the last preferences and suggest the watchlist.</text>
+<rect x="20" y="110" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="110" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="123.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="448" y="110" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="494" y="110" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="556" y="110" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="20" y="130" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="56" y="130" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="143.0" font-size="10" fill="#14213D" text-anchor="start">AGENT opens the last preferences</text>
+<rect x="448" y="130" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="130" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="130" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1.00</text>
+<rect x="20" y="149" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="56" y="149" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="162.0" font-size="10" fill="#14213D" text-anchor="start">FOR EACH of the 20 stocks</text>
+<rect x="448" y="149" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">20</text>
+<rect x="494" y="149" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="149" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="168" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="181.0" font-size="10" fill="#14213D" text-anchor="middle">2.1</text>
+<rect x="56" y="168" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="181.0" font-size="10" fill="#14213D" text-anchor="start">AGENT chooses whether it fits the preferences</text>
+<rect x="448" y="168" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="181.0" font-size="10" fill="#14213D" text-anchor="middle">20</text>
+<rect x="494" y="168" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="181.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 2</text>
+<rect x="556" y="168" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="181.0" font-size="10" fill="#14213D" text-anchor="middle">80.00</text>
+<rect x="20" y="187" width="36" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="206.5" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="56" y="187" width="392" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="200.0" font-size="10" fill="#14213D" text-anchor="start">AGENT writes why these stocks fit: sectors, horizon, risk, approach, position,</text>
+<text x="64" y="213.0" font-size="10" fill="#14213D" text-anchor="start">drawdown</text>
+<rect x="448" y="187" width="46" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="206.5" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="187" width="62" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="206.5" font-size="10" fill="#14213D" text-anchor="middle">4 x 6</text>
+<rect x="556" y="187" width="58" height="32" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="206.5" font-size="10" fill="#14213D" text-anchor="middle">24.00</text>
+<rect x="20" y="219" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="232.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="56" y="219" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="232.0" font-size="10" fill="#14213D" text-anchor="start">AGENT sends the list and the reasons</text>
+<rect x="448" y="219" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="232.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="219" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="232.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="219" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="232.0" font-size="10" fill="#14213D" text-anchor="middle">1.00</text>
+<rect x="20" y="238" width="36" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="238" width="392" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="250.5" font-size="10" fill="#14213D" text-anchor="start">Repeated steps (retry 10 %)</text>
+<rect x="448" y="238" width="46" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="238" width="62" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="238" width="58" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="250.5" font-size="10" fill="#14213D" text-anchor="middle">10.60</text>
+<rect x="20" y="256" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="256" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="270.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 1.00)</text>
+<rect x="448" y="256" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="256" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="256" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="270.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">116.60</text>
+<rect x="20" y="296" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="28" y="314.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">A2   ADMINISTRATOR AGENT: GET STOCK API DATA</text>
+<text x="28" y="343.9" font-size="11" fill="#5A6478" text-anchor="start">Collect the raw session of one stock and give it to the three agents.</text>
+<rect x="20" y="358" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="358" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="371.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="448" y="358" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="371.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="494" y="358" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="371.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="556" y="358" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="371.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="20" y="378" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="391.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="56" y="378" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="391.0" font-size="10" fill="#14213D" text-anchor="start">AGENT calls the API: prices, news, congress trading, insider transactions</text>
+<rect x="448" y="378" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="391.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="494" y="378" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="391.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="378" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="391.0" font-size="10" fill="#14213D" text-anchor="middle">4.00</text>
+<rect x="20" y="397" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="410.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="56" y="397" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="410.0" font-size="10" fill="#14213D" text-anchor="start">AGENT reads the statements and the market index in the Memory Unit</text>
+<rect x="448" y="397" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="410.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="494" y="397" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="410.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="397" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="410.0" font-size="10" fill="#14213D" text-anchor="middle">2.00</text>
+<rect x="20" y="416" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="429.0" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="56" y="416" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="429.0" font-size="10" fill="#14213D" text-anchor="start">AGENT reads the maximum number of missing samples</text>
+<rect x="448" y="416" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="429.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="416" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="429.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="416" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="429.0" font-size="10" fill="#14213D" text-anchor="middle">1.00</text>
+<rect x="20" y="435" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="448.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="56" y="435" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="448.0" font-size="10" fill="#14213D" text-anchor="start">AGENT compares the missing samples with it (script)</text>
+<rect x="448" y="435" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="448.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="435" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="448.0" font-size="10" fill="#14213D" text-anchor="middle">1 x 1</text>
+<rect x="556" y="435" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="448.0" font-size="10" fill="#14213D" text-anchor="middle">1.00</text>
+<rect x="20" y="454" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="467.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="56" y="454" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="467.0" font-size="10" fill="#14213D" text-anchor="start">AGENT chooses: raw session valid or not</text>
+<rect x="448" y="454" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="467.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="454" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="467.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 2</text>
+<rect x="556" y="454" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="467.0" font-size="10" fill="#14213D" text-anchor="middle">4.00</text>
+<rect x="20" y="473" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="486.0" font-size="10" fill="#14213D" text-anchor="middle">6</text>
+<rect x="56" y="473" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="486.0" font-size="10" fill="#14213D" text-anchor="start">IF the raw session is valid</text>
+<rect x="448" y="473" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="486.0" font-size="10" fill="#14213D" text-anchor="middle">0.925</text>
+<rect x="494" y="473" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="486.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="556" y="473" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="486.0" font-size="10" fill="#14213D" text-anchor="middle">-</text>
+<rect x="20" y="492" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="505.0" font-size="10" fill="#14213D" text-anchor="middle">6.1</text>
+<rect x="56" y="492" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="76" y="505.0" font-size="10" fill="#14213D" text-anchor="start">AGENT sends the data to the three agents</text>
+<rect x="448" y="492" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="505.0" font-size="10" fill="#14213D" text-anchor="middle">2.775</text>
+<rect x="494" y="492" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="505.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="492" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="505.0" font-size="10" fill="#14213D" text-anchor="middle">2.77</text>
+<rect x="20" y="511" width="36" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="511" width="392" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="523.5" font-size="10" fill="#14213D" text-anchor="start">Repeated steps (retry 10 %)</text>
+<rect x="448" y="511" width="46" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="511" width="62" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="511" width="58" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="523.5" font-size="10" fill="#14213D" text-anchor="middle">1.48</text>
+<rect x="20" y="529" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="529" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="543.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 1.00)</text>
+<rect x="448" y="529" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="529" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="529" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="543.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">16.25</text>
+<rect x="20" y="569" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="28" y="587.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">A3   COMPANY PERFORMANCE AGENT: SUMMARIZE COMPANY PERFORMANCE</text>
+<text x="28" y="616.9" font-size="11" fill="#5A6478" text-anchor="start">Say whether the company is getting stronger or weaker, and why.</text>
+<rect x="20" y="631" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="631" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="644.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="448" y="631" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="644.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="494" y="631" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="644.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="556" y="631" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="644.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="20" y="651" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="664.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="56" y="651" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="664.0" font-size="10" fill="#14213D" text-anchor="start">AGENT opens the values of the four statements, prepared by the script</text>
+<rect x="448" y="651" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="664.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="651" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="664.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="651" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="664.0" font-size="10" fill="#14213D" text-anchor="middle">1.00</text>
+<rect x="20" y="670" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="683.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="56" y="670" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="683.0" font-size="10" fill="#14213D" text-anchor="start">AGENT judges them in a table: income, cash flow, debt, shares</text>
+<rect x="448" y="670" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="683.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="670" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="683.0" font-size="10" fill="#14213D" text-anchor="middle">4 x 4 x 1.2</text>
+<rect x="556" y="670" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="683.0" font-size="10" fill="#14213D" text-anchor="middle">19.20</text>
+<rect x="20" y="689" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="702.0" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="56" y="689" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="702.0" font-size="10" fill="#14213D" text-anchor="start">AGENT chooses weaker, stable or stronger</text>
+<rect x="448" y="689" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="702.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="689" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="702.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 3</text>
+<rect x="556" y="689" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="702.0" font-size="10" fill="#14213D" text-anchor="middle">6.00</text>
+<rect x="20" y="708" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="721.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="56" y="708" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="721.0" font-size="10" fill="#14213D" text-anchor="start">AGENT writes the note in one line</text>
+<rect x="448" y="708" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="721.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="708" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="721.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="708" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="721.0" font-size="10" fill="#14213D" text-anchor="middle">3.00</text>
+<rect x="20" y="727" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="740.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="56" y="727" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="740.0" font-size="10" fill="#14213D" text-anchor="start">AGENT saves it</text>
+<rect x="448" y="727" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="740.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="727" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="740.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="727" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="740.0" font-size="10" fill="#14213D" text-anchor="middle">1.00</text>
+<rect x="20" y="746" width="36" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="746" width="392" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="758.5" font-size="10" fill="#14213D" text-anchor="start">Repeated steps (retry 10 %)</text>
+<rect x="448" y="746" width="46" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="746" width="62" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="746" width="58" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="758.5" font-size="10" fill="#14213D" text-anchor="middle">3.02</text>
+<rect x="20" y="764" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="764" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="778.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 1.00)</text>
+<rect x="448" y="764" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="764" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="764" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="778.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">33.22</text>
+<rect x="20" y="804" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="28" y="822.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">A4   MARKET SENTIMENT AGENT: SUMMARIZE MARKET SENTIMENT</text>
+<text x="28" y="851.9" font-size="11" fill="#5A6478" text-anchor="start">Say whether the market is positive or negative about the stock, and why.</text>
+<rect x="20" y="866" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="866" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="879.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="448" y="866" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="879.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="494" y="866" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="879.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="556" y="866" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="879.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="20" y="886" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="899.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="56" y="886" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="899.0" font-size="10" fill="#14213D" text-anchor="start">AGENT opens the values of the four sources, prepared by the script</text>
+<rect x="448" y="886" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="899.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="886" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="899.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="886" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="899.0" font-size="10" fill="#14213D" text-anchor="middle">1.00</text>
+<rect x="20" y="905" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="918.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="56" y="905" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="918.0" font-size="10" fill="#14213D" text-anchor="start">AGENT chooses positive, neutral or negative for the five main news items</text>
+<rect x="448" y="905" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="918.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="494" y="905" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="918.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 3</text>
+<rect x="556" y="905" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="918.0" font-size="10" fill="#14213D" text-anchor="middle">30.00</text>
+<rect x="20" y="924" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="937.0" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="56" y="924" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="937.0" font-size="10" fill="#14213D" text-anchor="start">AGENT judges the four sources together: news, market, congress, insiders</text>
+<rect x="448" y="924" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="937.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="924" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="937.0" font-size="10" fill="#14213D" text-anchor="middle">4 x 4</text>
+<rect x="556" y="924" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="937.0" font-size="10" fill="#14213D" text-anchor="middle">16.00</text>
+<rect x="20" y="943" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="956.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="56" y="943" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="956.0" font-size="10" fill="#14213D" text-anchor="start">AGENT chooses the sentiment: negative, neutral or positive</text>
+<rect x="448" y="943" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="956.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="943" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="956.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 3</text>
+<rect x="556" y="943" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="956.0" font-size="10" fill="#14213D" text-anchor="middle">6.00</text>
+<rect x="20" y="962" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="975.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="56" y="962" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="975.0" font-size="10" fill="#14213D" text-anchor="start">AGENT writes the note in one line</text>
+<rect x="448" y="962" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="975.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="962" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="975.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="556" y="962" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="975.0" font-size="10" fill="#14213D" text-anchor="middle">3.00</text>
+<rect x="20" y="981" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="38" y="994.0" font-size="10" fill="#14213D" text-anchor="middle">6</text>
+<rect x="56" y="981" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="994.0" font-size="10" fill="#14213D" text-anchor="start">AGENT saves it</text>
+<rect x="448" y="981" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="471" y="994.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="494" y="981" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="525" y="994.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="556" y="981" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="994.0" font-size="10" fill="#14213D" text-anchor="middle">1.00</text>
+<rect x="20" y="1000" width="36" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="1000" width="392" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1012.5" font-size="10" fill="#14213D" text-anchor="start">Repeated steps (retry 10 %)</text>
+<rect x="448" y="1000" width="46" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="1000" width="62" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="1000" width="58" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1012.5" font-size="10" fill="#14213D" text-anchor="middle">5.70</text>
+<rect x="20" y="1018" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="56" y="1018" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="64" y="1032.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 1.00)</text>
+<rect x="448" y="1018" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="494" y="1018" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="556" y="1018" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="585" y="1032.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">62.70</text>
+<rect x="646" y="48" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="654" y="66.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">A5   TECHNICAL ANALYSIS AGENT: SUMMARIZE TECHNICAL SIGNALS</text>
+<text x="654" y="95.8" font-size="11" fill="#5A6478" text-anchor="start">Say where the price is going, and why.</text>
+<rect x="646" y="110" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="110" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="123.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="1074" y="110" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="1120" y="110" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="1182" y="110" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="123.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="646" y="130" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="682" y="130" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="143.0" font-size="10" fill="#14213D" text-anchor="start">AGENT opens the prices and the indicators, calculated by the script</text>
+<rect x="1074" y="130" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="130" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="130" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="143.0" font-size="10" fill="#14213D" text-anchor="middle">1.00</text>
+<rect x="646" y="149" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="682" y="149" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="162.0" font-size="10" fill="#14213D" text-anchor="start">AGENT applies the rules of SMA and EMA, RSI and Bollinger Bands (script)</text>
+<rect x="1074" y="149" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="1120" y="149" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">1 x 1</text>
+<rect x="1182" y="149" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="162.0" font-size="10" fill="#14213D" text-anchor="middle">3.00</text>
+<rect x="646" y="168" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="181.0" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="682" y="168" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="181.0" font-size="10" fill="#14213D" text-anchor="start">AGENT judges the three signals together, as numbers</text>
+<rect x="1074" y="168" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="181.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="168" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="181.0" font-size="10" fill="#14213D" text-anchor="middle">4 x 3</text>
+<rect x="1182" y="168" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="181.0" font-size="10" fill="#14213D" text-anchor="middle">12.00</text>
+<rect x="646" y="187" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="200.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="682" y="187" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="200.0" font-size="10" fill="#14213D" text-anchor="start">AGENT chooses the trend: down, sideways or up</text>
+<rect x="1074" y="187" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="200.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="187" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="200.0" font-size="10" fill="#14213D" text-anchor="middle">2 x 3</text>
+<rect x="1182" y="187" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="200.0" font-size="10" fill="#14213D" text-anchor="middle">6.00</text>
+<rect x="646" y="206" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="219.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="682" y="206" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="219.0" font-size="10" fill="#14213D" text-anchor="start">AGENT writes the note in one line</text>
+<rect x="1074" y="206" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="219.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="206" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="219.0" font-size="10" fill="#14213D" text-anchor="middle">3 x 1</text>
+<rect x="1182" y="206" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="219.0" font-size="10" fill="#14213D" text-anchor="middle">3.00</text>
+<rect x="646" y="225" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="238.0" font-size="10" fill="#14213D" text-anchor="middle">6</text>
+<rect x="682" y="225" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="238.0" font-size="10" fill="#14213D" text-anchor="start">AGENT saves it</text>
+<rect x="1074" y="225" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="238.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="225" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="238.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="225" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="238.0" font-size="10" fill="#14213D" text-anchor="middle">1.00</text>
+<rect x="646" y="244" width="36" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="244" width="392" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="256.5" font-size="10" fill="#14213D" text-anchor="start">Repeated steps (retry 10 %)</text>
+<rect x="1074" y="244" width="46" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1120" y="244" width="62" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1182" y="244" width="58" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="256.5" font-size="10" fill="#14213D" text-anchor="middle">2.60</text>
+<rect x="646" y="262" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="262" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="276.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 1.00)</text>
+<rect x="1074" y="262" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1120" y="262" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1182" y="262" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="276.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">28.60</text>
+<rect x="646" y="302" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="654" y="320.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">A6   ADMINISTRATOR AGENT: EXPLAIN RESULTS</text>
+<text x="654" y="349.9" font-size="11" fill="#5A6478" text-anchor="start">Write the reasons of the proposal in simple words.</text>
+<rect x="646" y="364" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="364" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="377.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="1074" y="364" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="377.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="1120" y="364" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="377.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="1182" y="364" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="377.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="646" y="384" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="397.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="682" y="384" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="397.0" font-size="10" fill="#14213D" text-anchor="start">AGENT reads the three notes, the proposal and the risk check</text>
+<rect x="1074" y="384" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="397.0" font-size="10" fill="#14213D" text-anchor="middle">5</text>
+<rect x="1120" y="384" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="397.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="384" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="397.0" font-size="10" fill="#14213D" text-anchor="middle">5.00</text>
+<rect x="646" y="403" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="416.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="682" y="403" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="416.0" font-size="10" fill="#14213D" text-anchor="start">AGENT writes the explanation: company, sentiment, technical, risk</text>
+<rect x="1074" y="403" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="416.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="403" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="416.0" font-size="10" fill="#14213D" text-anchor="middle">4 x 4</text>
+<rect x="1182" y="403" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="416.0" font-size="10" fill="#14213D" text-anchor="middle">16.00</text>
+<rect x="646" y="422" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="435.0" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="682" y="422" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="435.0" font-size="10" fill="#14213D" text-anchor="start">AGENT sends the proposal</text>
+<rect x="1074" y="422" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="435.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="422" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="435.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="422" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="435.0" font-size="10" fill="#14213D" text-anchor="middle">1.00</text>
+<rect x="646" y="441" width="36" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="441" width="392" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="453.5" font-size="10" fill="#14213D" text-anchor="start">Repeated steps (retry 10 %)</text>
+<rect x="1074" y="441" width="46" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1120" y="441" width="62" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1182" y="441" width="58" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="453.5" font-size="10" fill="#14213D" text-anchor="middle">2.20</text>
+<rect x="646" y="459" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="459" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="473.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 1.00)</text>
+<rect x="1074" y="459" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1120" y="459" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1182" y="459" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="473.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">24.20</text>
+<rect x="646" y="499" width="594" height="28" rx="0" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="654" y="517.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">A7   ADMINISTRATOR AGENT: ANSWER QUESTION</text>
+<text x="654" y="546.9" font-size="11" fill="#5A6478" text-anchor="start">Answer one question on the proposal and show the sources.</text>
+<rect x="646" y="561" width="36" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="561" width="392" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="574.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Step</text>
+<rect x="1074" y="561" width="46" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="574.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Occ.</text>
+<rect x="1120" y="561" width="62" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="574.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Level</text>
+<rect x="1182" y="561" width="58" height="20" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="574.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">Cost</text>
+<rect x="646" y="581" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="594.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="682" y="581" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="594.0" font-size="10" fill="#14213D" text-anchor="start">AGENT reads the question and the three notes</text>
+<rect x="1074" y="581" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="594.0" font-size="10" fill="#14213D" text-anchor="middle">4</text>
+<rect x="1120" y="581" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="594.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="581" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="594.0" font-size="10" fill="#14213D" text-anchor="middle">4.00</text>
+<rect x="646" y="600" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="613.0" font-size="10" fill="#14213D" text-anchor="middle">2</text>
+<rect x="682" y="600" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="613.0" font-size="10" fill="#14213D" text-anchor="start">AGENT writes the answer: company, sentiment, technical</text>
+<rect x="1074" y="600" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="613.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="600" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="613.0" font-size="10" fill="#14213D" text-anchor="middle">4 x 3</text>
+<rect x="1182" y="600" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="613.0" font-size="10" fill="#14213D" text-anchor="middle">12.00</text>
+<rect x="646" y="619" width="36" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="664" y="632.0" font-size="10" fill="#14213D" text-anchor="middle">3</text>
+<rect x="682" y="619" width="392" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="632.0" font-size="10" fill="#14213D" text-anchor="start">AGENT sends the answer with its sources</text>
+<rect x="1074" y="619" width="46" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1097" y="632.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1120" y="619" width="62" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1151" y="632.0" font-size="10" fill="#14213D" text-anchor="middle">1</text>
+<rect x="1182" y="619" width="58" height="19" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="632.0" font-size="10" fill="#14213D" text-anchor="middle">1.00</text>
+<rect x="646" y="638" width="36" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="638" width="392" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="650.5" font-size="10" fill="#14213D" text-anchor="start">Repeated steps (retry 10 %)</text>
+<rect x="1074" y="638" width="46" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1120" y="638" width="62" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1182" y="638" width="58" height="18" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="650.5" font-size="10" fill="#14213D" text-anchor="middle">1.70</text>
+<rect x="646" y="656" width="36" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="682" y="656" width="392" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="690" y="670.5" font-size="10" fill="#14213D" text-anchor="start" font-weight="bold">Total (salary 1.00)</text>
+<rect x="1074" y="656" width="46" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1120" y="656" width="62" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="1182" y="656" width="58" height="22" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1211" y="670.5" font-size="10" fill="#14213D" text-anchor="middle" font-weight="bold">18.70</text>
+</svg>

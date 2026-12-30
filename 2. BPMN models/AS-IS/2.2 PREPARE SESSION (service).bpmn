@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="PREPARE_S" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <collaboration id="Collab_PREPARE_S">
+    <participant id="P_CLIENT" name="CLIENT-SIDE SYSTEMS"/>
+    <participant id="P_EVAL" name="EVALUATION SYSTEM"/>
+    <participant id="P_ING" name="INGESTION SYSTEM" processRef="Process_P_ING"/>
+    <participant id="P_PRE" name="PREPARATION SYSTEM" processRef="Process_P_PRE"/>
+    <participant id="P_SEG" name="SEGREGATION SYSTEM"/>
+    <participant id="P_CLASS" name="CLASSIFICATION SYSTEM"/>
+    <messageFlow id="Msg_P_CLIENT__start" name="company, sentiment and price record (+ decision in development and evaluation)" sourceRef="P_CLIENT" targetRef="start"/>
+    <messageFlow id="Msg_send__P_EVAL" sourceRef="send" targetRef="P_EVAL"/>
+    <messageFlow id="Msg_e_sent__p_start" name="raw session" sourceRef="e_sent" targetRef="p_start"/>
+    <messageFlow id="Msg_e_dev__P_SEG" sourceRef="e_dev" targetRef="P_SEG"/>
+    <messageFlow id="Msg_e_prod__P_CLASS" sourceRef="e_prod" targetRef="P_CLASS"/>
+  </collaboration>
+  <process id="Process_P_ING" name="INGESTION SYSTEM" isExecutable="false">
+    <startEvent id="start" name="RECORD RECEIVED">
+      <outgoing>Flow_start__store</outgoing>
+      <messageEventDefinition id="Def_start"/>
+    </startEvent>
+    <scriptTask id="store" name="STORE RECORD">
+      <incoming>Flow_start__store</incoming>
+      <outgoing>Flow_store__g_suff</outgoing>
+      <dataOutputAssociation id="DOA_store__buffer"><targetRef>buffer</targetRef></dataOutputAssociation>
+    </scriptTask>
+    <exclusiveGateway id="g_suff" name="RECORDS SUFFICIENT?" gatewayDirection="Diverging">
+      <incoming>Flow_store__g_suff</incoming>
+      <outgoing>Flow_g_suff__e_stored</outgoing>
+      <outgoing>Flow_g_suff__create</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="create" name="CREATE RAW SESSION">
+      <incoming>Flow_g_suff__create</incoming>
+      <outgoing>Flow_create__remove</outgoing>
+      <property id="Prop_DIA_buffer__create" name="__targetRef_placeholder"/>
+      <dataInputAssociation id="DIA_buffer__create"><sourceRef>buffer</sourceRef><targetRef>Prop_DIA_buffer__create</targetRef></dataInputAssociation>
+    </scriptTask>
+    <scriptTask id="remove" name="REMOVE RECORDS">
+      <incoming>Flow_create__remove</incoming>
+      <outgoing>Flow_remove__mark</outgoing>
+      <dataOutputAssociation id="DOA_remove__buffer"><targetRef>buffer</targetRef></dataOutputAssociation>
+    </scriptTask>
+    <scriptTask id="mark" name="MARK MISSING SAMPLES">
+      <incoming>Flow_remove__mark</incoming>
+      <outgoing>Flow_mark__g_valid</outgoing>
+    </scriptTask>
+    <exclusiveGateway id="g_valid" name="RAW SESSION VALID?" gatewayDirection="Diverging">
+      <incoming>Flow_mark__g_valid</incoming>
+      <outgoing>Flow_g_valid__g_eval</outgoing>
+      <outgoing>Flow_g_valid__discard</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="g_eval" name="EVALUATION PHASE?" gatewayDirection="Diverging">
+      <incoming>Flow_g_valid__g_eval</incoming>
+      <outgoing>Flow_g_eval__send</outgoing>
+      <outgoing>Flow_g_eval__join</outgoing>
+    </exclusiveGateway>
+    <sendTask id="send" name="SEND LABEL TO EVALUATION SYSTEM">
+      <incoming>Flow_g_eval__send</incoming>
+      <outgoing>Flow_send__join</outgoing>
+    </sendTask>
+    <exclusiveGateway id="join" name="" gatewayDirection="Converging">
+      <incoming>Flow_g_eval__join</incoming>
+      <incoming>Flow_send__join</incoming>
+      <outgoing>Flow_join__e_sent</outgoing>
+    </exclusiveGateway>
+    <endEvent id="e_sent" name="RAW SESSION SENT">
+      <incoming>Flow_join__e_sent</incoming>
+      <messageEventDefinition id="Def_e_sent"/>
+    </endEvent>
+    <endEvent id="e_stored" name="RECORD STORED">
+      <incoming>Flow_g_suff__e_stored</incoming>
+    </endEvent>
+    <scriptTask id="discard" name="DISCARD RAW SESSION">
+      <incoming>Flow_g_valid__discard</incoming>
+      <outgoing>Flow_discard__e_inv</outgoing>
+    </scriptTask>
+    <endEvent id="e_inv" name="INVALID RAW SESSION">
+      <incoming>Flow_discard__e_inv</incoming>
+    </endEvent>
+    <dataStoreReference id="buffer" name="RECORDS BUFFER"/>
+    <sequenceFlow id="Flow_start__store" sourceRef="start" targetRef="store"/>
+    <sequenceFlow id="Flow_store__g_suff" sourceRef="store" targetRef="g_suff"/>
+    <sequenceFlow id="Flow_g_suff__e_stored" name="NO" sourceRef="g_suff" targetRef="e_stored"/>
+    <sequenceFlow id="Flow_g_suff__create" name="YES" sourceRef="g_suff" targetRef="create"/>
+    <sequenceFlow id="Flow_create__remove" sourceRef="create" targetRef="remove"/>
+    <sequenceFlow id="Flow_remove__mark" sourceRef="remove" targetRef="mark"/>
+    <sequenceFlow id="Flow_mark__g_valid" sourceRef="mark" targetRef="g_valid"/>
+    <sequenceFlow id="Flow_g_valid__g_eval" name="YES" sourceRef="g_valid" targetRef="g_eval"/>
+    <sequenceFlow id="Flow_g_eval__send" name="YES" sourceRef="g_eval" targetRef="send"/>
+    <sequenceFlow id="Flow_g_eval__join" name="NO" sourceRef="g_eval" targetRef="join"/>
+    <sequenceFlow id="Flow_send__join" sourceRef="send" targetRef="join"/>
+    <sequenceFlow id="Flow_join__e_sent" sourceRef="join" targetRef="e_sent"/>
+    <sequenceFlow id="Flow_g_valid__discard" name="NO" sourceRef="g_valid" targetRef="discard"/>
+    <sequenceFlow id="Flow_discard__e_inv" sourceRef="discard" targetRef="e_inv"/>
+    <textAnnotation id="n_rec"><text>Records of a raw session: 3 in production; 4 in development (+ past decision) and in evaluation (+ new decision)</text></textAnnotation>
+    <association id="Assoc_create__n_rec" sourceRef="create" targetRef="n_rec" associationDirection="None"/>
+  </process>
+  <process id="Process_P_PRE" name="PREPARATION SYSTEM" isExecutable="false">
+    <startEvent id="p_start" name="RAW SESSION RECEIVED">
+      <outgoing>Flow_p_start__fill</outgoing>
+      <messageEventDefinition id="Def_p_start"/>
+    </startEvent>
+    <scriptTask id="fill" name="CORRECT MISSING SAMPLES">
+      <incoming>Flow_p_start__fill</incoming>
+      <outgoing>Flow_fill__outliers</outgoing>
+    </scriptTask>
+    <scriptTask id="outliers" name="CORRECT ABSOLUTE OUTLIERS">
+      <incoming>Flow_fill__outliers</incoming>
+      <outgoing>Flow_outliers__features</outgoing>
+    </scriptTask>
+    <scriptTask id="features" name="EXTRACT FEATURES">
+      <incoming>Flow_outliers__features</incoming>
+      <outgoing>Flow_features__g_dev</outgoing>
+    </scriptTask>
+    <exclusiveGateway id="g_dev" name="DEVELOPMENT PHASE?" gatewayDirection="Diverging">
+      <incoming>Flow_features__g_dev</incoming>
+      <outgoing>Flow_g_dev__e_dev</outgoing>
+      <outgoing>Flow_g_dev__e_prod</outgoing>
+    </exclusiveGateway>
+    <endEvent id="e_dev" name="PREPARED SESSION SENT">
+      <incoming>Flow_g_dev__e_dev</incoming>
+      <messageEventDefinition id="Def_e_dev"/>
+    </endEvent>
+    <endEvent id="e_prod" name="PREPARED SESSION SENT">
+      <incoming>Flow_g_dev__e_prod</incoming>
+      <messageEventDefinition id="Def_e_prod"/>
+    </endEvent>
+    <sequenceFlow id="Flow_p_start__fill" sourceRef="p_start" targetRef="fill"/>
+    <sequenceFlow id="Flow_fill__outliers" sourceRef="fill" targetRef="outliers"/>
+    <sequenceFlow id="Flow_outliers__features" sourceRef="outliers" targetRef="features"/>
+    <sequenceFlow id="Flow_features__g_dev" sourceRef="features" targetRef="g_dev"/>
+    <sequenceFlow id="Flow_g_dev__e_dev" name="YES" sourceRef="g_dev" targetRef="e_dev"/>
+    <sequenceFlow id="Flow_g_dev__e_prod" name="NO" sourceRef="g_dev" targetRef="e_prod"/>
+    <textAnnotation id="n_feat"><text>The 12 features of the presentation: Income Statement, Cash Flow, Balance Sheet, Shares Outstanding / News Sentiment, Market Trends, Congress Trading, Insider Transactions / OHLCV Price Data, SMA and EMA, RSI, Bollinger Bands</text></textAnnotation>
+    <association id="Assoc_features__n_feat" sourceRef="features" targetRef="n_feat" associationDirection="None"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_PREPARE_S" name="2.2 PREPARE SESSION (service)">
+    <bpmndi:BPMNPlane id="Plane_PREPARE_S" bpmnElement="Collab_PREPARE_S">
+      <bpmndi:BPMNShape id="DI_P_CLIENT" bpmnElement="P_CLIENT" isHorizontal="true"><omgdc:Bounds x="60" y="40" width="700" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_EVAL" bpmnElement="P_EVAL" isHorizontal="true"><omgdc:Bounds x="1170" y="40" width="480" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_ING" bpmnElement="P_ING" isHorizontal="true"><omgdc:Bounds x="60" y="130" width="1590" height="320"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_PRE" bpmnElement="P_PRE" isHorizontal="true"><omgdc:Bounds x="60" y="490" width="1590" height="230"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_SEG" bpmnElement="P_SEG" isHorizontal="true"><omgdc:Bounds x="840" y="760" width="200" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_CLASS" bpmnElement="P_CLASS" isHorizontal="true"><omgdc:Bounds x="1100" y="760" width="220" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="115" y="257" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="106.1" y="298" width="53.8" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_store" bpmnElement="store"><omgdc:Bounds x="216" y="235" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_suff" bpmnElement="g_suff" isMarkerVisible="true"><omgdc:Bounds x="401" y="250" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="392.1" y="305" width="67.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_create" bpmnElement="create"><omgdc:Bounds x="516" y="235" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_remove" bpmnElement="remove"><omgdc:Bounds x="701" y="235" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_mark" bpmnElement="mark"><omgdc:Bounds x="886" y="235" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_valid" bpmnElement="g_valid" isMarkerVisible="true"><omgdc:Bounds x="1071" y="250" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1058.9" y="219.8" width="74.2" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_eval" bpmnElement="g_eval" isMarkerVisible="true"><omgdc:Bounds x="1186" y="250" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1177.7" y="305" width="66.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_send" bpmnElement="send"><omgdc:Bounds x="1281" y="141" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_join" bpmnElement="join" isMarkerVisible="true"><omgdc:Bounds x="1446" y="250" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_sent" bpmnElement="e_sent"><omgdc:Bounds x="1561" y="257" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1541.9" y="226.8" width="74.2" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_stored" bpmnElement="e_stored"><omgdc:Bounds x="408" y="157" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="452" y="162.4" width="45.5" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_discard" bpmnElement="discard"><omgdc:Bounds x="1041" y="345" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_inv" bpmnElement="e_inv"><omgdc:Bounds x="1248" y="367" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1292" y="372.4" width="68.3" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_buffer" bpmnElement="buffer"><omgdc:Bounds x="551" y="360" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="549.8" y="415" width="52.5" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_n_rec" bpmnElement="n_rec"><omgdc:Bounds x="531" y="144" width="330" height="58"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_p_start" bpmnElement="p_start"><omgdc:Bounds x="115" y="552" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="95.9" y="593" width="74.2" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_fill" bpmnElement="fill"><omgdc:Bounds x="216" y="530" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_outliers" bpmnElement="outliers"><omgdc:Bounds x="401" y="530" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_features" bpmnElement="features"><omgdc:Bounds x="586" y="530" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_dev" bpmnElement="g_dev" isMarkerVisible="true"><omgdc:Bounds x="1011" y="545" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="996.3" y="514.8" width="79.5" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_dev" bpmnElement="e_dev"><omgdc:Bounds x="1018" y="652" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="932.2" y="657.4" width="77.8" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_prod" bpmnElement="e_prod"><omgdc:Bounds x="1192" y="552" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1171.1" y="521.8" width="77.8" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_n_feat" bpmnElement="n_feat"><omgdc:Bounds x="491" y="646" width="430" height="72"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_start__store" bpmnElement="Flow_start__store">
+        <omgdi:waypoint x="151" y="275"/>
+        <omgdi:waypoint x="216" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_store__g_suff" bpmnElement="Flow_store__g_suff">
+        <omgdi:waypoint x="336" y="275"/>
+        <omgdi:waypoint x="401" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_suff__e_stored" bpmnElement="Flow_g_suff__e_stored">
+        <omgdi:waypoint x="426" y="250"/>
+        <omgdi:waypoint x="426" y="193"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="432" y="232" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_suff__create" bpmnElement="Flow_g_suff__create">
+        <omgdi:waypoint x="451" y="275"/>
+        <omgdi:waypoint x="516" y="275"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="457" y="257" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_create__remove" bpmnElement="Flow_create__remove">
+        <omgdi:waypoint x="636" y="275"/>
+        <omgdi:waypoint x="701" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_remove__mark" bpmnElement="Flow_remove__mark">
+        <omgdi:waypoint x="821" y="275"/>
+        <omgdi:waypoint x="886" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_mark__g_valid" bpmnElement="Flow_mark__g_valid">
+        <omgdi:waypoint x="1006" y="275"/>
+        <omgdi:waypoint x="1071" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_valid__g_eval" bpmnElement="Flow_g_valid__g_eval">
+        <omgdi:waypoint x="1121" y="275"/>
+        <omgdi:waypoint x="1186" y="275"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1127" y="257" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_eval__send" bpmnElement="Flow_g_eval__send">
+        <omgdi:waypoint x="1211" y="250"/>
+        <omgdi:waypoint x="1211" y="181"/>
+        <omgdi:waypoint x="1281" y="181"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1217" y="232" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_eval__join" bpmnElement="Flow_g_eval__join">
+        <omgdi:waypoint x="1236" y="275"/>
+        <omgdi:waypoint x="1446" y="275"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1242" y="257" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_send__join" bpmnElement="Flow_send__join">
+        <omgdi:waypoint x="1401" y="181"/>
+        <omgdi:waypoint x="1471" y="181"/>
+        <omgdi:waypoint x="1471" y="250"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_join__e_sent" bpmnElement="Flow_join__e_sent">
+        <omgdi:waypoint x="1496" y="275"/>
+        <omgdi:waypoint x="1561" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_valid__discard" bpmnElement="Flow_g_valid__discard">
+        <omgdi:waypoint x="1096" y="300"/>
+        <omgdi:waypoint x="1096" y="345"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1102" y="304" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_discard__e_inv" bpmnElement="Flow_discard__e_inv">
+        <omgdi:waypoint x="1161" y="385"/>
+        <omgdi:waypoint x="1248" y="385"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_p_start__fill" bpmnElement="Flow_p_start__fill">
+        <omgdi:waypoint x="151" y="570"/>
+        <omgdi:waypoint x="216" y="570"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_fill__outliers" bpmnElement="Flow_fill__outliers">
+        <omgdi:waypoint x="336" y="570"/>
+        <omgdi:waypoint x="401" y="570"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_outliers__features" bpmnElement="Flow_outliers__features">
+        <omgdi:waypoint x="521" y="570"/>
+        <omgdi:waypoint x="586" y="570"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_features__g_dev" bpmnElement="Flow_features__g_dev">
+        <omgdi:waypoint x="706" y="570"/>
+        <omgdi:waypoint x="1011" y="570"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_dev__e_dev" bpmnElement="Flow_g_dev__e_dev">
+        <omgdi:waypoint x="1036" y="595"/>
+        <omgdi:waypoint x="1036" y="652"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1042" y="599" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_dev__e_prod" bpmnElement="Flow_g_dev__e_prod">
+        <omgdi:waypoint x="1061" y="570"/>
+        <omgdi:waypoint x="1192" y="570"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1067" y="552" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_P_CLIENT__start" bpmnElement="Msg_P_CLIENT__start">
+        <omgdi:waypoint x="133" y="90"/>
+        <omgdi:waypoint x="133" y="257"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="140" y="154.5" width="90" height="78"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_send__P_EVAL" bpmnElement="Msg_send__P_EVAL">
+        <omgdi:waypoint x="1341" y="141"/>
+        <omgdi:waypoint x="1341" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_e_sent__p_start" bpmnElement="Msg_e_sent__p_start">
+        <omgdi:waypoint x="1597" y="275"/>
+        <omgdi:waypoint x="1625" y="275"/>
+        <omgdi:waypoint x="1625" y="470"/>
+        <omgdi:waypoint x="133" y="470"/>
+        <omgdi:waypoint x="133" y="552"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="844.9" y="453" width="68.2" height="13"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_e_dev__P_SEG" bpmnElement="Msg_e_dev__P_SEG">
+        <omgdi:waypoint x="1036" y="688"/>
+        <omgdi:waypoint x="1036" y="760"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_e_prod__P_CLASS" bpmnElement="Msg_e_prod__P_CLASS">
+        <omgdi:waypoint x="1210" y="588"/>
+        <omgdi:waypoint x="1210" y="760"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_DOA_store__buffer" bpmnElement="DOA_store__buffer">
+        <omgdi:waypoint x="276" y="315"/>
+        <omgdi:waypoint x="276" y="385"/>
+        <omgdi:waypoint x="551" y="385"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_DIA_buffer__create" bpmnElement="DIA_buffer__create">
+        <omgdi:waypoint x="576" y="360"/>
+        <omgdi:waypoint x="576" y="315"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_DOA_remove__buffer" bpmnElement="DOA_remove__buffer">
+        <omgdi:waypoint x="761" y="315"/>
+        <omgdi:waypoint x="761" y="385"/>
+        <omgdi:waypoint x="601" y="385"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Assoc_create__n_rec" bpmnElement="Assoc_create__n_rec">
+        <omgdi:waypoint x="576" y="235"/>
+        <omgdi:waypoint x="576" y="202"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Assoc_features__n_feat" bpmnElement="Assoc_features__n_feat">
+        <omgdi:waypoint x="646" y="610"/>
+        <omgdi:waypoint x="646" y="646"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

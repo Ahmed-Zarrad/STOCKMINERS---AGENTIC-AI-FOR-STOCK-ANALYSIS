@@ -1,0 +1,10 @@
+Case_ID,code,violation,events_removed
+9,V1,"Classes not balanced, but nobody fills in the seven forms again: the missing sessions come from the memory",7
+45,V1,"Classes not balanced, but nobody fills in the seven forms again: the missing sessions come from the memory",7
+69,V1,"Classes not balanced, but nobody fills in the seven forms again: the missing sessions come from the memory",7
+6,V2,Nobody sets the iterations or checks the learning plot: the pipeline has already trained the classifiers,4
+39,V2,Nobody sets the iterations or checks the learning plot: the pipeline has already trained the classifiers,2
+70,V2,Nobody sets the iterations or checks the learning plot: the pipeline has already trained the classifiers,4
+19,V3,Nobody analyzes the stock by hand: the notes of the agents are ready,3
+44,V3,Nobody analyzes the stock by hand: the notes of the agents are ready,3
+78,V3,Nobody analyzes the stock by hand: the notes of the agents are ready,3

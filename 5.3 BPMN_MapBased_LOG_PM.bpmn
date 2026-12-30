@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="Map_LOG_PM" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <process id="Process_Map_LOG_PM" name="Map-based model of 5.1 LOG_PM" isExecutable="false">
+    <exclusiveGateway id="J00" name="" gatewayDirection="Converging">
+      <incoming>Flow_S21__J00</incoming>
+      <incoming>Flow_S20__J00</incoming>
+      <incoming>Flow_T16__J00</incoming>
+      <incoming>Flow_S25__J00</incoming>
+      <incoming>Flow_S10__J00</incoming>
+      <outgoing>Flow_J00__T00</outgoing>
+    </exclusiveGateway>
+    <userTask id="T00" name="DATA ADMINISTRATOR: CONFIGURE INGESTION SYSTEM">
+      <incoming>Flow_J00__T00</incoming>
+      <outgoing>Flow_T00__T01</outgoing>
+    </userTask>
+    <userTask id="T01" name="DATA ADMINISTRATOR: CONFIGURE PREPARATION SYSTEM">
+      <incoming>Flow_T00__T01</incoming>
+      <outgoing>Flow_T01__T02</outgoing>
+    </userTask>
+    <userTask id="T02" name="DATA ANALYST: CONFIGURE SEGREGATION SYSTEM">
+      <incoming>Flow_T01__T02</incoming>
+      <outgoing>Flow_T02__T03</outgoing>
+    </userTask>
+    <userTask id="T03" name="DATA SCIENTIST: CONFIGURE DEVELOPMENT SYSTEM">
+      <incoming>Flow_T02__T03</incoming>
+      <outgoing>Flow_T03__T04</outgoing>
+    </userTask>
+    <userTask id="T04" name="DATA ADMINISTRATOR: CONFIGURE CLASSIFICATION SYSTEM">
+      <incoming>Flow_T03__T04</incoming>
+      <outgoing>Flow_T04__T05</outgoing>
+    </userTask>
+    <userTask id="T05" name="DATA ANALYST: CONFIGURE EVALUATION SYSTEM">
+      <incoming>Flow_T04__T05</incoming>
+      <outgoing>Flow_T05__T06</outgoing>
+    </userTask>
+    <userTask id="T06" name="INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS">
+      <incoming>Flow_T05__T06</incoming>
+      <outgoing>Flow_T06__S06</outgoing>
+    </userTask>
+    <exclusiveGateway id="S06" name="" gatewayDirection="Diverging">
+      <incoming>Flow_T06__S06</incoming>
+      <outgoing>Flow_S06__J20</outgoing>
+      <outgoing>Flow_S06__J17</outgoing>
+      <outgoing>Flow_S06__J11</outgoing>
+    </exclusiveGateway>
+    <startEvent id="T10" name="START">
+      <outgoing>Flow_T10__S10</outgoing>
+    </startEvent>
+    <exclusiveGateway id="S10" name="" gatewayDirection="Diverging">
+      <incoming>Flow_T10__S10</incoming>
+      <outgoing>Flow_S10__J00</outgoing>
+      <outgoing>Flow_S10__J20</outgoing>
+      <outgoing>Flow_S10__J17</outgoing>
+      <outgoing>Flow_S10__J11</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="J11" name="" gatewayDirection="Converging">
+      <incoming>Flow_S06__J11</incoming>
+      <incoming>Flow_S10__J11</incoming>
+      <outgoing>Flow_J11__T11</outgoing>
+    </exclusiveGateway>
+    <userTask id="T11" name="INVESTMENT PROFESSIONAL: ANALYZE COMPANY PERFORMANCE">
+      <incoming>Flow_J11__T11</incoming>
+      <outgoing>Flow_T11__T12</outgoing>
+    </userTask>
+    <userTask id="T12" name="INVESTMENT PROFESSIONAL: ANALYZE MARKET SENTIMENT">
+      <incoming>Flow_T11__T12</incoming>
+      <outgoing>Flow_T12__T13</outgoing>
+    </userTask>
+    <userTask id="T13" name="INVESTMENT PROFESSIONAL: ANALYZE TECHNICAL INDICATORS">
+      <incoming>Flow_T12__T13</incoming>
+      <outgoing>Flow_T13__T14</outgoing>
+    </userTask>
+    <userTask id="T14" name="INVESTMENT PROFESSIONAL: CHECK RISK">
+      <incoming>Flow_T13__T14</incoming>
+      <outgoing>Flow_T14__T15</outgoing>
+    </userTask>
+    <userTask id="T15" name="INVESTMENT PROFESSIONAL: DECIDE INVESTMENT">
+      <incoming>Flow_T14__T15</incoming>
+      <outgoing>Flow_T15__S15</outgoing>
+    </userTask>
+    <exclusiveGateway id="S15" name="" gatewayDirection="Diverging">
+      <incoming>Flow_T15__S15</incoming>
+      <outgoing>Flow_S15__T16</outgoing>
+      <outgoing>Flow_S15__J17</outgoing>
+    </exclusiveGateway>
+    <userTask id="T16" name="DATA ANALYST: EVALUATE CLASSIFIER">
+      <incoming>Flow_S15__T16</incoming>
+      <outgoing>Flow_T16__J00</outgoing>
+    </userTask>
+    <exclusiveGateway id="J17" name="" gatewayDirection="Converging">
+      <incoming>Flow_S25__J17</incoming>
+      <incoming>Flow_S06__J17</incoming>
+      <incoming>Flow_S15__J17</incoming>
+      <incoming>Flow_S10__J17</incoming>
+      <outgoing>Flow_J17__T17</outgoing>
+    </exclusiveGateway>
+    <endEvent id="T17" name="END">
+      <incoming>Flow_J17__T17</incoming>
+    </endEvent>
+    <exclusiveGateway id="J20" name="" gatewayDirection="Converging">
+      <incoming>Flow_S06__J20</incoming>
+      <incoming>Flow_S10__J20</incoming>
+      <outgoing>Flow_J20__T20</outgoing>
+    </exclusiveGateway>
+    <userTask id="T20" name="DATA ANALYST: CHECK DATA BALANCING">
+      <incoming>Flow_J20__T20</incoming>
+      <outgoing>Flow_T20__S20</outgoing>
+    </userTask>
+    <exclusiveGateway id="S20" name="" gatewayDirection="Diverging">
+      <incoming>Flow_T20__S20</incoming>
+      <outgoing>Flow_S20__J00</outgoing>
+      <outgoing>Flow_S20__T21</outgoing>
+    </exclusiveGateway>
+    <userTask id="T21" name="DATA ANALYST: CHECK COVERAGE">
+      <incoming>Flow_S20__T21</incoming>
+      <outgoing>Flow_T21__S21</outgoing>
+    </userTask>
+    <exclusiveGateway id="S21" name="" gatewayDirection="Diverging">
+      <incoming>Flow_T21__S21</incoming>
+      <outgoing>Flow_S21__J00</outgoing>
+      <outgoing>Flow_S21__J22</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="J22" name="" gatewayDirection="Converging">
+      <incoming>Flow_S21__J22</incoming>
+      <incoming>Flow_S23__J22</incoming>
+      <incoming>Flow_S24__J22</incoming>
+      <outgoing>Flow_J22__T22</outgoing>
+    </exclusiveGateway>
+    <userTask id="T22" name="DATA SCIENTIST: SET #ITERATIONS">
+      <incoming>Flow_J22__T22</incoming>
+      <outgoing>Flow_T22__T23</outgoing>
+    </userTask>
+    <userTask id="T23" name="DATA SCIENTIST: CHECK LEARNING PLOT">
+      <incoming>Flow_T22__T23</incoming>
+      <outgoing>Flow_T23__S23</outgoing>
+    </userTask>
+    <exclusiveGateway id="S23" name="" gatewayDirection="Diverging">
+      <incoming>Flow_T23__S23</incoming>
+      <outgoing>Flow_S23__T24</outgoing>
+      <outgoing>Flow_S23__J22</outgoing>
+    </exclusiveGateway>
+    <userTask id="T24" name="DATA SCIENTIST: CHECK VALIDATION RESULTS">
+      <incoming>Flow_S23__T24</incoming>
+      <outgoing>Flow_T24__S24</outgoing>
+    </userTask>
+    <exclusiveGateway id="S24" name="" gatewayDirection="Diverging">
+      <incoming>Flow_T24__S24</incoming>
+      <outgoing>Flow_S24__T25</outgoing>
+      <outgoing>Flow_S24__J22</outgoing>
+    </exclusiveGateway>
+    <userTask id="T25" name="DATA SCIENTIST: CHECK TEST RESULTS">
+      <incoming>Flow_S24__T25</incoming>
+      <outgoing>Flow_T25__S25</outgoing>
+    </userTask>
+    <exclusiveGateway id="S25" name="" gatewayDirection="Diverging">
+      <incoming>Flow_T25__S25</incoming>
+      <outgoing>Flow_S25__J00</outgoing>
+      <outgoing>Flow_S25__J17</outgoing>
+    </exclusiveGateway>
+    <sequenceFlow id="Flow_J00__T00" sourceRef="J00" targetRef="T00"/>
+    <sequenceFlow id="Flow_T06__S06" sourceRef="T06" targetRef="S06"/>
+    <sequenceFlow id="Flow_T10__S10" sourceRef="T10" targetRef="S10"/>
+    <sequenceFlow id="Flow_J11__T11" sourceRef="J11" targetRef="T11"/>
+    <sequenceFlow id="Flow_T15__S15" sourceRef="T15" targetRef="S15"/>
+    <sequenceFlow id="Flow_J17__T17" sourceRef="J17" targetRef="T17"/>
+    <sequenceFlow id="Flow_J20__T20" sourceRef="J20" targetRef="T20"/>
+    <sequenceFlow id="Flow_T20__S20" sourceRef="T20" targetRef="S20"/>
+    <sequenceFlow id="Flow_T21__S21" sourceRef="T21" targetRef="S21"/>
+    <sequenceFlow id="Flow_J22__T22" sourceRef="J22" targetRef="T22"/>
+    <sequenceFlow id="Flow_T23__S23" sourceRef="T23" targetRef="S23"/>
+    <sequenceFlow id="Flow_T24__S24" sourceRef="T24" targetRef="S24"/>
+    <sequenceFlow id="Flow_T25__S25" sourceRef="T25" targetRef="S25"/>
+    <sequenceFlow id="Flow_T04__T05" sourceRef="T04" targetRef="T05"/>
+    <sequenceFlow id="Flow_T00__T01" sourceRef="T00" targetRef="T01"/>
+    <sequenceFlow id="Flow_T01__T02" sourceRef="T01" targetRef="T02"/>
+    <sequenceFlow id="Flow_S21__J00" sourceRef="S21" targetRef="J00"/>
+    <sequenceFlow id="Flow_S21__J22" sourceRef="S21" targetRef="J22"/>
+    <sequenceFlow id="Flow_S20__J00" sourceRef="S20" targetRef="J00"/>
+    <sequenceFlow id="Flow_S20__T21" sourceRef="S20" targetRef="T21"/>
+    <sequenceFlow id="Flow_T05__T06" sourceRef="T05" targetRef="T06"/>
+    <sequenceFlow id="Flow_T02__T03" sourceRef="T02" targetRef="T03"/>
+    <sequenceFlow id="Flow_T16__J00" sourceRef="T16" targetRef="J00"/>
+    <sequenceFlow id="Flow_S23__T24" sourceRef="S23" targetRef="T24"/>
+    <sequenceFlow id="Flow_S23__J22" sourceRef="S23" targetRef="J22"/>
+    <sequenceFlow id="Flow_S25__J00" sourceRef="S25" targetRef="J00"/>
+    <sequenceFlow id="Flow_S25__J17" sourceRef="S25" targetRef="J17"/>
+    <sequenceFlow id="Flow_S24__T25" sourceRef="S24" targetRef="T25"/>
+    <sequenceFlow id="Flow_S24__J22" sourceRef="S24" targetRef="J22"/>
+    <sequenceFlow id="Flow_T03__T04" sourceRef="T03" targetRef="T04"/>
+    <sequenceFlow id="Flow_T22__T23" sourceRef="T22" targetRef="T23"/>
+    <sequenceFlow id="Flow_T11__T12" sourceRef="T11" targetRef="T12"/>
+    <sequenceFlow id="Flow_T12__T13" sourceRef="T12" targetRef="T13"/>
+    <sequenceFlow id="Flow_T13__T14" sourceRef="T13" targetRef="T14"/>
+    <sequenceFlow id="Flow_T14__T15" sourceRef="T14" targetRef="T15"/>
+    <sequenceFlow id="Flow_S06__J20" sourceRef="S06" targetRef="J20"/>
+    <sequenceFlow id="Flow_S06__J17" sourceRef="S06" targetRef="J17"/>
+    <sequenceFlow id="Flow_S06__J11" sourceRef="S06" targetRef="J11"/>
+    <sequenceFlow id="Flow_S15__T16" sourceRef="S15" targetRef="T16"/>
+    <sequenceFlow id="Flow_S15__J17" sourceRef="S15" targetRef="J17"/>
+    <sequenceFlow id="Flow_S10__J00" sourceRef="S10" targetRef="J00"/>
+    <sequenceFlow id="Flow_S10__J20" sourceRef="S10" targetRef="J20"/>
+    <sequenceFlow id="Flow_S10__J17" sourceRef="S10" targetRef="J17"/>
+    <sequenceFlow id="Flow_S10__J11" sourceRef="S10" targetRef="J11"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_Map_LOG_PM" name="Map-based model of 5.1 LOG_PM">
+    <bpmndi:BPMNPlane id="Plane_Map_LOG_PM" bpmnElement="Process_Map_LOG_PM">
+      <bpmndi:BPMNShape id="DI_J00" bpmnElement="J00" isMarkerVisible="true"><omgdc:Bounds x="240" y="67" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T00" bpmnElement="T00"><omgdc:Bounds x="314" y="48" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T01" bpmnElement="T01"><omgdc:Bounds x="474" y="48" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T02" bpmnElement="T02"><omgdc:Bounds x="634" y="48" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T03" bpmnElement="T03"><omgdc:Bounds x="794" y="48" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T04" bpmnElement="T04"><omgdc:Bounds x="954" y="48" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T05" bpmnElement="T05"><omgdc:Bounds x="1114" y="48" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T06" bpmnElement="T06"><omgdc:Bounds x="1274" y="48" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_S06" bpmnElement="S06" isMarkerVisible="true"><omgdc:Bounds x="1434" y="67" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T10" bpmnElement="T10"><omgdc:Bounds x="90" y="249" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="90.8" y="290" width="34.4" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_S10" bpmnElement="S10" isMarkerVisible="true"><omgdc:Bounds x="150" y="242" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_J11" bpmnElement="J11" isMarkerVisible="true"><omgdc:Bounds x="224" y="242" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T11" bpmnElement="T11"><omgdc:Bounds x="298" y="223" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T12" bpmnElement="T12"><omgdc:Bounds x="458" y="223" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T13" bpmnElement="T13"><omgdc:Bounds x="618" y="223" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T14" bpmnElement="T14"><omgdc:Bounds x="778" y="223" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T15" bpmnElement="T15"><omgdc:Bounds x="938" y="223" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_S15" bpmnElement="S15" isMarkerVisible="true"><omgdc:Bounds x="1098" y="242" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T16" bpmnElement="T16"><omgdc:Bounds x="1172" y="223" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_J17" bpmnElement="J17" isMarkerVisible="true"><omgdc:Bounds x="1332" y="242" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T17" bpmnElement="T17"><omgdc:Bounds x="1406" y="249" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1412.9" y="290" width="22.2" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_J20" bpmnElement="J20" isMarkerVisible="true"><omgdc:Bounds x="262" y="404" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T20" bpmnElement="T20"><omgdc:Bounds x="336" y="385" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_S20" bpmnElement="S20" isMarkerVisible="true"><omgdc:Bounds x="496" y="404" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T21" bpmnElement="T21"><omgdc:Bounds x="570" y="385" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_S21" bpmnElement="S21" isMarkerVisible="true"><omgdc:Bounds x="730" y="404" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_J22" bpmnElement="J22" isMarkerVisible="true"><omgdc:Bounds x="804" y="404" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T22" bpmnElement="T22"><omgdc:Bounds x="878" y="385" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T23" bpmnElement="T23"><omgdc:Bounds x="1038" y="385" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_S23" bpmnElement="S23" isMarkerVisible="true"><omgdc:Bounds x="1198" y="404" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T24" bpmnElement="T24"><omgdc:Bounds x="1272" y="385" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_S24" bpmnElement="S24" isMarkerVisible="true"><omgdc:Bounds x="1432" y="404" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T25" bpmnElement="T25"><omgdc:Bounds x="1506" y="385" width="136" height="88"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_S25" bpmnElement="S25" isMarkerVisible="true"><omgdc:Bounds x="1666" y="404" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_J00__T00" bpmnElement="Flow_J00__T00">
+        <omgdi:waypoint x="290" y="92"/>
+        <omgdi:waypoint x="314" y="92"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T06__S06" bpmnElement="Flow_T06__S06">
+        <omgdi:waypoint x="1410" y="92"/>
+        <omgdi:waypoint x="1434" y="92"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T10__S10" bpmnElement="Flow_T10__S10">
+        <omgdi:waypoint x="126" y="267"/>
+        <omgdi:waypoint x="150" y="267"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_J11__T11" bpmnElement="Flow_J11__T11">
+        <omgdi:waypoint x="274" y="267"/>
+        <omgdi:waypoint x="298" y="267"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T15__S15" bpmnElement="Flow_T15__S15">
+        <omgdi:waypoint x="1074" y="267"/>
+        <omgdi:waypoint x="1098" y="267"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_J17__T17" bpmnElement="Flow_J17__T17">
+        <omgdi:waypoint x="1382" y="267"/>
+        <omgdi:waypoint x="1406" y="267"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_J20__T20" bpmnElement="Flow_J20__T20">
+        <omgdi:waypoint x="312" y="429"/>
+        <omgdi:waypoint x="336" y="429"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T20__S20" bpmnElement="Flow_T20__S20">
+        <omgdi:waypoint x="472" y="429"/>
+        <omgdi:waypoint x="496" y="429"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T21__S21" bpmnElement="Flow_T21__S21">
+        <omgdi:waypoint x="706" y="429"/>
+        <omgdi:waypoint x="730" y="429"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_J22__T22" bpmnElement="Flow_J22__T22">
+        <omgdi:waypoint x="854" y="429"/>
+        <omgdi:waypoint x="878" y="429"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T23__S23" bpmnElement="Flow_T23__S23">
+        <omgdi:waypoint x="1174" y="429"/>
+        <omgdi:waypoint x="1198" y="429"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T24__S24" bpmnElement="Flow_T24__S24">
+        <omgdi:waypoint x="1408" y="429"/>
+        <omgdi:waypoint x="1432" y="429"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T25__S25" bpmnElement="Flow_T25__S25">
+        <omgdi:waypoint x="1642" y="429"/>
+        <omgdi:waypoint x="1666" y="429"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T04__T05" bpmnElement="Flow_T04__T05">
+        <omgdi:waypoint x="1090" y="92"/>
+        <omgdi:waypoint x="1114" y="92"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T00__T01" bpmnElement="Flow_T00__T01">
+        <omgdi:waypoint x="450" y="92"/>
+        <omgdi:waypoint x="474" y="92"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T01__T02" bpmnElement="Flow_T01__T02">
+        <omgdi:waypoint x="610" y="92"/>
+        <omgdi:waypoint x="634" y="92"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S21__J00" bpmnElement="Flow_S21__J00">
+        <omgdi:waypoint x="755" y="454"/>
+        <omgdi:waypoint x="755" y="497"/>
+        <omgdi:waypoint x="30" y="497"/>
+        <omgdi:waypoint x="30" y="92"/>
+        <omgdi:waypoint x="240" y="92"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S21__J22" bpmnElement="Flow_S21__J22">
+        <omgdi:waypoint x="780" y="429"/>
+        <omgdi:waypoint x="804" y="429"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S20__J00" bpmnElement="Flow_S20__J00">
+        <omgdi:waypoint x="521" y="454"/>
+        <omgdi:waypoint x="521" y="497"/>
+        <omgdi:waypoint x="30" y="497"/>
+        <omgdi:waypoint x="30" y="92"/>
+        <omgdi:waypoint x="240" y="92"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S20__T21" bpmnElement="Flow_S20__T21">
+        <omgdi:waypoint x="546" y="429"/>
+        <omgdi:waypoint x="570" y="429"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T05__T06" bpmnElement="Flow_T05__T06">
+        <omgdi:waypoint x="1250" y="92"/>
+        <omgdi:waypoint x="1274" y="92"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T02__T03" bpmnElement="Flow_T02__T03">
+        <omgdi:waypoint x="770" y="92"/>
+        <omgdi:waypoint x="794" y="92"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T16__J00" bpmnElement="Flow_T16__J00">
+        <omgdi:waypoint x="1240" y="223"/>
+        <omgdi:waypoint x="1240" y="199"/>
+        <omgdi:waypoint x="265" y="199"/>
+        <omgdi:waypoint x="265" y="117"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S23__T24" bpmnElement="Flow_S23__T24">
+        <omgdi:waypoint x="1248" y="429"/>
+        <omgdi:waypoint x="1272" y="429"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S23__J22" bpmnElement="Flow_S23__J22">
+        <omgdi:waypoint x="1223" y="404"/>
+        <omgdi:waypoint x="1223" y="348"/>
+        <omgdi:waypoint x="829" y="348"/>
+        <omgdi:waypoint x="829" y="404"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S25__J00" bpmnElement="Flow_S25__J00">
+        <omgdi:waypoint x="1691" y="454"/>
+        <omgdi:waypoint x="1691" y="497"/>
+        <omgdi:waypoint x="30" y="497"/>
+        <omgdi:waypoint x="30" y="92"/>
+        <omgdi:waypoint x="240" y="92"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S25__J17" bpmnElement="Flow_S25__J17">
+        <omgdi:waypoint x="1691" y="404"/>
+        <omgdi:waypoint x="1691" y="361"/>
+        <omgdi:waypoint x="1357" y="361"/>
+        <omgdi:waypoint x="1357" y="292"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S24__T25" bpmnElement="Flow_S24__T25">
+        <omgdi:waypoint x="1482" y="429"/>
+        <omgdi:waypoint x="1506" y="429"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S24__J22" bpmnElement="Flow_S24__J22">
+        <omgdi:waypoint x="1457" y="404"/>
+        <omgdi:waypoint x="1457" y="348"/>
+        <omgdi:waypoint x="829" y="348"/>
+        <omgdi:waypoint x="829" y="404"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T03__T04" bpmnElement="Flow_T03__T04">
+        <omgdi:waypoint x="930" y="92"/>
+        <omgdi:waypoint x="954" y="92"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T22__T23" bpmnElement="Flow_T22__T23">
+        <omgdi:waypoint x="1014" y="429"/>
+        <omgdi:waypoint x="1038" y="429"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T11__T12" bpmnElement="Flow_T11__T12">
+        <omgdi:waypoint x="434" y="267"/>
+        <omgdi:waypoint x="458" y="267"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T12__T13" bpmnElement="Flow_T12__T13">
+        <omgdi:waypoint x="594" y="267"/>
+        <omgdi:waypoint x="618" y="267"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T13__T14" bpmnElement="Flow_T13__T14">
+        <omgdi:waypoint x="754" y="267"/>
+        <omgdi:waypoint x="778" y="267"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T14__T15" bpmnElement="Flow_T14__T15">
+        <omgdi:waypoint x="914" y="267"/>
+        <omgdi:waypoint x="938" y="267"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S06__J20" bpmnElement="Flow_S06__J20">
+        <omgdi:waypoint x="1459" y="117"/>
+        <omgdi:waypoint x="1459" y="160"/>
+        <omgdi:waypoint x="213" y="160"/>
+        <omgdi:waypoint x="213" y="429"/>
+        <omgdi:waypoint x="262" y="429"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S06__J17" bpmnElement="Flow_S06__J17">
+        <omgdi:waypoint x="1459" y="117"/>
+        <omgdi:waypoint x="1459" y="186"/>
+        <omgdi:waypoint x="1357" y="186"/>
+        <omgdi:waypoint x="1357" y="242"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S06__J11" bpmnElement="Flow_S06__J11">
+        <omgdi:waypoint x="1459" y="117"/>
+        <omgdi:waypoint x="1459" y="173"/>
+        <omgdi:waypoint x="249" y="173"/>
+        <omgdi:waypoint x="249" y="242"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S15__T16" bpmnElement="Flow_S15__T16">
+        <omgdi:waypoint x="1148" y="267"/>
+        <omgdi:waypoint x="1172" y="267"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S15__J17" bpmnElement="Flow_S15__J17">
+        <omgdi:waypoint x="1123" y="242"/>
+        <omgdi:waypoint x="1123" y="186"/>
+        <omgdi:waypoint x="1357" y="186"/>
+        <omgdi:waypoint x="1357" y="242"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S10__J00" bpmnElement="Flow_S10__J00">
+        <omgdi:waypoint x="175" y="242"/>
+        <omgdi:waypoint x="175" y="199"/>
+        <omgdi:waypoint x="265" y="199"/>
+        <omgdi:waypoint x="265" y="117"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S10__J20" bpmnElement="Flow_S10__J20">
+        <omgdi:waypoint x="175" y="292"/>
+        <omgdi:waypoint x="175" y="335"/>
+        <omgdi:waypoint x="287" y="335"/>
+        <omgdi:waypoint x="287" y="404"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S10__J17" bpmnElement="Flow_S10__J17">
+        <omgdi:waypoint x="175" y="242"/>
+        <omgdi:waypoint x="175" y="186"/>
+        <omgdi:waypoint x="1357" y="186"/>
+        <omgdi:waypoint x="1357" y="242"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_S10__J11" bpmnElement="Flow_S10__J11">
+        <omgdi:waypoint x="200" y="267"/>
+        <omgdi:waypoint x="224" y="267"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

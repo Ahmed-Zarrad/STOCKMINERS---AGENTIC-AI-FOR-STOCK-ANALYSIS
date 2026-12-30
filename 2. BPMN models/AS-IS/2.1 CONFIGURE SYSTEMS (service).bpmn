@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="CONFIGURE_S" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <collaboration id="Collab_CONFIGURE_S">
+    <participant id="P_CONFIGURE" name="CONFIGURE SYSTEMS" processRef="Process_P_CONFIGURE"/>
+  </collaboration>
+  <process id="Process_P_CONFIGURE" name="CONFIGURE SYSTEMS" isExecutable="false">
+    <laneSet id="LaneSet_Process_P_CONFIGURE">
+      <lane id="L_MSG" name="MESSAGING SYSTEM">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>split</flowNodeRef>
+        <flowNodeRef>join</flowNodeRef>
+        <flowNodeRef>end</flowNodeRef>
+      </lane>
+      <lane id="L0" name="INGESTION SYSTEM">
+        <flowNodeRef>t0</flowNodeRef>
+      </lane>
+      <lane id="L1" name="PREPARATION SYSTEM">
+        <flowNodeRef>t1</flowNodeRef>
+      </lane>
+      <lane id="L2" name="SEGREGATION SYSTEM">
+        <flowNodeRef>t2</flowNodeRef>
+      </lane>
+      <lane id="L3" name="DEVELOPMENT SYSTEM">
+        <flowNodeRef>t3</flowNodeRef>
+      </lane>
+      <lane id="L4" name="CLASSIFICATION SYSTEM">
+        <flowNodeRef>t4</flowNodeRef>
+      </lane>
+      <lane id="L5" name="EVALUATION SYSTEM">
+        <flowNodeRef>t5</flowNodeRef>
+      </lane>
+      <lane id="L6" name="CLIENT-SIDE SYSTEMS">
+        <flowNodeRef>t6</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="CONFIGURATION RECEIVED">
+      <outgoing>Flow_start__split</outgoing>
+      <messageEventDefinition id="Def_start"/>
+    </startEvent>
+    <parallelGateway id="split" name="" gatewayDirection="Diverging">
+      <incoming>Flow_start__split</incoming>
+      <outgoing>Flow_split__t0</outgoing>
+      <outgoing>Flow_split__t1</outgoing>
+      <outgoing>Flow_split__t2</outgoing>
+      <outgoing>Flow_split__t3</outgoing>
+      <outgoing>Flow_split__t4</outgoing>
+      <outgoing>Flow_split__t5</outgoing>
+      <outgoing>Flow_split__t6</outgoing>
+    </parallelGateway>
+    <parallelGateway id="join" name="" gatewayDirection="Converging">
+      <incoming>Flow_t0__join</incoming>
+      <incoming>Flow_t1__join</incoming>
+      <incoming>Flow_t2__join</incoming>
+      <incoming>Flow_t3__join</incoming>
+      <incoming>Flow_t4__join</incoming>
+      <incoming>Flow_t5__join</incoming>
+      <incoming>Flow_t6__join</incoming>
+      <outgoing>Flow_join__end</outgoing>
+    </parallelGateway>
+    <endEvent id="end" name="CONFIGURATION COMPLETED">
+      <incoming>Flow_join__end</incoming>
+      <messageEventDefinition id="Def_end"/>
+    </endEvent>
+    <userTask id="t0" name="DATA ADMINISTRATOR: CONFIGURE INGESTION SYSTEM">
+      <incoming>Flow_split__t0</incoming>
+      <outgoing>Flow_t0__join</outgoing>
+    </userTask>
+    <userTask id="t1" name="DATA ADMINISTRATOR: CONFIGURE PREPARATION SYSTEM">
+      <incoming>Flow_split__t1</incoming>
+      <outgoing>Flow_t1__join</outgoing>
+    </userTask>
+    <userTask id="t2" name="DATA ANALYST: CONFIGURE SEGREGATION SYSTEM">
+      <incoming>Flow_split__t2</incoming>
+      <outgoing>Flow_t2__join</outgoing>
+    </userTask>
+    <userTask id="t3" name="DATA SCIENTIST: CONFIGURE DEVELOPMENT SYSTEM">
+      <incoming>Flow_split__t3</incoming>
+      <outgoing>Flow_t3__join</outgoing>
+    </userTask>
+    <userTask id="t4" name="DATA ADMINISTRATOR: CONFIGURE CLASSIFICATION SYSTEM">
+      <incoming>Flow_split__t4</incoming>
+      <outgoing>Flow_t4__join</outgoing>
+    </userTask>
+    <userTask id="t5" name="DATA ANALYST: CONFIGURE EVALUATION SYSTEM">
+      <incoming>Flow_split__t5</incoming>
+      <outgoing>Flow_t5__join</outgoing>
+    </userTask>
+    <userTask id="t6" name="INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS">
+      <incoming>Flow_split__t6</incoming>
+      <outgoing>Flow_t6__join</outgoing>
+    </userTask>
+    <sequenceFlow id="Flow_start__split" sourceRef="start" targetRef="split"/>
+    <sequenceFlow id="Flow_split__t0" sourceRef="split" targetRef="t0"/>
+    <sequenceFlow id="Flow_t0__join" sourceRef="t0" targetRef="join"/>
+    <sequenceFlow id="Flow_split__t1" sourceRef="split" targetRef="t1"/>
+    <sequenceFlow id="Flow_t1__join" sourceRef="t1" targetRef="join"/>
+    <sequenceFlow id="Flow_split__t2" sourceRef="split" targetRef="t2"/>
+    <sequenceFlow id="Flow_t2__join" sourceRef="t2" targetRef="join"/>
+    <sequenceFlow id="Flow_split__t3" sourceRef="split" targetRef="t3"/>
+    <sequenceFlow id="Flow_t3__join" sourceRef="t3" targetRef="join"/>
+    <sequenceFlow id="Flow_split__t4" sourceRef="split" targetRef="t4"/>
+    <sequenceFlow id="Flow_t4__join" sourceRef="t4" targetRef="join"/>
+    <sequenceFlow id="Flow_split__t5" sourceRef="split" targetRef="t5"/>
+    <sequenceFlow id="Flow_t5__join" sourceRef="t5" targetRef="join"/>
+    <sequenceFlow id="Flow_split__t6" sourceRef="split" targetRef="t6"/>
+    <sequenceFlow id="Flow_t6__join" sourceRef="t6" targetRef="join"/>
+    <sequenceFlow id="Flow_join__end" sourceRef="join" targetRef="end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_CONFIGURE_S" name="2.1 CONFIGURE SYSTEMS (service)">
+    <bpmndi:BPMNPlane id="Plane_CONFIGURE_S" bpmnElement="Collab_CONFIGURE_S">
+      <bpmndi:BPMNShape id="DI_P_CONFIGURE" bpmnElement="P_CONFIGURE" isHorizontal="true"><omgdc:Bounds x="60" y="40" width="800" height="860"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_MSG" bpmnElement="L_MSG" isHorizontal="true"><omgdc:Bounds x="90" y="40" width="770" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L0" bpmnElement="L0" isHorizontal="true"><omgdc:Bounds x="90" y="130" width="770" height="110"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L1" bpmnElement="L1" isHorizontal="true"><omgdc:Bounds x="90" y="240" width="770" height="110"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L2" bpmnElement="L2" isHorizontal="true"><omgdc:Bounds x="90" y="350" width="770" height="110"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L3" bpmnElement="L3" isHorizontal="true"><omgdc:Bounds x="90" y="460" width="770" height="110"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L4" bpmnElement="L4" isHorizontal="true"><omgdc:Bounds x="90" y="570" width="770" height="110"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L5" bpmnElement="L5" isHorizontal="true"><omgdc:Bounds x="90" y="680" width="770" height="110"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L6" bpmnElement="L6" isHorizontal="true"><omgdc:Bounds x="90" y="790" width="770" height="110"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="152" y="57" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="126" y="98" width="88.1" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_split" bpmnElement="split"><omgdc:Bounds x="265" y="50" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_join" bpmnElement="join"><omgdc:Bounds x="625" y="50" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_end" bpmnElement="end"><omgdc:Bounds x="752" y="57" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="726" y="98" width="88.1" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_t0" bpmnElement="t0"><omgdc:Bounds x="370" y="140" width="200" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_t1" bpmnElement="t1"><omgdc:Bounds x="370" y="250" width="200" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_t2" bpmnElement="t2"><omgdc:Bounds x="370" y="360" width="200" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_t3" bpmnElement="t3"><omgdc:Bounds x="370" y="470" width="200" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_t4" bpmnElement="t4"><omgdc:Bounds x="370" y="580" width="200" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_t5" bpmnElement="t5"><omgdc:Bounds x="370" y="690" width="200" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_t6" bpmnElement="t6"><omgdc:Bounds x="370" y="800" width="200" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_start__split" bpmnElement="Flow_start__split">
+        <omgdi:waypoint x="188" y="75"/>
+        <omgdi:waypoint x="265" y="75"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_split__t0" bpmnElement="Flow_split__t0">
+        <omgdi:waypoint x="290" y="100"/>
+        <omgdi:waypoint x="290" y="185"/>
+        <omgdi:waypoint x="370" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_t0__join" bpmnElement="Flow_t0__join">
+        <omgdi:waypoint x="570" y="185"/>
+        <omgdi:waypoint x="650" y="185"/>
+        <omgdi:waypoint x="650" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_split__t1" bpmnElement="Flow_split__t1">
+        <omgdi:waypoint x="290" y="100"/>
+        <omgdi:waypoint x="290" y="295"/>
+        <omgdi:waypoint x="370" y="295"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_t1__join" bpmnElement="Flow_t1__join">
+        <omgdi:waypoint x="570" y="295"/>
+        <omgdi:waypoint x="650" y="295"/>
+        <omgdi:waypoint x="650" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_split__t2" bpmnElement="Flow_split__t2">
+        <omgdi:waypoint x="290" y="100"/>
+        <omgdi:waypoint x="290" y="405"/>
+        <omgdi:waypoint x="370" y="405"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_t2__join" bpmnElement="Flow_t2__join">
+        <omgdi:waypoint x="570" y="405"/>
+        <omgdi:waypoint x="650" y="405"/>
+        <omgdi:waypoint x="650" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_split__t3" bpmnElement="Flow_split__t3">
+        <omgdi:waypoint x="290" y="100"/>
+        <omgdi:waypoint x="290" y="515"/>
+        <omgdi:waypoint x="370" y="515"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_t3__join" bpmnElement="Flow_t3__join">
+        <omgdi:waypoint x="570" y="515"/>
+        <omgdi:waypoint x="650" y="515"/>
+        <omgdi:waypoint x="650" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_split__t4" bpmnElement="Flow_split__t4">
+        <omgdi:waypoint x="290" y="100"/>
+        <omgdi:waypoint x="290" y="625"/>
+        <omgdi:waypoint x="370" y="625"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_t4__join" bpmnElement="Flow_t4__join">
+        <omgdi:waypoint x="570" y="625"/>
+        <omgdi:waypoint x="650" y="625"/>
+        <omgdi:waypoint x="650" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_split__t5" bpmnElement="Flow_split__t5">
+        <omgdi:waypoint x="290" y="100"/>
+        <omgdi:waypoint x="290" y="735"/>
+        <omgdi:waypoint x="370" y="735"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_t5__join" bpmnElement="Flow_t5__join">
+        <omgdi:waypoint x="570" y="735"/>
+        <omgdi:waypoint x="650" y="735"/>
+        <omgdi:waypoint x="650" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_split__t6" bpmnElement="Flow_split__t6">
+        <omgdi:waypoint x="290" y="100"/>
+        <omgdi:waypoint x="290" y="845"/>
+        <omgdi:waypoint x="370" y="845"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_t6__join" bpmnElement="Flow_t6__join">
+        <omgdi:waypoint x="570" y="845"/>
+        <omgdi:waypoint x="650" y="845"/>
+        <omgdi:waypoint x="650" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_join__end" bpmnElement="Flow_join__end">
+        <omgdi:waypoint x="675" y="75"/>
+        <omgdi:waypoint x="752" y="75"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,333 @@
+{
+ "normal": {
+  "cases": 100,
+  "events": 772,
+  "variants": 20,
+  "arcs": 31,
+  "empty_cases": 37,
+  "longest": 54,
+  "new_arcs": [],
+  "tree": "X(tau, *(->(X(tau, ->(DATA ANALYST: CHECK DATA BALANCING, X(tau, DATA ANALYST: CHECK COVERAGE)), ->(INVESTMENT PROFESSIONAL: ANALYZE COMPANY PERFORMANCE, INVESTMENT PROFESSIONAL: ANALYZE MARKET SENTIMENT, INVESTMENT PROFESSIONAL: ANALYZE TECHNICAL INDICATORS, INVESTMENT PROFESSIONAL: CHECK RISK, INVESTMENT PROFESSIONAL: DECIDE INVESTMENT, X(tau, DATA ANALYST: EVALUATE CLASSIFIER))), X(tau, ->(DATA ADMINISTRATOR: CONFIGURE INGESTION SYSTEM, DATA ADMINISTRATOR: CONFIGURE PREPARATION SYSTEM, DATA ANALYST: CONFIGURE SEGREGATION SYSTEM, DATA SCIENTIST: CONFIGURE DEVELOPMENT SYSTEM, DATA ADMINISTRATOR: CONFIGURE CLASSIFICATION SYSTEM, DATA ANALYST: CONFIGURE EVALUATION SYSTEM, INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS), ->(*(->(*(->(DATA SCIENTIST: SET #ITERATIONS, DATA SCIENTIST: CHECK LEARNING PLOT), tau), DATA SCIENTIST: CHECK VALIDATION RESULTS), tau), DATA SCIENTIST: CHECK TEST RESULTS))), tau))",
+  "tree_noise": "X(tau, *(->(X(tau, ->(DATA ANALYST: CHECK DATA BALANCING, X(tau, DATA ANALYST: CHECK COVERAGE)), ->(INVESTMENT PROFESSIONAL: ANALYZE COMPANY PERFORMANCE, INVESTMENT PROFESSIONAL: ANALYZE MARKET SENTIMENT, INVESTMENT PROFESSIONAL: ANALYZE TECHNICAL INDICATORS, INVESTMENT PROFESSIONAL: CHECK RISK, INVESTMENT PROFESSIONAL: DECIDE INVESTMENT, X(tau, DATA ANALYST: EVALUATE CLASSIFIER))), X(tau, ->(DATA ADMINISTRATOR: CONFIGURE INGESTION SYSTEM, DATA ADMINISTRATOR: CONFIGURE PREPARATION SYSTEM, DATA ANALYST: CONFIGURE SEGREGATION SYSTEM, DATA SCIENTIST: CONFIGURE DEVELOPMENT SYSTEM, DATA ADMINISTRATOR: CONFIGURE CLASSIFICATION SYSTEM, DATA ANALYST: CONFIGURE EVALUATION SYSTEM, INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS), ->(*(->(*(->(DATA SCIENTIST: SET #ITERATIONS, DATA SCIENTIST: CHECK LEARNING PLOT), tau), DATA SCIENTIST: CHECK VALIDATION RESULTS), tau), DATA SCIENTIST: CHECK TEST RESULTS))), tau))",
+  "models": {
+   "Normative model (4.1)": {
+    "fitness": 1.0,
+    "fitting": 100,
+    "cases": 100,
+    "precision": 0.9969135802469136,
+    "generalization": 0.9959197470272271,
+    "simplicity": 0.2289156626506024,
+    "activities": 19,
+    "gateways": 16,
+    "flows": 48,
+    "has_parallel": false
+   },
+   "Map-based model": {
+    "fitness": 1.0,
+    "fitting": 100,
+    "cases": 100,
+    "precision": 1.0,
+    "generalization": 0.9959197470272271,
+    "simplicity": 0.25,
+    "activities": 19,
+    "gateways": 13,
+    "flows": 44,
+    "has_parallel": false
+   },
+   "Inductive Miner": {
+    "fitness": 1.0,
+    "fitting": 100,
+    "cases": 100,
+    "precision": 0.9026748971193416,
+    "generalization": 0.9959197470272271,
+    "simplicity": 0.2345679012345679,
+    "activities": 19,
+    "gateways": 16,
+    "flows": 46,
+    "has_parallel": false
+   },
+   "Inductive Miner, noise 0.2": {
+    "fitness": 1.0,
+    "fitting": 100,
+    "cases": 100,
+    "precision": 0.9026748971193416,
+    "generalization": 0.9959197470272271,
+    "simplicity": 0.2345679012345679,
+    "activities": 19,
+    "gateways": 16,
+    "flows": 46,
+    "has_parallel": false
+   },
+   "Improved model (5.7)": {
+    "fitness": 1.0,
+    "fitting": 100,
+    "cases": 100,
+    "precision": 0.9345850480109739,
+    "generalization": 0.9959197470272271,
+    "simplicity": 0.19791666666666666,
+    "activities": 19,
+    "gateways": 21,
+    "flows": 56,
+    "has_parallel": false
+   }
+  },
+  "task_counts": {
+   "DATA ADMINISTRATOR: CONFIGURE INGESTION SYSTEM": 69,
+   "DATA ADMINISTRATOR: CONFIGURE PREPARATION SYSTEM": 69,
+   "DATA ANALYST: CONFIGURE SEGREGATION SYSTEM": 69,
+   "DATA SCIENTIST: CONFIGURE DEVELOPMENT SYSTEM": 69,
+   "DATA ADMINISTRATOR: CONFIGURE CLASSIFICATION SYSTEM": 69,
+   "DATA ANALYST: CONFIGURE EVALUATION SYSTEM": 69,
+   "INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS": 69,
+   "DATA ANALYST: CHECK DATA BALANCING": 19,
+   "DATA ANALYST: CHECK COVERAGE": 10,
+   "DATA SCIENTIST: SET #ITERATIONS": 40,
+   "DATA SCIENTIST: CHECK LEARNING PLOT": 40,
+   "DATA SCIENTIST: CHECK VALIDATION RESULTS": 22,
+   "DATA SCIENTIST: CHECK TEST RESULTS": 7,
+   "INVESTMENT PROFESSIONAL: ANALYZE COMPANY PERFORMANCE": 29,
+   "INVESTMENT PROFESSIONAL: ANALYZE MARKET SENTIMENT": 29,
+   "INVESTMENT PROFESSIONAL: ANALYZE TECHNICAL INDICATORS": 29,
+   "INVESTMENT PROFESSIONAL: CHECK RISK": 29,
+   "INVESTMENT PROFESSIONAL: DECIDE INVESTMENT": 29,
+   "DATA ANALYST: EVALUATE CLASSIFIER": 6
+  },
+  "noise_filter_changes_model": false
+ },
+ "violated": {
+  "cases": 100,
+  "events": 732,
+  "variants": 22,
+  "arcs": 36,
+  "empty_cases": 37,
+  "longest": 47,
+  "new_arcs": [
+   [
+    "DATA ANALYST: CHECK COVERAGE",
+    "DATA SCIENTIST: CHECK VALIDATION RESULTS",
+    3
+   ],
+   [
+    "DATA ANALYST: CHECK DATA BALANCING",
+    "INVESTMENT PROFESSIONAL: ANALYZE COMPANY PERFORMANCE",
+    1
+   ],
+   [
+    "START",
+    "INVESTMENT PROFESSIONAL: CHECK RISK",
+    3
+   ],
+   [
+    "DATA ANALYST: CHECK DATA BALANCING",
+    "END",
+    1
+   ],
+   [
+    "DATA ANALYST: CHECK DATA BALANCING",
+    "DATA ANALYST: CHECK DATA BALANCING",
+    1
+   ]
+  ],
+  "tree": "X(tau, *(->(X(tau, DATA ANALYST: CHECK DATA BALANCING, ->(INVESTMENT PROFESSIONAL: ANALYZE COMPANY PERFORMANCE, INVESTMENT PROFESSIONAL: ANALYZE MARKET SENTIMENT, INVESTMENT PROFESSIONAL: ANALYZE TECHNICAL INDICATORS)), X(tau, ->(INVESTMENT PROFESSIONAL: CHECK RISK, INVESTMENT PROFESSIONAL: DECIDE INVESTMENT)), X(tau, ->(X(tau, DATA ANALYST: CHECK COVERAGE, DATA ANALYST: EVALUATE CLASSIFIER), X(->(DATA ADMINISTRATOR: CONFIGURE INGESTION SYSTEM, DATA ADMINISTRATOR: CONFIGURE PREPARATION SYSTEM, DATA ANALYST: CONFIGURE SEGREGATION SYSTEM, DATA SCIENTIST: CONFIGURE DEVELOPMENT SYSTEM, DATA ADMINISTRATOR: CONFIGURE CLASSIFICATION SYSTEM, DATA ANALYST: CONFIGURE EVALUATION SYSTEM), ->(*(->(X(tau, *(->(DATA SCIENTIST: SET #ITERATIONS, DATA SCIENTIST: CHECK LEARNING PLOT), tau)), DATA SCIENTIST: CHECK VALIDATION RESULTS), tau), DATA SCIENTIST: CHECK TEST RESULTS)), X(tau, INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS)))), tau))",
+  "tree_noise": "X(tau, *(->(X(tau, DATA ANALYST: CHECK DATA BALANCING, ->(INVESTMENT PROFESSIONAL: ANALYZE COMPANY PERFORMANCE, INVESTMENT PROFESSIONAL: ANALYZE MARKET SENTIMENT, INVESTMENT PROFESSIONAL: ANALYZE TECHNICAL INDICATORS)), X(tau, ->(INVESTMENT PROFESSIONAL: CHECK RISK, INVESTMENT PROFESSIONAL: DECIDE INVESTMENT)), X(tau, ->(X(tau, DATA ANALYST: CHECK COVERAGE, DATA ANALYST: EVALUATE CLASSIFIER), X(->(DATA ADMINISTRATOR: CONFIGURE INGESTION SYSTEM, DATA ADMINISTRATOR: CONFIGURE PREPARATION SYSTEM, DATA ANALYST: CONFIGURE SEGREGATION SYSTEM, DATA SCIENTIST: CONFIGURE DEVELOPMENT SYSTEM, DATA ADMINISTRATOR: CONFIGURE CLASSIFICATION SYSTEM, DATA ANALYST: CONFIGURE EVALUATION SYSTEM), ->(*(->(*(->(DATA SCIENTIST: SET #ITERATIONS, DATA SCIENTIST: CHECK LEARNING PLOT), tau), DATA SCIENTIST: CHECK VALIDATION RESULTS), tau), DATA SCIENTIST: CHECK TEST RESULTS)), INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS))), tau))",
+  "models": {
+   "Normative model (4.1)": {
+    "fitness": 0.9910995852187028,
+    "fitting": 91,
+    "cases": 100,
+    "precision": 0.9967811158798283,
+    "generalization": 0.9954149775672354,
+    "simplicity": 0.2289156626506024,
+    "activities": 19,
+    "gateways": 16,
+    "flows": 48,
+    "has_parallel": false
+   },
+   "Map-based model": {
+    "fitness": 1.0,
+    "fitting": 100,
+    "cases": 100,
+    "precision": 1.0,
+    "generalization": 0.9934128907923404,
+    "simplicity": 0.2235294117647059,
+    "activities": 19,
+    "gateways": 15,
+    "flows": 51,
+    "has_parallel": false
+   },
+   "Inductive Miner": {
+    "fitness": 1.0,
+    "fitting": 100,
+    "cases": 100,
+    "precision": 0.7651406771578445,
+    "generalization": 0.9934128907923404,
+    "simplicity": 0.19791666666666666,
+    "activities": 19,
+    "gateways": 22,
+    "flows": 55,
+    "has_parallel": false
+   },
+   "Inductive Miner, noise 0.2": {
+    "fitness": 0.996580823786143,
+    "fitting": 93,
+    "cases": 100,
+    "precision": 0.8619903433476395,
+    "generalization": 0.9947588986960357,
+    "simplicity": 0.22093023255813954,
+    "activities": 19,
+    "gateways": 18,
+    "flows": 49,
+    "has_parallel": false
+   },
+   "Improved model (5.7)": {
+    "fitness": 1.0,
+    "fitting": 100,
+    "cases": 100,
+    "precision": 0.9678111587982833,
+    "generalization": 0.9934128907923404,
+    "simplicity": 0.19791666666666666,
+    "activities": 19,
+    "gateways": 21,
+    "flows": 56,
+    "has_parallel": false
+   }
+  },
+  "task_counts": {
+   "DATA ADMINISTRATOR: CONFIGURE INGESTION SYSTEM": 66,
+   "DATA ADMINISTRATOR: CONFIGURE PREPARATION SYSTEM": 66,
+   "DATA ANALYST: CONFIGURE SEGREGATION SYSTEM": 66,
+   "DATA SCIENTIST: CONFIGURE DEVELOPMENT SYSTEM": 66,
+   "DATA ADMINISTRATOR: CONFIGURE CLASSIFICATION SYSTEM": 66,
+   "DATA ANALYST: CONFIGURE EVALUATION SYSTEM": 66,
+   "INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS": 66,
+   "DATA ANALYST: CHECK DATA BALANCING": 19,
+   "DATA ANALYST: CHECK COVERAGE": 10,
+   "DATA SCIENTIST: SET #ITERATIONS": 35,
+   "DATA SCIENTIST: CHECK LEARNING PLOT": 35,
+   "DATA SCIENTIST: CHECK VALIDATION RESULTS": 22,
+   "DATA SCIENTIST: CHECK TEST RESULTS": 7,
+   "INVESTMENT PROFESSIONAL: ANALYZE COMPANY PERFORMANCE": 26,
+   "INVESTMENT PROFESSIONAL: ANALYZE MARKET SENTIMENT": 26,
+   "INVESTMENT PROFESSIONAL: ANALYZE TECHNICAL INDICATORS": 26,
+   "INVESTMENT PROFESSIONAL: CHECK RISK": 29,
+   "INVESTMENT PROFESSIONAL: DECIDE INVESTMENT": 29,
+   "DATA ANALYST: EVALUATE CLASSIFIER": 6
+  },
+  "noise_filter_changes_model": true
+ },
+ "conformance": {
+  "unfit": [
+   {
+    "Case_ID": "9",
+    "human_tasks": 13,
+    "produced": 16,
+    "consumed": 16,
+    "missing": 1,
+    "remaining": 1,
+    "fitness": 0.9375,
+    "skipped_activities": "CONFIGURE INGESTION SYSTEM | CONFIGURE PREPARATION SYSTEM | CONFIGURE SEGREGATION SYSTEM | CONFIGURE DEVELOPMENT SYSTEM | CONFIGURE CLASSIFICATION SYSTEM | CONFIGURE EVALUATION SYSTEM | CONFIGURE CLIENT-SIDE SYSTEMS",
+    "violation_found": "V1",
+    "violation_injected": "V1"
+   },
+   {
+    "Case_ID": "45",
+    "human_tasks": 14,
+    "produced": 17,
+    "consumed": 17,
+    "missing": 1,
+    "remaining": 1,
+    "fitness": 0.9412,
+    "skipped_activities": "CHECK COVERAGE | SET #ITERATIONS | CHECK LEARNING PLOT | CHECK VALIDATION RESULTS | CHECK TEST RESULTS",
+    "violation_found": "?",
+    "violation_injected": "V1"
+   },
+   {
+    "Case_ID": "69",
+    "human_tasks": 47,
+    "produced": 50,
+    "consumed": 50,
+    "missing": 1,
+    "remaining": 1,
+    "fitness": 0.98,
+    "skipped_activities": "CONFIGURE INGESTION SYSTEM | CONFIGURE PREPARATION SYSTEM | CONFIGURE SEGREGATION SYSTEM | CONFIGURE DEVELOPMENT SYSTEM | CONFIGURE CLASSIFICATION SYSTEM | CONFIGURE EVALUATION SYSTEM | CONFIGURE CLIENT-SIDE SYSTEMS",
+    "violation_found": "V1",
+    "violation_injected": "V1"
+   },
+   {
+    "Case_ID": "6",
+    "human_tasks": 23,
+    "produced": 26,
+    "consumed": 26,
+    "missing": 1,
+    "remaining": 1,
+    "fitness": 0.9615,
+    "skipped_activities": "SET #ITERATIONS | CHECK LEARNING PLOT",
+    "violation_found": "V2",
+    "violation_injected": "V2"
+   },
+   {
+    "Case_ID": "39",
+    "human_tasks": 10,
+    "produced": 13,
+    "consumed": 13,
+    "missing": 1,
+    "remaining": 1,
+    "fitness": 0.9231,
+    "skipped_activities": "SET #ITERATIONS | CHECK LEARNING PLOT",
+    "violation_found": "V2",
+    "violation_injected": "V2"
+   },
+   {
+    "Case_ID": "70",
+    "human_tasks": 27,
+    "produced": 30,
+    "consumed": 30,
+    "missing": 1,
+    "remaining": 1,
+    "fitness": 0.9667,
+    "skipped_activities": "SET #ITERATIONS | CHECK LEARNING PLOT",
+    "violation_found": "V2",
+    "violation_injected": "V2"
+   },
+   {
+    "Case_ID": "19",
+    "human_tasks": 2,
+    "produced": 5,
+    "consumed": 5,
+    "missing": 1,
+    "remaining": 1,
+    "fitness": 0.8,
+    "skipped_activities": "ANALYZE COMPANY PERFORMANCE | ANALYZE MARKET SENTIMENT | ANALYZE TECHNICAL INDICATORS",
+    "violation_found": "V3",
+    "violation_injected": "V3"
+   },
+   {
+    "Case_ID": "44",
+    "human_tasks": 2,
+    "produced": 5,
+    "consumed": 5,
+    "missing": 1,
+    "remaining": 1,
+    "fitness": 0.8,
+    "skipped_activities": "ANALYZE COMPANY PERFORMANCE | ANALYZE MARKET SENTIMENT | ANALYZE TECHNICAL INDICATORS",
+    "violation_found": "V3",
+    "violation_injected": "V3"
+   },
+   {
+    "Case_ID": "78",
+    "human_tasks": 2,
+    "produced": 5,
+    "consumed": 5,
+    "missing": 1,
+    "remaining": 1,
+    "fitness": 0.8,
+    "skipped_activities": "ANALYZE COMPANY PERFORMANCE | ANALYZE MARKET SENTIMENT | ANALYZE TECHNICAL INDICATORS",
+    "violation_found": "V3",
+    "violation_injected": "V3"
+   }
+  ],
+  "found": 8,
+  "false_alarms": 0,
+  "average_unfit": 0.9011111111111111
+ }
+}

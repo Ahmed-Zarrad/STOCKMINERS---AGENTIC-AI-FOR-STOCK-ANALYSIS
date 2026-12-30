@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="SETS_S" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <collaboration id="Collab_SETS_S">
+    <participant id="P_SEGREGATION" name="SEGREGATION SYSTEM" processRef="Process_P_SEGREGATION"/>
+    <participant id="P_PRE" name="PREPARATION SYSTEM"/>
+    <participant id="P_MSG" name="MESSAGING SYSTEM"/>
+    <participant id="P_DEV" name="DEVELOPMENT SYSTEM"/>
+    <messageFlow id="Msg_P_PRE__start" sourceRef="P_PRE" targetRef="start"/>
+    <messageFlow id="Msg_e_conf1__P_MSG" sourceRef="e_conf1" targetRef="P_MSG"/>
+    <messageFlow id="Msg_e_conf2__P_MSG" sourceRef="e_conf2" targetRef="P_MSG"/>
+    <messageFlow id="Msg_e_sent__P_DEV" sourceRef="e_sent" targetRef="P_DEV"/>
+  </collaboration>
+  <process id="Process_P_SEGREGATION" name="SEGREGATION SYSTEM" isExecutable="false">
+    <startEvent id="start" name="PREPARED SESSION RECEIVED">
+      <outgoing>Flow_start__store</outgoing>
+      <messageEventDefinition id="Def_start"/>
+    </startEvent>
+    <scriptTask id="store" name="STORE PREPARED SESSION">
+      <incoming>Flow_start__store</incoming>
+      <outgoing>Flow_store__g_suff</outgoing>
+      <dataOutputAssociation id="DOA_store__sessions"><targetRef>sessions</targetRef></dataOutputAssociation>
+    </scriptTask>
+    <exclusiveGateway id="g_suff" name="SESSIONS SUFFICIENT?" gatewayDirection="Diverging">
+      <incoming>Flow_store__g_suff</incoming>
+      <outgoing>Flow_g_suff__e_stored</outgoing>
+      <outgoing>Flow_g_suff__rep_bal</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="rep_bal" name="GENERATE BALANCING REPORT">
+      <incoming>Flow_g_suff__rep_bal</incoming>
+      <outgoing>Flow_rep_bal__check_bal</outgoing>
+      <property id="Prop_DIA_sessions__rep_bal" name="__targetRef_placeholder"/>
+      <dataInputAssociation id="DIA_sessions__rep_bal"><sourceRef>sessions</sourceRef><targetRef>Prop_DIA_sessions__rep_bal</targetRef></dataInputAssociation>
+    </scriptTask>
+    <userTask id="check_bal" name="DATA ANALYST: CHECK DATA BALANCING">
+      <incoming>Flow_rep_bal__check_bal</incoming>
+      <outgoing>Flow_check_bal__g_bal</outgoing>
+    </userTask>
+    <exclusiveGateway id="g_bal" name="CLASSES BALANCED?" gatewayDirection="Diverging">
+      <incoming>Flow_check_bal__g_bal</incoming>
+      <outgoing>Flow_g_bal__e_conf1</outgoing>
+      <outgoing>Flow_g_bal__rep_cov</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="rep_cov" name="GENERATE COVERAGE REPORT">
+      <incoming>Flow_g_bal__rep_cov</incoming>
+      <outgoing>Flow_rep_cov__check_cov</outgoing>
+    </scriptTask>
+    <userTask id="check_cov" name="DATA ANALYST: CHECK COVERAGE">
+      <incoming>Flow_rep_cov__check_cov</incoming>
+      <outgoing>Flow_check_cov__g_cov</outgoing>
+    </userTask>
+    <exclusiveGateway id="g_cov" name="COVERAGE SATISFIED?" gatewayDirection="Diverging">
+      <incoming>Flow_check_cov__g_cov</incoming>
+      <outgoing>Flow_g_cov__e_conf2</outgoing>
+      <outgoing>Flow_g_cov__generate</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="generate" name="GENERATE LEARNING SETS">
+      <incoming>Flow_g_cov__generate</incoming>
+      <outgoing>Flow_generate__e_sent</outgoing>
+    </scriptTask>
+    <endEvent id="e_sent" name="SETS SENT">
+      <incoming>Flow_generate__e_sent</incoming>
+      <messageEventDefinition id="Def_e_sent"/>
+    </endEvent>
+    <dataStoreReference id="sessions" name="PREPARED SESSIONS"/>
+    <endEvent id="e_stored" name="SESSION STORED">
+      <incoming>Flow_g_suff__e_stored</incoming>
+    </endEvent>
+    <endEvent id="e_conf1" name="CONFIGURATION SENT">
+      <incoming>Flow_g_bal__e_conf1</incoming>
+      <messageEventDefinition id="Def_e_conf1"/>
+    </endEvent>
+    <endEvent id="e_conf2" name="CONFIGURATION SENT">
+      <incoming>Flow_g_cov__e_conf2</incoming>
+      <messageEventDefinition id="Def_e_conf2"/>
+    </endEvent>
+    <sequenceFlow id="Flow_start__store" sourceRef="start" targetRef="store"/>
+    <sequenceFlow id="Flow_store__g_suff" sourceRef="store" targetRef="g_suff"/>
+    <sequenceFlow id="Flow_g_suff__e_stored" name="NO" sourceRef="g_suff" targetRef="e_stored"/>
+    <sequenceFlow id="Flow_g_suff__rep_bal" name="YES" sourceRef="g_suff" targetRef="rep_bal"/>
+    <sequenceFlow id="Flow_rep_bal__check_bal" sourceRef="rep_bal" targetRef="check_bal"/>
+    <sequenceFlow id="Flow_check_bal__g_bal" sourceRef="check_bal" targetRef="g_bal"/>
+    <sequenceFlow id="Flow_g_bal__e_conf1" name="NO" sourceRef="g_bal" targetRef="e_conf1"/>
+    <sequenceFlow id="Flow_g_bal__rep_cov" name="YES" sourceRef="g_bal" targetRef="rep_cov"/>
+    <sequenceFlow id="Flow_rep_cov__check_cov" sourceRef="rep_cov" targetRef="check_cov"/>
+    <sequenceFlow id="Flow_check_cov__g_cov" sourceRef="check_cov" targetRef="g_cov"/>
+    <sequenceFlow id="Flow_g_cov__e_conf2" name="NO" sourceRef="g_cov" targetRef="e_conf2"/>
+    <sequenceFlow id="Flow_g_cov__generate" name="YES" sourceRef="g_cov" targetRef="generate"/>
+    <sequenceFlow id="Flow_generate__e_sent" sourceRef="generate" targetRef="e_sent"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_SETS_S" name="2.3 GENERATE LEARNING SETS (service)">
+    <bpmndi:BPMNPlane id="Plane_SETS_S" bpmnElement="Collab_SETS_S">
+      <bpmndi:BPMNShape id="DI_P_SEGREGATION" bpmnElement="P_SEGREGATION" isHorizontal="true"><omgdc:Bounds x="60" y="40" width="1640" height="270"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_PRE" bpmnElement="P_PRE" isHorizontal="true"><omgdc:Bounds x="60" y="350" width="220" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_MSG" bpmnElement="P_MSG" isHorizontal="true"><omgdc:Bounds x="711" y="350" width="766" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_DEV" bpmnElement="P_DEV" isHorizontal="true"><omgdc:Bounds x="1520" y="350" width="180" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="110" y="107" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="99.1" y="64.2" width="57.8" height="37.8"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_store" bpmnElement="store"><omgdc:Bounds x="198" y="85" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_suff" bpmnElement="g_suff" isMarkerVisible="true"><omgdc:Bounds x="370" y="100" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="361.1" y="69.8" width="67.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_rep_bal" bpmnElement="rep_bal"><omgdc:Bounds x="472" y="85" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_check_bal" bpmnElement="check_bal"><omgdc:Bounds x="644" y="80" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_bal" bpmnElement="g_bal" isMarkerVisible="true"><omgdc:Bounds x="836" y="100" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="829.7" y="69.8" width="62.6" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_rep_cov" bpmnElement="rep_cov"><omgdc:Bounds x="938" y="85" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_check_cov" bpmnElement="check_cov"><omgdc:Bounds x="1110" y="80" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_cov" bpmnElement="g_cov" isMarkerVisible="true"><omgdc:Bounds x="1302" y="100" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1296.9" y="69.8" width="60.3" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_generate" bpmnElement="generate"><omgdc:Bounds x="1404" y="85" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_sent" bpmnElement="e_sent"><omgdc:Bounds x="1576" y="107" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1564.8" y="89.4" width="58.5" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_sessions" bpmnElement="sessions"><omgdc:Bounds x="233" y="220" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="167.2" y="232.4" width="57.8" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_stored" bpmnElement="e_stored"><omgdc:Bounds x="377" y="227" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="421" y="232.4" width="46.8" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_conf1" bpmnElement="e_conf1"><omgdc:Bounds x="843" y="227" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="887" y="232.4" width="88.1" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_conf2" bpmnElement="e_conf2"><omgdc:Bounds x="1309" y="227" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1353" y="232.4" width="88.1" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_start__store" bpmnElement="Flow_start__store">
+        <omgdi:waypoint x="146" y="125"/>
+        <omgdi:waypoint x="198" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_store__g_suff" bpmnElement="Flow_store__g_suff">
+        <omgdi:waypoint x="318" y="125"/>
+        <omgdi:waypoint x="370" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_suff__e_stored" bpmnElement="Flow_g_suff__e_stored">
+        <omgdi:waypoint x="395" y="150"/>
+        <omgdi:waypoint x="395" y="227"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="401" y="154" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_suff__rep_bal" bpmnElement="Flow_g_suff__rep_bal">
+        <omgdi:waypoint x="420" y="125"/>
+        <omgdi:waypoint x="472" y="125"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="426" y="107" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_rep_bal__check_bal" bpmnElement="Flow_rep_bal__check_bal">
+        <omgdi:waypoint x="592" y="125"/>
+        <omgdi:waypoint x="644" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_check_bal__g_bal" bpmnElement="Flow_check_bal__g_bal">
+        <omgdi:waypoint x="784" y="125"/>
+        <omgdi:waypoint x="836" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_bal__e_conf1" bpmnElement="Flow_g_bal__e_conf1">
+        <omgdi:waypoint x="861" y="150"/>
+        <omgdi:waypoint x="861" y="227"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="867" y="154" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_bal__rep_cov" bpmnElement="Flow_g_bal__rep_cov">
+        <omgdi:waypoint x="886" y="125"/>
+        <omgdi:waypoint x="938" y="125"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="892" y="107" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_rep_cov__check_cov" bpmnElement="Flow_rep_cov__check_cov">
+        <omgdi:waypoint x="1058" y="125"/>
+        <omgdi:waypoint x="1110" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_check_cov__g_cov" bpmnElement="Flow_check_cov__g_cov">
+        <omgdi:waypoint x="1250" y="125"/>
+        <omgdi:waypoint x="1302" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_cov__e_conf2" bpmnElement="Flow_g_cov__e_conf2">
+        <omgdi:waypoint x="1327" y="150"/>
+        <omgdi:waypoint x="1327" y="227"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1333" y="154" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_cov__generate" bpmnElement="Flow_g_cov__generate">
+        <omgdi:waypoint x="1352" y="125"/>
+        <omgdi:waypoint x="1404" y="125"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1358" y="107" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_generate__e_sent" bpmnElement="Flow_generate__e_sent">
+        <omgdi:waypoint x="1524" y="125"/>
+        <omgdi:waypoint x="1576" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_P_PRE__start" bpmnElement="Msg_P_PRE__start">
+        <omgdi:waypoint x="128" y="350"/>
+        <omgdi:waypoint x="128" y="143"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_e_conf1__P_MSG" bpmnElement="Msg_e_conf1__P_MSG">
+        <omgdi:waypoint x="861" y="263"/>
+        <omgdi:waypoint x="861" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_e_conf2__P_MSG" bpmnElement="Msg_e_conf2__P_MSG">
+        <omgdi:waypoint x="1327" y="263"/>
+        <omgdi:waypoint x="1327" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_e_sent__P_DEV" bpmnElement="Msg_e_sent__P_DEV">
+        <omgdi:waypoint x="1594" y="143"/>
+        <omgdi:waypoint x="1594" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_DOA_store__sessions" bpmnElement="DOA_store__sessions">
+        <omgdi:waypoint x="258" y="165"/>
+        <omgdi:waypoint x="258" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_DIA_sessions__rep_bal" bpmnElement="DIA_sessions__rep_bal">
+        <omgdi:waypoint x="258" y="270"/>
+        <omgdi:waypoint x="258" y="292"/>
+        <omgdi:waypoint x="532" y="292"/>
+        <omgdi:waypoint x="532" y="165"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

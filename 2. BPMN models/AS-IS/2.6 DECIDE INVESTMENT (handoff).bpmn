@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="DECIDE_H" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <collaboration id="Collab_DECIDE_H">
+    <participant id="P_DECIDE" name="DECIDE INVESTMENT" processRef="Process_P_DECIDE"/>
+    <participant id="P_CLASS" name="CLASSIFICATION SYSTEM"/>
+    <participant id="P_ING" name="INGESTION SYSTEM"/>
+    <messageFlow id="Msg_P_CLASS__start" sourceRef="P_CLASS" targetRef="start"/>
+    <messageFlow id="Msg_record__P_ING" name="only in evaluation" sourceRef="record" targetRef="P_ING"/>
+  </collaboration>
+  <process id="Process_P_DECIDE" name="DECIDE INVESTMENT" isExecutable="false">
+    <laneSet id="LaneSet_Process_P_DECIDE">
+      <lane id="L_IP" name="INVESTMENT PROFESSIONAL">
+        <flowNodeRef>decide</flowNodeRef>
+      </lane>
+      <lane id="L_CLIENT" name="CLIENT-SIDE SYSTEMS">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>g_label</flowNodeRef>
+        <flowNodeRef>e_label</flowNodeRef>
+        <flowNodeRef>start_e</flowNodeRef>
+        <flowNodeRef>j_start</flowNodeRef>
+        <flowNodeRef>show</flowNodeRef>
+        <flowNodeRef>record</flowNodeRef>
+        <flowNodeRef>end</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="LABEL RECEIVED">
+      <outgoing>Flow_start__g_label</outgoing>
+      <messageEventDefinition id="Def_start"/>
+    </startEvent>
+    <exclusiveGateway id="g_label" name="EVALUATION PHASE?" gatewayDirection="Diverging">
+      <incoming>Flow_start__g_label</incoming>
+      <outgoing>Flow_g_label__e_label</outgoing>
+      <outgoing>Flow_g_label__j_start</outgoing>
+    </exclusiveGateway>
+    <endEvent id="e_label" name="LABEL SHOWN AFTER THE DECISION">
+      <incoming>Flow_g_label__e_label</incoming>
+    </endEvent>
+    <startEvent id="start_e" name="NEW EVALUATION SESSION">
+      <outgoing>Flow_start_e__j_start</outgoing>
+      <timerEventDefinition id="Def_start_e"/>
+    </startEvent>
+    <exclusiveGateway id="j_start" name="" gatewayDirection="Converging">
+      <incoming>Flow_g_label__j_start</incoming>
+      <incoming>Flow_start_e__j_start</incoming>
+      <outgoing>Flow_j_start__show</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="show" name="SHOW STOCK DATA (IN PRODUCTION ALSO THE LABEL)">
+      <incoming>Flow_j_start__show</incoming>
+      <outgoing>Flow_show__decide</outgoing>
+    </scriptTask>
+    <userTask id="decide" name="INVESTMENT PROFESSIONAL: ANALYZE STOCK, CHECK RISK AND DECIDE">
+      <incoming>Flow_show__decide</incoming>
+      <outgoing>Flow_decide__record</outgoing>
+    </userTask>
+    <scriptTask id="record" name="RECORD DECISION">
+      <incoming>Flow_decide__record</incoming>
+      <outgoing>Flow_record__end</outgoing>
+    </scriptTask>
+    <endEvent id="end" name="DECISION RECORDED">
+      <incoming>Flow_record__end</incoming>
+    </endEvent>
+    <sequenceFlow id="Flow_start__g_label" sourceRef="start" targetRef="g_label"/>
+    <sequenceFlow id="Flow_g_label__e_label" name="YES" sourceRef="g_label" targetRef="e_label"/>
+    <sequenceFlow id="Flow_g_label__j_start" name="NO" sourceRef="g_label" targetRef="j_start"/>
+    <sequenceFlow id="Flow_start_e__j_start" sourceRef="start_e" targetRef="j_start"/>
+    <sequenceFlow id="Flow_j_start__show" sourceRef="j_start" targetRef="show"/>
+    <sequenceFlow id="Flow_show__decide" sourceRef="show" targetRef="decide"/>
+    <sequenceFlow id="Flow_decide__record" sourceRef="decide" targetRef="record"/>
+    <sequenceFlow id="Flow_record__end" sourceRef="record" targetRef="end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_DECIDE_H" name="2.6 DECIDE INVESTMENT (handoff)">
+    <bpmndi:BPMNPlane id="Plane_DECIDE_H" bpmnElement="Collab_DECIDE_H">
+      <bpmndi:BPMNShape id="DI_P_DECIDE" bpmnElement="P_DECIDE" isHorizontal="true"><omgdc:Bounds x="60" y="40" width="1100" height="365"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_IP" bpmnElement="L_IP" isHorizontal="true"><omgdc:Bounds x="90" y="40" width="1070" height="135"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_CLIENT" bpmnElement="L_CLIENT" isHorizontal="true"><omgdc:Bounds x="90" y="175" width="1070" height="230"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_CLASS" bpmnElement="P_CLASS" isHorizontal="true"><omgdc:Bounds x="60" y="455" width="240" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_ING" bpmnElement="P_ING" isHorizontal="true"><omgdc:Bounds x="795" y="455" width="200" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="162" y="230" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="135.2" y="212.4" width="89.6" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_label" bpmnElement="g_label" isMarkerVisible="true"><omgdc:Bounds x="260" y="223" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="251.7" y="192.8" width="66.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_label" bpmnElement="e_label"><omgdc:Bounds x="267" y="317" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="247" y="358" width="76" height="37.8"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start_e" bpmnElement="start_e"><omgdc:Bounds x="392" y="317" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="376.7" y="358" width="66.7" height="37.8"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_j_start" bpmnElement="j_start" isMarkerVisible="true"><omgdc:Bounds x="385" y="223" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_show" bpmnElement="show"><omgdc:Bounds x="475" y="203" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_decide" bpmnElement="decide"><omgdc:Bounds x="635" y="63" width="170" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_record" bpmnElement="record"><omgdc:Bounds x="835" y="208" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_end" bpmnElement="end"><omgdc:Bounds x="1052" y="230" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1040" y="199.8" width="60.1" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_start__g_label" bpmnElement="Flow_start__g_label">
+        <omgdi:waypoint x="198" y="248"/>
+        <omgdi:waypoint x="260" y="248"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_label__e_label" bpmnElement="Flow_g_label__e_label">
+        <omgdi:waypoint x="285" y="273"/>
+        <omgdi:waypoint x="285" y="317"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="291" y="277" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_label__j_start" bpmnElement="Flow_g_label__j_start">
+        <omgdi:waypoint x="310" y="248"/>
+        <omgdi:waypoint x="385" y="248"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="316" y="230" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_start_e__j_start" bpmnElement="Flow_start_e__j_start">
+        <omgdi:waypoint x="410" y="317"/>
+        <omgdi:waypoint x="410" y="273"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_j_start__show" bpmnElement="Flow_j_start__show">
+        <omgdi:waypoint x="435" y="248"/>
+        <omgdi:waypoint x="475" y="248"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_show__decide" bpmnElement="Flow_show__decide">
+        <omgdi:waypoint x="615" y="248"/>
+        <omgdi:waypoint x="720" y="248"/>
+        <omgdi:waypoint x="720" y="153"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_decide__record" bpmnElement="Flow_decide__record">
+        <omgdi:waypoint x="805" y="108"/>
+        <omgdi:waypoint x="895" y="108"/>
+        <omgdi:waypoint x="895" y="208"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_record__end" bpmnElement="Flow_record__end">
+        <omgdi:waypoint x="955" y="248"/>
+        <omgdi:waypoint x="1052" y="248"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_P_CLASS__start" bpmnElement="Msg_P_CLASS__start">
+        <omgdi:waypoint x="180" y="455"/>
+        <omgdi:waypoint x="180" y="266"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_record__P_ING" bpmnElement="Msg_record__P_ING">
+        <omgdi:waypoint x="895" y="288"/>
+        <omgdi:waypoint x="895" y="455"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="902" y="333.5" width="90" height="26"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

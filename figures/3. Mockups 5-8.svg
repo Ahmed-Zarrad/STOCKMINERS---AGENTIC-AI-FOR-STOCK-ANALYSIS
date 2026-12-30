@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 882" width="1200" height="882" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="blk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker>
+<marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#FFFFFF" stroke="#14213D"/></marker>
+<marker id="opn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#14213D"/></marker></defs>
+<rect x="0" y="0" width="1200" height="882" fill="#FFFFFF"/>
+<text x="28" y="29.3" font-size="18" fill="#14213D" text-anchor="start" font-weight="bold">Mockups 5-8: configuration of the systems, balancing of the classes (invented data)</text>
+<rect x="24" y="48" width="565" height="326" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<rect x="24" y="48" width="565" height="32" rx="8" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="32" y="68.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">5   DATA ADMINISTRATOR: CONFIGURE CLASSIFICATION SYSTEM</text>
+<text x="44" y="106.2" font-size="12" fill="#14213D" text-anchor="start">Evaluation System</text>
+<rect x="356" y="90" width="200" height="24" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="364" y="106.2" font-size="12" fill="#14213D" text-anchor="start">10.0.0.35</text>
+<text x="44" y="142.2" font-size="12" fill="#14213D" text-anchor="start">Client-side systems</text>
+<rect x="356" y="126" width="200" height="24" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="364" y="142.2" font-size="12" fill="#14213D" text-anchor="start">10.0.0.21</text>
+<text x="44" y="178.2" font-size="12" fill="#14213D" text-anchor="start">Messaging System</text>
+<rect x="356" y="162" width="200" height="24" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="364" y="178.2" font-size="12" fill="#14213D" text-anchor="start">10.0.0.30</text>
+<text x="44" y="214.2" font-size="12" fill="#14213D" text-anchor="start">Number of production sessions</text>
+<rect x="356" y="198" width="200" height="24" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="364" y="214.2" font-size="12" fill="#14213D" text-anchor="start">5,000</text>
+<text x="44" y="250.2" font-size="12" fill="#14213D" text-anchor="start">Number of evaluation sessions</text>
+<rect x="356" y="234" width="200" height="24" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="364" y="250.2" font-size="12" fill="#14213D" text-anchor="start">50</text>
+<rect x="36" y="270" width="541" height="38" rx="5" fill="#FFF7D6" stroke="#B08900" stroke-width="1.4"/>
+<text x="44" y="285.7" font-size="11" fill="#14213D" text-anchor="start">After the deployment a new configuration starts the production: 5,000 production sessions. Then the 50</text>
+<text x="44" y="300.0" font-size="11" fill="#14213D" text-anchor="start">evaluation sessions start without a new form.</text>
+<rect x="36" y="330" width="101" height="32" rx="8" fill="#5B43A8" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="86" y="350.2" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold">CONFIGURE</text>
+<rect x="149" y="330" width="68" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="183" y="350.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">CLOSE</text>
+<rect x="611" y="48" width="565" height="326" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<rect x="611" y="48" width="565" height="32" rx="8" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="619" y="68.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">6   DATA ANALYST: CONFIGURE EVALUATION SYSTEM</text>
+<text x="631" y="106.2" font-size="12" fill="#14213D" text-anchor="start">Messaging System</text>
+<rect x="943" y="90" width="200" height="24" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="951" y="106.2" font-size="12" fill="#14213D" text-anchor="start">10.0.0.30</text>
+<text x="631" y="142.2" font-size="12" fill="#14213D" text-anchor="start">Number of sufficient labels</text>
+<rect x="943" y="126" width="200" height="24" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="951" y="142.2" font-size="12" fill="#14213D" text-anchor="start">50</text>
+<text x="631" y="178.2" font-size="12" fill="#14213D" text-anchor="start">Maximum number of errors</text>
+<rect x="943" y="162" width="200" height="24" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="951" y="178.2" font-size="12" fill="#14213D" text-anchor="start">15</text>
+<text x="631" y="214.2" font-size="12" fill="#14213D" text-anchor="start">Maximum number of consecutive errors</text>
+<rect x="943" y="198" width="200" height="24" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="951" y="214.2" font-size="12" fill="#14213D" text-anchor="start">4</text>
+<rect x="623" y="234" width="541" height="38" rx="5" fill="#FFF7D6" stroke="#B08900" stroke-width="1.4"/>
+<text x="631" y="256.9" font-size="11" fill="#14213D" text-anchor="start">Error: the label of the classifier is not the decision that the professional took without seeing it.</text>
+<rect x="623" y="330" width="101" height="32" rx="8" fill="#5B43A8" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="673" y="350.2" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold">CONFIGURE</text>
+<rect x="736" y="330" width="68" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="770" y="350.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">CLOSE</text>
+<rect x="24" y="392" width="565" height="470" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<rect x="24" y="392" width="565" height="32" rx="8" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="32" y="412.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">7   INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS</text>
+<text x="44" y="448.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Watchlist (20 stock symbols)</text>
+<rect x="36" y="460" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="44" y="478.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 01</text>
+<rect x="144" y="460" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="152" y="478.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 02</text>
+<rect x="252" y="460" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="260" y="478.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 03</text>
+<rect x="360" y="460" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="368" y="478.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 04</text>
+<rect x="468" y="460" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="476" y="478.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 05</text>
+<rect x="36" y="500" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="44" y="518.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 06</text>
+<rect x="144" y="500" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="152" y="518.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 07</text>
+<rect x="252" y="500" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="260" y="518.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 08</text>
+<rect x="360" y="500" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="368" y="518.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 09</text>
+<rect x="468" y="500" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="476" y="518.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 10</text>
+<rect x="36" y="540" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="44" y="558.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 11</text>
+<rect x="144" y="540" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="152" y="558.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 12</text>
+<rect x="252" y="540" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="260" y="558.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 13</text>
+<rect x="360" y="540" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="368" y="558.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 14</text>
+<rect x="468" y="540" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="476" y="558.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 15</text>
+<rect x="36" y="580" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="44" y="598.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 16</text>
+<rect x="144" y="580" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="152" y="598.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 17</text>
+<rect x="252" y="580" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="260" y="598.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 18</text>
+<rect x="360" y="580" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="368" y="598.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 19</text>
+<rect x="468" y="580" width="98" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="476" y="598.2" font-size="12" fill="#14213D" text-anchor="start">STOCK 20</text>
+<text x="44" y="650.2" font-size="12" fill="#14213D" text-anchor="start">Ingestion System</text>
+<rect x="356" y="634" width="200" height="24" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="364" y="650.2" font-size="12" fill="#14213D" text-anchor="start">10.0.0.20</text>
+<rect x="36" y="818" width="101" height="32" rx="8" fill="#5B43A8" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="86" y="838.2" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold">CONFIGURE</text>
+<rect x="149" y="818" width="68" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="183" y="838.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">CLOSE</text>
+<rect x="611" y="392" width="565" height="470" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="1.4"/>
+<rect x="611" y="392" width="565" height="32" rx="8" fill="#14213D" stroke="#14213D" stroke-width="1.4"/>
+<text x="619" y="412.2" font-size="12" fill="#FFFFFF" text-anchor="start" font-weight="bold">8   DATA ANALYST: CHECK DATA BALANCING</text>
+<text x="631" y="447.9" font-size="11" fill="#5A6478" text-anchor="start">Balancing report   ·   500 prepared sessions, one stock on one trading day each</text>
+<image x="623" y="460" width="326" height="176" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjYgMTc2IiB3aWR0aD0iMzI2IiBoZWlnaHQ9IjE3NiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiPjxyZWN0IHdpZHRoPSIzMjYiIGhlaWdodD0iMTc2IiBmaWxsPSIjRkZGRkZGIi8+PHJlY3QgeD0iNzIiIHk9IjMwLjAiIHdpZHRoPSIxODgiIGhlaWdodD0iMTIuMCIgZmlsbD0iI0U3RjRFQyIvPjxyZWN0IHg9Ijg0IiB5PSIzMi4yIiB3aWR0aD0iNDQiIGhlaWdodD0iMTIzLjgiIGZpbGw9IiM1QjQzQTgiLz48dGV4dCB4PSIxMDYuMCIgeT0iNjQuMiIgZm9udC1zaXplPSIxMSIgZmlsbD0iI0ZGRkZGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiPjE3MjwvdGV4dD48dGV4dCB4PSIxMDYuMCIgeT0iMTcwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMxNDIxM0QiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJVWTwvdGV4dD48cmVjdCB4PSIxNDQiIHk9IjM4LjYiIHdpZHRoPSI0NCIgaGVpZ2h0PSIxMTcuNCIgZmlsbD0iIzVCNDNBOCIvPjx0ZXh0IHg9IjE2Ni4wIiB5PSI3MC42IiBmb250LXNpemU9IjExIiBmaWxsPSIjRkZGRkZGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+MTYzPC90ZXh0Pjx0ZXh0IHg9IjE2Ni4wIiB5PSIxNzAuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzE0MjEzRCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SE9MRDwvdGV4dD48cmVjdCB4PSIyMDQiIHk9IjM3LjIiIHdpZHRoPSI0NCIgaGVpZ2h0PSIxMTguOCIgZmlsbD0iIzVCNDNBOCIvPjx0ZXh0IHg9IjIyNi4wIiB5PSI2OS4yIiBmb250LXNpemU9IjExIiBmaWxsPSIjRkZGRkZGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+MTY1PC90ZXh0Pjx0ZXh0IHg9IjIyNi4wIiB5PSIxNzAuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzE0MjEzRCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U0VMTDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI3Mi4wLDMwLjAgMjYwLjAsMzAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMkM4NzU0IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWRhc2hhcnJheT0iNCAzIi8+PHBvbHlsaW5lIHBvaW50cz0iNzIuMCwzNi4wIDI2MC4wLDM2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0MjEzRCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cG9seWxpbmUgcG9pbnRzPSI3Mi4wLDQyLjAgMjYwLjAsNDIuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMkM4NzU0IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWRhc2hhcnJheT0iNCAzIi8+PHBvbHlsaW5lIHBvaW50cz0iNzIuMCw0OC4wIDI2MC4wLDQ4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M0NkEwMCIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMyIvPjx0ZXh0IHg9IjI2NC4wIiB5PSIzMS4wIiBmb250LXNpemU9IjkuNSIgZmlsbD0iIzE0MjEzRCIgdGV4dC1hbmNob3I9InN0YXJ0Ij4rIDUlOiAxNzU8L3RleHQ+PHRleHQgeD0iMjY0LjAiIHk9IjQ0LjAiIGZvbnQtc2l6ZT0iOS41IiBmaWxsPSIjMTQyMTNEIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPi0gNSU6IDE1ODwvdGV4dD48dGV4dCB4PSIyNjQuMCIgeT0iNTcuMCIgZm9udC1zaXplPSI5LjUiIGZpbGw9IiMxNDIxM0QiIHRleHQtYW5jaG9yPSJzdGFydCI+bWluaW11bTogMTUwPC90ZXh0Pjx0ZXh0IHg9IjY5LjAiIHk9IjM5LjAiIGZvbnQtc2l6ZT0iOS41IiBmaWxsPSIjMTQyMTNEIiB0ZXh0LWFuY2hvcj0iZW5kIj5hdmVyYWdlIDE2Ni43PC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjcyLjAsMTU2LjAgMjYwLjAsMTU2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0MjEzRCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iOC4wIiB5PSIxMi4wIiBmb250LXNpemU9IjkuNSIgZmlsbD0iIzVBNjQ3OCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5zZXNzaW9uczwvdGV4dD48L3N2Zz4="/>
+<rect x="623" y="640" width="158" height="21" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<rect x="781" y="640" width="56" height="21" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="809" y="654.4" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">BUY</text>
+<rect x="837" y="640" width="56" height="21" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="865" y="654.4" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">HOLD</text>
+<rect x="893" y="640" width="56" height="21" rx="0" fill="#EEF0F5" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="921" y="654.4" font-size="11" fill="#14213D" text-anchor="middle" font-weight="bold">SELL</text>
+<rect x="623" y="661" width="158" height="21" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="702" y="675.4" font-size="11" fill="#14213D" text-anchor="middle">Doubtful labels</text>
+<rect x="781" y="661" width="56" height="21" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="809" y="675.4" font-size="11" fill="#14213D" text-anchor="middle">2</text>
+<rect x="837" y="661" width="56" height="21" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="865" y="675.4" font-size="11" fill="#14213D" text-anchor="middle">2</text>
+<rect x="893" y="661" width="56" height="21" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="921" y="675.4" font-size="11" fill="#14213D" text-anchor="middle">6</text>
+<rect x="623" y="682" width="158" height="21" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="702" y="696.4" font-size="11" fill="#14213D" text-anchor="middle">Bar without them</text>
+<rect x="781" y="682" width="56" height="21" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="809" y="696.4" font-size="11" fill="#14213D" text-anchor="middle">170</text>
+<rect x="837" y="682" width="56" height="21" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="865" y="696.4" font-size="11" fill="#14213D" text-anchor="middle">161</text>
+<rect x="893" y="682" width="56" height="21" rx="0" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="921" y="696.4" font-size="11" fill="#14213D" text-anchor="middle">159</text>
+<text x="969" y="473.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">What I must judge</text>
+<text x="969" y="497.7" font-size="11" fill="#5A6478" text-anchor="start">Is every bar inside the band and</text>
+<text x="969" y="512.0" font-size="11" fill="#5A6478" text-anchor="start">above the minimum?</text>
+<rect x="961" y="522" width="203" height="22" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="969" y="536.9" font-size="11" fill="#14213D" text-anchor="start">yes: from 163 to 172</text>
+<text x="969" y="567.7" font-size="11" fill="#5A6478" text-anchor="start">Labels saved twice or changed on the</text>
+<text x="969" y="582.0" font-size="11" fill="#5A6478" text-anchor="start">same day: noise, or real decisions?</text>
+<rect x="961" y="592" width="203" height="22" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="969" y="606.9" font-size="11" fill="#14213D" text-anchor="start">noise, but only 10 of 500</text>
+<text x="969" y="637.7" font-size="11" fill="#5A6478" text-anchor="start">If a class is outside: how much does</text>
+<text x="969" y="652.0" font-size="11" fill="#5A6478" text-anchor="start">an error on it cost?</text>
+<rect x="961" y="662" width="203" height="22" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="969" y="676.9" font-size="11" fill="#14213D" text-anchor="start">no class is outside</text>
+<rect x="623" y="782" width="541" height="28" rx="3" fill="#FFFFFF" stroke="#5A6478" stroke-width="1.4"/>
+<text x="631" y="799.9" font-size="11" fill="#5A6478" text-anchor="start">Reason (only after a NO)</text>
+<text x="631" y="767.2" font-size="12" fill="#14213D" text-anchor="start">After a NO</text>
+<rect x="723" y="750" width="143" height="24" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="794" y="765.9" font-size="11" fill="#5A6478" text-anchor="middle">collect more sessions</text>
+<rect x="874" y="750" width="114" height="24" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="932" y="765.9" font-size="11" fill="#5A6478" text-anchor="middle">check the labels</text>
+<rect x="997" y="750" width="138" height="24" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="1066" y="765.9" font-size="11" fill="#5A6478" text-anchor="middle">change the tolerance</text>
+<text x="631" y="733.2" font-size="12" fill="#14213D" text-anchor="start" font-weight="bold">Are the classes balanced?</text>
+<rect x="856" y="716" width="46" height="26" rx="12" fill="#F0ECFA" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="879" y="732.9" font-size="11" fill="#5B43A8" text-anchor="middle" font-weight="bold">YES</text>
+<rect x="910" y="716" width="38" height="26" rx="12" fill="#FFFFFF" stroke="#C9CFDB" stroke-width="1.4"/>
+<text x="929" y="732.9" font-size="11" fill="#14213D" text-anchor="middle">NO</text>
+<rect x="623" y="818" width="76" height="32" rx="8" fill="#5B43A8" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="661" y="838.2" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold">SUBMIT</text>
+<rect x="711" y="818" width="68" height="32" rx="8" fill="#FFFFFF" stroke="#5B43A8" stroke-width="1.4"/>
+<text x="745" y="838.2" font-size="12" fill="#5B43A8" text-anchor="middle" font-weight="bold">CLOSE</text>
+</svg>

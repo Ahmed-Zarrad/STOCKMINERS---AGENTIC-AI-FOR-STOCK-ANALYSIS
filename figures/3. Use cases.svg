@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1260 636" width="1260" height="636" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="blk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker>
+<marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#FFFFFF" stroke="#14213D"/></marker>
+<marker id="opn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#14213D"/></marker></defs>
+<rect x="0" y="0" width="1260" height="636" fill="#FFFFFF"/>
+<text x="28" y="29.3" font-size="18" fill="#14213D" text-anchor="start" font-weight="bold">Use-case diagram: 19 human tasks of four roles (AS-IS), 3 human tasks of one role (TO-BE)</text>
+<rect x="150" y="54" width="590" height="566" rx="12" fill="none" stroke="#5B43A8" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="988" y="54" width="250" height="206" rx="12" fill="none" stroke="#5B43A8" stroke-width="1.4" stroke-dasharray="6 4"/>
+<g fill="none" stroke="#14213D" stroke-width="1.6"><circle cx="70.0" cy="130.0" r="8"/><path d="M70.0,138.0 V160.0 M55.0,146.0 H85.0 M55.0,178.0 L70.0,160.0 L85.0,178.0"/></g>
+<text x="70.0" y="192.0" font-size="11" font-weight="bold" fill="#14213D" text-anchor="middle">DATA</text>
+<text x="70.0" y="206.0" font-size="11" font-weight="bold" fill="#14213D" text-anchor="middle">ADMINISTRATOR</text>
+<ellipse cx="295" cy="106" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="295" y="109.5" font-size="10" fill="#14213D" text-anchor="middle">1  CONFIGURE INGESTION SYSTEM</text>
+<ellipse cx="295" cy="151" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="295" y="154.5" font-size="10" fill="#14213D" text-anchor="middle">2  CONFIGURE PREPARATION SYSTEM</text>
+<ellipse cx="295" cy="196" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="295" y="199.5" font-size="10" fill="#14213D" text-anchor="middle">5  CONFIGURE CLASSIFICATION SYSTEM</text>
+<g fill="none" stroke="#14213D" stroke-width="1.6"><circle cx="70.0" cy="356.0" r="8"/><path d="M70.0,364.0 V386.0 M55.0,372.0 H85.0 M55.0,404.0 L70.0,386.0 L85.0,404.0"/></g>
+<text x="70.0" y="418.0" font-size="11" font-weight="bold" fill="#14213D" text-anchor="middle">DATA</text>
+<text x="70.0" y="432.0" font-size="11" font-weight="bold" fill="#14213D" text-anchor="middle">ANALYST</text>
+<ellipse cx="295" cy="286" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="295" y="289.5" font-size="10" fill="#14213D" text-anchor="middle">3  CONFIGURE SEGREGATION SYSTEM</text>
+<ellipse cx="295" cy="331" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="295" y="334.5" font-size="10" fill="#14213D" text-anchor="middle">6  CONFIGURE EVALUATION SYSTEM</text>
+<ellipse cx="295" cy="376" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="295" y="379.5" font-size="10" fill="#14213D" text-anchor="middle">8  CHECK DATA BALANCING</text>
+<ellipse cx="295" cy="421" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="295" y="424.5" font-size="10" fill="#14213D" text-anchor="middle">9  CHECK COVERAGE</text>
+<ellipse cx="295" cy="466" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="295" y="469.5" font-size="10" fill="#14213D" text-anchor="middle">19  EVALUATE CLASSIFIER</text>
+<g fill="none" stroke="#14213D" stroke-width="1.6"><circle cx="832.0" cy="160.0" r="8"/><path d="M832.0,168.0 V190.0 M817.0,176.0 H847.0 M817.0,208.0 L832.0,190.0 L847.0,208.0"/></g>
+<text x="832.0" y="222.0" font-size="11" font-weight="bold" fill="#14213D" text-anchor="middle">DATA</text>
+<text x="832.0" y="236.0" font-size="11" font-weight="bold" fill="#14213D" text-anchor="middle">SCIENTIST</text>
+<ellipse cx="595" cy="106" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="595" y="109.5" font-size="10" fill="#14213D" text-anchor="middle">4  CONFIGURE DEVELOPMENT SYSTEM</text>
+<ellipse cx="595" cy="151" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="595" y="154.5" font-size="10" fill="#14213D" text-anchor="middle">10  SET #ITERATIONS</text>
+<ellipse cx="595" cy="196" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="595" y="199.5" font-size="10" fill="#14213D" text-anchor="middle">11  CHECK LEARNING PLOT</text>
+<ellipse cx="595" cy="241" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="595" y="244.5" font-size="10" fill="#14213D" text-anchor="middle">12  CHECK VALIDATION RESULTS</text>
+<ellipse cx="595" cy="286" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="595" y="289.5" font-size="10" fill="#14213D" text-anchor="middle">13  CHECK TEST RESULTS</text>
+<g fill="none" stroke="#14213D" stroke-width="1.6"><circle cx="832.0" cy="450.0" r="8"/><path d="M832.0,458.0 V480.0 M817.0,466.0 H847.0 M817.0,498.0 L832.0,480.0 L847.0,498.0"/></g>
+<text x="832.0" y="512.0" font-size="11" font-weight="bold" fill="#14213D" text-anchor="middle">INVESTMENT</text>
+<text x="832.0" y="526.0" font-size="11" font-weight="bold" fill="#14213D" text-anchor="middle">PROFESSIONAL</text>
+<ellipse cx="595" cy="353" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="595" y="356.5" font-size="10" fill="#14213D" text-anchor="middle">7  CONFIGURE CLIENT-SIDE SYSTEMS</text>
+<ellipse cx="595" cy="398" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="595" y="401.5" font-size="10" fill="#14213D" text-anchor="middle">14  ANALYZE COMPANY PERFORMANCE</text>
+<ellipse cx="595" cy="443" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="595" y="446.5" font-size="10" fill="#14213D" text-anchor="middle">15  ANALYZE MARKET SENTIMENT</text>
+<ellipse cx="595" cy="488" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="595" y="491.5" font-size="10" fill="#14213D" text-anchor="middle">16  ANALYZE TECHNICAL INDICATORS</text>
+<ellipse cx="595" cy="533" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="595" y="536.5" font-size="10" fill="#14213D" text-anchor="middle">17  CHECK RISK</text>
+<ellipse cx="595" cy="578" rx="131" ry="17" fill="#F0ECFA" stroke="#14213D" stroke-width="1.4"/>
+<text x="595" y="581.5" font-size="10" fill="#14213D" text-anchor="middle">18  DECIDE INVESTMENT</text>
+<g fill="none" stroke="#14213D" stroke-width="1.6"><circle cx="936.0" cy="138.0" r="8"/><path d="M936.0,146.0 V168.0 M921.0,154.0 H951.0 M921.0,186.0 L936.0,168.0 L951.0,186.0"/></g>
+<text x="936.0" y="200.0" font-size="11" font-weight="bold" fill="#14213D" text-anchor="middle">INVESTMENT</text>
+<text x="936.0" y="214.0" font-size="11" font-weight="bold" fill="#14213D" text-anchor="middle">PROFESSIONAL</text>
+<ellipse cx="1113" cy="110" rx="107" ry="17" fill="#E7F4EC" stroke="#14213D" stroke-width="1.4"/>
+<text x="1113" y="113.5" font-size="10" fill="#14213D" text-anchor="middle">20  SET PREFERENCES</text>
+<ellipse cx="1113" cy="162" rx="107" ry="17" fill="#E7F4EC" stroke="#14213D" stroke-width="1.4"/>
+<text x="1113" y="165.5" font-size="10" fill="#14213D" text-anchor="middle">21  APPROVE PROPOSAL</text>
+<ellipse cx="1113" cy="214" rx="107" ry="17" fill="#E7F4EC" stroke="#14213D" stroke-width="1.4"/>
+<text x="1113" y="217.5" font-size="10" fill="#14213D" text-anchor="middle">22  ASK QUESTION</text>
+<rect x="988" y="282" width="250" height="130" rx="5" fill="#FFF7D6" stroke="#B08900" stroke-width="1.4"/>
+<text x="996" y="322.2" font-size="11" fill="#14213D" text-anchor="start">The number is the number of the mockup.</text>
+<text x="996" y="336.6" font-size="11" fill="#14213D" text-anchor="start">Every use case has a table with its steps, and</text>
+<text x="996" y="350.9" font-size="11" fill="#14213D" text-anchor="start">the table gives its cost:</text>
+<text x="996" y="365.1" font-size="11" fill="#14213D" text-anchor="start"></text>
+<text x="996" y="379.4" font-size="11" fill="#14213D" text-anchor="start">occurrence x cognitive level x salary</text>
+<polyline points="92,150 164,106" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="92,150 164,151" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="92,150 164,196" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="92,376 164,286" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="92,376 164,331" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="92,376 164,376" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="92,376 164,421" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="92,376 164,466" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="810,180 726,106" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="810,180 726,151" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="810,180 726,196" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="810,180 726,241" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="810,180 726,286" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="810,470 726,353" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="810,470 726,398" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="810,470 726,443" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="810,470 726,488" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="810,470 726,533" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="810,470 726,578" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="958,158 1006,110" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="958,158 1006,162" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<polyline points="958,158 1006,214" fill="none" stroke="#14213D" stroke-width="1.5"/>
+<rect x="156" y="58" width="44" height="20" fill="#FFFFFF"/>
+<text x="159" y="73" font-size="13" font-weight="bold" fill="#14213D">AS-IS</text>
+<rect x="994" y="58" width="50" height="20" fill="#FFFFFF"/>
+<text x="997" y="73" font-size="13" font-weight="bold" fill="#14213D">TO-BE</text>
+</svg>

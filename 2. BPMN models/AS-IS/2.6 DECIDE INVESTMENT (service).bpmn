@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="DECIDE_S" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <collaboration id="Collab_DECIDE_S">
+    <participant id="P_CLIENT" name="CLIENT-SIDE SYSTEMS" processRef="Process_P_CLIENT"/>
+    <participant id="P_CLASS" name="CLASSIFICATION SYSTEM"/>
+    <participant id="P_ING" name="INGESTION SYSTEM"/>
+    <messageFlow id="Msg_P_CLASS__start" sourceRef="P_CLASS" targetRef="start"/>
+    <messageFlow id="Msg_send__P_ING" sourceRef="send" targetRef="P_ING"/>
+  </collaboration>
+  <process id="Process_P_CLIENT" name="CLIENT-SIDE SYSTEMS" isExecutable="false">
+    <startEvent id="start" name="LABEL RECEIVED">
+      <outgoing>Flow_start__g_label</outgoing>
+      <messageEventDefinition id="Def_start"/>
+    </startEvent>
+    <exclusiveGateway id="g_label" name="EVALUATION PHASE?" gatewayDirection="Diverging">
+      <incoming>Flow_start__g_label</incoming>
+      <outgoing>Flow_g_label__e_label</outgoing>
+      <outgoing>Flow_g_label__j_start</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="j_start" name="" gatewayDirection="Converging">
+      <incoming>Flow_start_e__j_start</incoming>
+      <incoming>Flow_g_label__j_start</incoming>
+      <outgoing>Flow_j_start__collect</outgoing>
+    </exclusiveGateway>
+    <scriptTask id="collect" name="COLLECT STOCK DATA (IN PRODUCTION ALSO THE LABEL)">
+      <incoming>Flow_j_start__collect</incoming>
+      <outgoing>Flow_collect__company</outgoing>
+    </scriptTask>
+    <userTask id="company" name="INVESTMENT PROFESSIONAL: ANALYZE COMPANY PERFORMANCE">
+      <incoming>Flow_collect__company</incoming>
+      <outgoing>Flow_company__sentiment</outgoing>
+    </userTask>
+    <userTask id="sentiment" name="INVESTMENT PROFESSIONAL: ANALYZE MARKET SENTIMENT">
+      <incoming>Flow_company__sentiment</incoming>
+      <outgoing>Flow_sentiment__technical</outgoing>
+    </userTask>
+    <userTask id="technical" name="INVESTMENT PROFESSIONAL: ANALYZE TECHNICAL INDICATORS">
+      <incoming>Flow_sentiment__technical</incoming>
+      <outgoing>Flow_technical__risk</outgoing>
+    </userTask>
+    <userTask id="risk" name="INVESTMENT PROFESSIONAL: CHECK RISK">
+      <incoming>Flow_technical__risk</incoming>
+      <outgoing>Flow_risk__decide</outgoing>
+    </userTask>
+    <userTask id="decide" name="INVESTMENT PROFESSIONAL: DECIDE INVESTMENT">
+      <incoming>Flow_risk__decide</incoming>
+      <outgoing>Flow_decide__g_eval</outgoing>
+    </userTask>
+    <exclusiveGateway id="g_eval" name="EVALUATION PHASE?" gatewayDirection="Diverging">
+      <incoming>Flow_decide__g_eval</incoming>
+      <outgoing>Flow_g_eval__send</outgoing>
+      <outgoing>Flow_g_eval__join</outgoing>
+    </exclusiveGateway>
+    <sendTask id="send" name="SEND EXPERT LABEL">
+      <incoming>Flow_g_eval__send</incoming>
+      <outgoing>Flow_send__join</outgoing>
+    </sendTask>
+    <exclusiveGateway id="join" name="" gatewayDirection="Converging">
+      <incoming>Flow_g_eval__join</incoming>
+      <incoming>Flow_send__join</incoming>
+      <outgoing>Flow_join__end</outgoing>
+    </exclusiveGateway>
+    <endEvent id="end" name="DECISION RECORDED">
+      <incoming>Flow_join__end</incoming>
+    </endEvent>
+    <startEvent id="start_e" name="NEW EVALUATION SESSION">
+      <outgoing>Flow_start_e__j_start</outgoing>
+      <timerEventDefinition id="Def_start_e"/>
+    </startEvent>
+    <endEvent id="e_label" name="LABEL SHOWN AFTER THE DECISION">
+      <incoming>Flow_g_label__e_label</incoming>
+    </endEvent>
+    <sequenceFlow id="Flow_start_e__j_start" sourceRef="start_e" targetRef="j_start"/>
+    <sequenceFlow id="Flow_start__g_label" sourceRef="start" targetRef="g_label"/>
+    <sequenceFlow id="Flow_g_label__e_label" name="YES" sourceRef="g_label" targetRef="e_label"/>
+    <sequenceFlow id="Flow_g_label__j_start" name="NO" sourceRef="g_label" targetRef="j_start"/>
+    <sequenceFlow id="Flow_j_start__collect" sourceRef="j_start" targetRef="collect"/>
+    <sequenceFlow id="Flow_collect__company" sourceRef="collect" targetRef="company"/>
+    <sequenceFlow id="Flow_company__sentiment" sourceRef="company" targetRef="sentiment"/>
+    <sequenceFlow id="Flow_sentiment__technical" sourceRef="sentiment" targetRef="technical"/>
+    <sequenceFlow id="Flow_technical__risk" sourceRef="technical" targetRef="risk"/>
+    <sequenceFlow id="Flow_risk__decide" sourceRef="risk" targetRef="decide"/>
+    <sequenceFlow id="Flow_decide__g_eval" sourceRef="decide" targetRef="g_eval"/>
+    <sequenceFlow id="Flow_g_eval__send" name="YES" sourceRef="g_eval" targetRef="send"/>
+    <sequenceFlow id="Flow_g_eval__join" name="NO" sourceRef="g_eval" targetRef="join"/>
+    <sequenceFlow id="Flow_send__join" sourceRef="send" targetRef="join"/>
+    <sequenceFlow id="Flow_join__end" sourceRef="join" targetRef="end"/>
+    <textAnnotation id="n_company"><text>Income Statement, Cash Flow, Balance Sheet, Shares Outstanding</text></textAnnotation>
+    <textAnnotation id="n_sentiment"><text>News Sentiment, Market Trends, Congress Trading, Insider Transactions</text></textAnnotation>
+    <textAnnotation id="n_technical"><text>OHLCV Price Data, SMA and EMA, RSI, Bollinger Bands</text></textAnnotation>
+    <textAnnotation id="n_risk"><text>Volatility, drawdown, ATR, liquidity</text></textAnnotation>
+    <textAnnotation id="n_decide"><text>In the evaluation phase the professional decides without the label: it arrives after the decision</text></textAnnotation>
+    <association id="Assoc_company__n_company" sourceRef="company" targetRef="n_company" associationDirection="None"/>
+    <association id="Assoc_sentiment__n_sentiment" sourceRef="sentiment" targetRef="n_sentiment" associationDirection="None"/>
+    <association id="Assoc_technical__n_technical" sourceRef="technical" targetRef="n_technical" associationDirection="None"/>
+    <association id="Assoc_risk__n_risk" sourceRef="risk" targetRef="n_risk" associationDirection="None"/>
+    <association id="Assoc_decide__n_decide" sourceRef="decide" targetRef="n_decide" associationDirection="None"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_DECIDE_S" name="2.6 DECIDE INVESTMENT (service)">
+    <bpmndi:BPMNPlane id="Plane_DECIDE_S" bpmnElement="Collab_DECIDE_S">
+      <bpmndi:BPMNShape id="DI_P_CLIENT" bpmnElement="P_CLIENT" isHorizontal="true"><omgdc:Bounds x="60" y="40" width="1940" height="300"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_CLASS" bpmnElement="P_CLASS" isHorizontal="true"><omgdc:Bounds x="60" y="380" width="240" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_ING" bpmnElement="P_ING" isHorizontal="true"><omgdc:Bounds x="1606" y="380" width="200" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="122" y="102" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="95.2" y="84.4" width="89.6" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_label" bpmnElement="g_label" isMarkerVisible="true"><omgdc:Bounds x="213" y="95" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="204.7" y="64.8" width="66.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_j_start" bpmnElement="j_start" isMarkerVisible="true"><omgdc:Bounds x="328" y="95" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_collect" bpmnElement="collect"><omgdc:Bounds x="423" y="75" width="150" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_company" bpmnElement="company"><omgdc:Bounds x="618" y="75" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_sentiment" bpmnElement="sentiment"><omgdc:Bounds x="803" y="75" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_technical" bpmnElement="technical"><omgdc:Bounds x="988" y="75" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_risk" bpmnElement="risk"><omgdc:Bounds x="1173" y="75" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_decide" bpmnElement="decide"><omgdc:Bounds x="1358" y="75" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_eval" bpmnElement="g_eval" isMarkerVisible="true"><omgdc:Bounds x="1551" y="95" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1542.7" y="64.8" width="66.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_send" bpmnElement="send"><omgdc:Bounds x="1646" y="230" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_join" bpmnElement="join" isMarkerVisible="true"><omgdc:Bounds x="1811" y="95" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_end" bpmnElement="end"><omgdc:Bounds x="1916" y="102" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1904" y="143" width="60.1" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start_e" bpmnElement="start_e"><omgdc:Bounds x="335" y="217" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="319.7" y="258" width="66.7" height="37.8"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_label" bpmnElement="e_label"><omgdc:Bounds x="220" y="217" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="200" y="258" width="76" height="37.8"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_n_company" bpmnElement="n_company"><omgdc:Bounds x="608" y="220" width="160" height="84"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_n_sentiment" bpmnElement="n_sentiment"><omgdc:Bounds x="793" y="220" width="160" height="84"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_n_technical" bpmnElement="n_technical"><omgdc:Bounds x="978" y="220" width="160" height="84"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_n_risk" bpmnElement="n_risk"><omgdc:Bounds x="1163" y="220" width="160" height="84"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_n_decide" bpmnElement="n_decide"><omgdc:Bounds x="1348" y="220" width="160" height="84"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_start_e__j_start" bpmnElement="Flow_start_e__j_start">
+        <omgdi:waypoint x="353" y="217"/>
+        <omgdi:waypoint x="353" y="145"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_start__g_label" bpmnElement="Flow_start__g_label">
+        <omgdi:waypoint x="158" y="120"/>
+        <omgdi:waypoint x="213" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_label__e_label" bpmnElement="Flow_g_label__e_label">
+        <omgdi:waypoint x="238" y="145"/>
+        <omgdi:waypoint x="238" y="217"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="244" y="149" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_label__j_start" bpmnElement="Flow_g_label__j_start">
+        <omgdi:waypoint x="263" y="120"/>
+        <omgdi:waypoint x="328" y="120"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="269" y="102" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_j_start__collect" bpmnElement="Flow_j_start__collect">
+        <omgdi:waypoint x="378" y="120"/>
+        <omgdi:waypoint x="423" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_collect__company" bpmnElement="Flow_collect__company">
+        <omgdi:waypoint x="573" y="120"/>
+        <omgdi:waypoint x="618" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_company__sentiment" bpmnElement="Flow_company__sentiment">
+        <omgdi:waypoint x="758" y="120"/>
+        <omgdi:waypoint x="803" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_sentiment__technical" bpmnElement="Flow_sentiment__technical">
+        <omgdi:waypoint x="943" y="120"/>
+        <omgdi:waypoint x="988" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_technical__risk" bpmnElement="Flow_technical__risk">
+        <omgdi:waypoint x="1128" y="120"/>
+        <omgdi:waypoint x="1173" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_risk__decide" bpmnElement="Flow_risk__decide">
+        <omgdi:waypoint x="1313" y="120"/>
+        <omgdi:waypoint x="1358" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_decide__g_eval" bpmnElement="Flow_decide__g_eval">
+        <omgdi:waypoint x="1498" y="120"/>
+        <omgdi:waypoint x="1551" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_eval__send" bpmnElement="Flow_g_eval__send">
+        <omgdi:waypoint x="1576" y="145"/>
+        <omgdi:waypoint x="1576" y="270"/>
+        <omgdi:waypoint x="1646" y="270"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1582" y="149" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_eval__join" bpmnElement="Flow_g_eval__join">
+        <omgdi:waypoint x="1601" y="120"/>
+        <omgdi:waypoint x="1811" y="120"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1607" y="102" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_send__join" bpmnElement="Flow_send__join">
+        <omgdi:waypoint x="1766" y="270"/>
+        <omgdi:waypoint x="1836" y="270"/>
+        <omgdi:waypoint x="1836" y="145"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_join__end" bpmnElement="Flow_join__end">
+        <omgdi:waypoint x="1861" y="120"/>
+        <omgdi:waypoint x="1916" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_P_CLASS__start" bpmnElement="Msg_P_CLASS__start">
+        <omgdi:waypoint x="140" y="380"/>
+        <omgdi:waypoint x="140" y="138"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_send__P_ING" bpmnElement="Msg_send__P_ING">
+        <omgdi:waypoint x="1706" y="310"/>
+        <omgdi:waypoint x="1706" y="380"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Assoc_company__n_company" bpmnElement="Assoc_company__n_company">
+        <omgdi:waypoint x="688" y="165"/>
+        <omgdi:waypoint x="688" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Assoc_sentiment__n_sentiment" bpmnElement="Assoc_sentiment__n_sentiment">
+        <omgdi:waypoint x="873" y="165"/>
+        <omgdi:waypoint x="873" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Assoc_technical__n_technical" bpmnElement="Assoc_technical__n_technical">
+        <omgdi:waypoint x="1058" y="165"/>
+        <omgdi:waypoint x="1058" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Assoc_risk__n_risk" bpmnElement="Assoc_risk__n_risk">
+        <omgdi:waypoint x="1243" y="165"/>
+        <omgdi:waypoint x="1243" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Assoc_decide__n_decide" bpmnElement="Assoc_decide__n_decide">
+        <omgdi:waypoint x="1428" y="165"/>
+        <omgdi:waypoint x="1428" y="220"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

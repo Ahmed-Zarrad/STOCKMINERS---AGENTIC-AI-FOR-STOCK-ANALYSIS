@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="EVALUATE_H" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <collaboration id="Collab_EVALUATE_H">
+    <participant id="P_EVALUATE" name="EVALUATE CLASSIFIER PERFORMANCE" processRef="Process_P_EVALUATE"/>
+    <participant id="P_CLASS" name="CLASSIFICATION SYSTEM"/>
+    <participant id="P_ING" name="INGESTION SYSTEM"/>
+    <participant id="P_MSG" name="MESSAGING SYSTEM"/>
+    <messageFlow id="Msg_P_CLASS__start" sourceRef="P_CLASS" targetRef="start"/>
+    <messageFlow id="Msg_P_ING__start" sourceRef="P_ING" targetRef="start"/>
+    <messageFlow id="Msg_e_conf__P_MSG" sourceRef="e_conf" targetRef="P_MSG"/>
+  </collaboration>
+  <process id="Process_P_EVALUATE" name="EVALUATE CLASSIFIER PERFORMANCE" isExecutable="false">
+    <laneSet id="LaneSet_Process_P_EVALUATE">
+      <lane id="L_AN" name="DATA ANALYST">
+        <flowNodeRef>evaluate</flowNodeRef>
+        <flowNodeRef>g_good</flowNodeRef>
+        <flowNodeRef>e_good</flowNodeRef>
+      </lane>
+      <lane id="L_EVAL" name="EVALUATION SYSTEM">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>store</flowNodeRef>
+        <flowNodeRef>g_suff</flowNodeRef>
+        <flowNodeRef>e_stored</flowNodeRef>
+        <flowNodeRef>report</flowNodeRef>
+        <flowNodeRef>e_conf</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="LABEL RECEIVED">
+      <outgoing>Flow_start__store</outgoing>
+      <messageEventDefinition id="Def_start"/>
+    </startEvent>
+    <scriptTask id="store" name="STORE LABEL">
+      <incoming>Flow_start__store</incoming>
+      <outgoing>Flow_store__g_suff</outgoing>
+    </scriptTask>
+    <exclusiveGateway id="g_suff" name="LABELS SUFFICIENT?" gatewayDirection="Diverging">
+      <incoming>Flow_store__g_suff</incoming>
+      <outgoing>Flow_g_suff__e_stored</outgoing>
+      <outgoing>Flow_g_suff__report</outgoing>
+    </exclusiveGateway>
+    <endEvent id="e_stored" name="LABEL STORED">
+      <incoming>Flow_g_suff__e_stored</incoming>
+    </endEvent>
+    <scriptTask id="report" name="REPORT ERRORS AND REMOVE LABELS">
+      <incoming>Flow_g_suff__report</incoming>
+      <outgoing>Flow_report__evaluate</outgoing>
+    </scriptTask>
+    <userTask id="evaluate" name="DATA ANALYST: EVALUATE CLASSIFIER">
+      <incoming>Flow_report__evaluate</incoming>
+      <outgoing>Flow_evaluate__g_good</outgoing>
+    </userTask>
+    <exclusiveGateway id="g_good" name="CLASSIFIER GOOD?" gatewayDirection="Diverging">
+      <incoming>Flow_evaluate__g_good</incoming>
+      <outgoing>Flow_g_good__e_good</outgoing>
+      <outgoing>Flow_g_good__e_conf</outgoing>
+    </exclusiveGateway>
+    <endEvent id="e_good" name="CLASSIFIER EVALUATED AS GOOD">
+      <incoming>Flow_g_good__e_good</incoming>
+    </endEvent>
+    <endEvent id="e_conf" name="CONFIGURATION SENT">
+      <incoming>Flow_g_good__e_conf</incoming>
+      <messageEventDefinition id="Def_e_conf"/>
+    </endEvent>
+    <sequenceFlow id="Flow_start__store" sourceRef="start" targetRef="store"/>
+    <sequenceFlow id="Flow_store__g_suff" sourceRef="store" targetRef="g_suff"/>
+    <sequenceFlow id="Flow_g_suff__e_stored" name="NO" sourceRef="g_suff" targetRef="e_stored"/>
+    <sequenceFlow id="Flow_g_suff__report" name="YES" sourceRef="g_suff" targetRef="report"/>
+    <sequenceFlow id="Flow_report__evaluate" sourceRef="report" targetRef="evaluate"/>
+    <sequenceFlow id="Flow_evaluate__g_good" sourceRef="evaluate" targetRef="g_good"/>
+    <sequenceFlow id="Flow_g_good__e_good" name="YES" sourceRef="g_good" targetRef="e_good"/>
+    <sequenceFlow id="Flow_g_good__e_conf" name="NO" sourceRef="g_good" targetRef="e_conf"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_EVALUATE_H" name="2.7 EVALUATE CLASSIFIER PERFORMANCE (handoff)">
+    <bpmndi:BPMNPlane id="Plane_EVALUATE_H" bpmnElement="Collab_EVALUATE_H">
+      <bpmndi:BPMNShape id="DI_P_EVALUATE" bpmnElement="P_EVALUATE" isHorizontal="true"><omgdc:Bounds x="60" y="40" width="860" height="340"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_AN" bpmnElement="L_AN" isHorizontal="true"><omgdc:Bounds x="90" y="40" width="830" height="130"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_L_EVAL" bpmnElement="L_EVAL" isHorizontal="true"><omgdc:Bounds x="90" y="170" width="830" height="210"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_CLASS" bpmnElement="P_CLASS" isHorizontal="true"><omgdc:Bounds x="60" y="420" width="200" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_ING" bpmnElement="P_ING" isHorizontal="true"><omgdc:Bounds x="280" y="420" width="200" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_P_MSG" bpmnElement="P_MSG" isHorizontal="true"><omgdc:Bounds x="640" y="420" width="200" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="162" y="217" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="135.2" y="199.4" width="89.6" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_store" bpmnElement="store"><omgdc:Bounds x="250" y="190" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_suff" bpmnElement="g_suff" isMarkerVisible="true"><omgdc:Bounds x="435" y="210" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="426.1" y="179.8" width="67.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_stored" bpmnElement="e_stored"><omgdc:Bounds x="442" y="317" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="354.4" y="328.7" width="79.6" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_report" bpmnElement="report"><omgdc:Bounds x="530" y="190" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_evaluate" bpmnElement="evaluate"><omgdc:Bounds x="530" y="60" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g_good" bpmnElement="g_good" isMarkerVisible="true"><omgdc:Bounds x="715" y="80" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="709.3" y="49.8" width="61.4" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_good" bpmnElement="e_good"><omgdc:Bounds x="842" y="87" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="820.2" y="128" width="79.6" height="37.8"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_e_conf" bpmnElement="e_conf"><omgdc:Bounds x="722" y="317" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="625.9" y="322.4" width="88.1" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_start__store" bpmnElement="Flow_start__store">
+        <omgdi:waypoint x="198" y="235"/>
+        <omgdi:waypoint x="250" y="235"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_store__g_suff" bpmnElement="Flow_store__g_suff">
+        <omgdi:waypoint x="390" y="235"/>
+        <omgdi:waypoint x="435" y="235"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_suff__e_stored" bpmnElement="Flow_g_suff__e_stored">
+        <omgdi:waypoint x="460" y="260"/>
+        <omgdi:waypoint x="460" y="317"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="466" y="264" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_suff__report" bpmnElement="Flow_g_suff__report">
+        <omgdi:waypoint x="485" y="235"/>
+        <omgdi:waypoint x="530" y="235"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="491" y="217" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_report__evaluate" bpmnElement="Flow_report__evaluate">
+        <omgdi:waypoint x="600" y="190"/>
+        <omgdi:waypoint x="600" y="150"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_evaluate__g_good" bpmnElement="Flow_evaluate__g_good">
+        <omgdi:waypoint x="670" y="105"/>
+        <omgdi:waypoint x="715" y="105"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_good__e_good" bpmnElement="Flow_g_good__e_good">
+        <omgdi:waypoint x="765" y="105"/>
+        <omgdi:waypoint x="842" y="105"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="771" y="87" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_g_good__e_conf" bpmnElement="Flow_g_good__e_conf">
+        <omgdi:waypoint x="740" y="130"/>
+        <omgdi:waypoint x="740" y="317"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="746" y="134" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_P_CLASS__start" bpmnElement="Msg_P_CLASS__start">
+        <omgdi:waypoint x="175" y="420"/>
+        <omgdi:waypoint x="175" y="253"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_P_ING__start" bpmnElement="Msg_P_ING__start">
+        <omgdi:waypoint x="380" y="420"/>
+        <omgdi:waypoint x="380" y="400"/>
+        <omgdi:waypoint x="187" y="400"/>
+        <omgdi:waypoint x="187" y="252"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Msg_e_conf__P_MSG" bpmnElement="Msg_e_conf__P_MSG">
+        <omgdi:waypoint x="740" y="353"/>
+        <omgdi:waypoint x="740" y="420"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

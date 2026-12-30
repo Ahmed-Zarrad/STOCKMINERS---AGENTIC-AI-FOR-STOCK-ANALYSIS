@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="COLLAPSED_ASIS" targetNamespace="urn:stockminers" exporter="StockMiners build scripts" exporterVersion="1.0">
+  <process id="Process_collapsed" name="STOCKMINERS - human tasks (AS-IS)" isExecutable="false">
+    <startEvent id="start" name="START">
+      <outgoing>Flow_start__G_first</outgoing>
+    </startEvent>
+    <exclusiveGateway id="G_first" name="FIRST SESSION?" gatewayDirection="Diverging">
+      <incoming>Flow_start__G_first</incoming>
+      <outgoing>Flow_G_first__J_cfg</outgoing>
+      <outgoing>Flow_G_first__J_main</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="J_cfg" name="" gatewayDirection="Converging">
+      <incoming>Flow_G_first__J_cfg</incoming>
+      <incoming>Flow_G_good__J_cfg</incoming>
+      <incoming>Flow_G_bal__J_cfg</incoming>
+      <incoming>Flow_G_cov__J_cfg</incoming>
+      <incoming>Flow_T_test__J_cfg</incoming>
+      <outgoing>Flow_J_cfg__T_cfg1</outgoing>
+    </exclusiveGateway>
+    <userTask id="T_cfg1" name="DATA ADMINISTRATOR: CONFIGURE INGESTION SYSTEM">
+      <incoming>Flow_J_cfg__T_cfg1</incoming>
+      <outgoing>Flow_T_cfg1__T_cfg2</outgoing>
+    </userTask>
+    <userTask id="T_cfg2" name="DATA ADMINISTRATOR: CONFIGURE PREPARATION SYSTEM">
+      <incoming>Flow_T_cfg1__T_cfg2</incoming>
+      <outgoing>Flow_T_cfg2__T_cfg3</outgoing>
+    </userTask>
+    <userTask id="T_cfg3" name="DATA ANALYST: CONFIGURE SEGREGATION SYSTEM">
+      <incoming>Flow_T_cfg2__T_cfg3</incoming>
+      <outgoing>Flow_T_cfg3__T_cfg4</outgoing>
+    </userTask>
+    <userTask id="T_cfg4" name="DATA SCIENTIST: CONFIGURE DEVELOPMENT SYSTEM">
+      <incoming>Flow_T_cfg3__T_cfg4</incoming>
+      <outgoing>Flow_T_cfg4__T_cfg5</outgoing>
+    </userTask>
+    <userTask id="T_cfg5" name="DATA ADMINISTRATOR: CONFIGURE CLASSIFICATION SYSTEM">
+      <incoming>Flow_T_cfg4__T_cfg5</incoming>
+      <outgoing>Flow_T_cfg5__T_cfg6</outgoing>
+    </userTask>
+    <userTask id="T_cfg6" name="DATA ANALYST: CONFIGURE EVALUATION SYSTEM">
+      <incoming>Flow_T_cfg5__T_cfg6</incoming>
+      <outgoing>Flow_T_cfg6__T_cfg7</outgoing>
+    </userTask>
+    <userTask id="T_cfg7" name="INVESTMENT PROFESSIONAL: CONFIGURE CLIENT-SIDE SYSTEMS">
+      <incoming>Flow_T_cfg6__T_cfg7</incoming>
+      <outgoing>Flow_T_cfg7__J_main</outgoing>
+    </userTask>
+    <exclusiveGateway id="J_main" name="" gatewayDirection="Converging">
+      <incoming>Flow_G_first__J_main</incoming>
+      <incoming>Flow_T_cfg7__J_main</incoming>
+      <outgoing>Flow_J_main__G_rec</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="G_rec" name="RECORDS SUFFICIENT?" gatewayDirection="Diverging">
+      <incoming>Flow_J_main__G_rec</incoming>
+      <outgoing>Flow_G_rec__G_valid</outgoing>
+      <outgoing>Flow_G_rec__J_end</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="G_valid" name="RAW SESSION VALID?" gatewayDirection="Diverging">
+      <incoming>Flow_G_rec__G_valid</incoming>
+      <outgoing>Flow_G_valid__G_dev</outgoing>
+      <outgoing>Flow_G_valid__J_end</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="G_dev" name="DEVELOPMENT PHASE?" gatewayDirection="Diverging">
+      <incoming>Flow_G_valid__G_dev</incoming>
+      <outgoing>Flow_G_dev__T_com</outgoing>
+      <outgoing>Flow_G_dev__G_suff</outgoing>
+    </exclusiveGateway>
+    <userTask id="T_com" name="INVESTMENT PROFESSIONAL: ANALYZE COMPANY PERFORMANCE">
+      <incoming>Flow_G_dev__T_com</incoming>
+      <outgoing>Flow_T_com__T_sen</outgoing>
+    </userTask>
+    <userTask id="T_sen" name="INVESTMENT PROFESSIONAL: ANALYZE MARKET SENTIMENT">
+      <incoming>Flow_T_com__T_sen</incoming>
+      <outgoing>Flow_T_sen__T_tec</outgoing>
+    </userTask>
+    <userTask id="T_tec" name="INVESTMENT PROFESSIONAL: ANALYZE TECHNICAL INDICATORS">
+      <incoming>Flow_T_sen__T_tec</incoming>
+      <outgoing>Flow_T_tec__T_risk</outgoing>
+    </userTask>
+    <userTask id="T_risk" name="INVESTMENT PROFESSIONAL: CHECK RISK">
+      <incoming>Flow_T_tec__T_risk</incoming>
+      <outgoing>Flow_T_risk__T_dec</outgoing>
+    </userTask>
+    <userTask id="T_dec" name="INVESTMENT PROFESSIONAL: DECIDE INVESTMENT">
+      <incoming>Flow_T_risk__T_dec</incoming>
+      <outgoing>Flow_T_dec__G_eval</outgoing>
+    </userTask>
+    <exclusiveGateway id="G_eval" name="EVALUATION PHASE?" gatewayDirection="Diverging">
+      <incoming>Flow_T_dec__G_eval</incoming>
+      <outgoing>Flow_G_eval__J_end</outgoing>
+      <outgoing>Flow_G_eval__G_lab</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="G_lab" name="LABELS SUFFICIENT?" gatewayDirection="Diverging">
+      <incoming>Flow_G_eval__G_lab</incoming>
+      <outgoing>Flow_G_lab__J_end</outgoing>
+      <outgoing>Flow_G_lab__T_eva</outgoing>
+    </exclusiveGateway>
+    <userTask id="T_eva" name="DATA ANALYST: EVALUATE CLASSIFIER">
+      <incoming>Flow_G_lab__T_eva</incoming>
+      <outgoing>Flow_T_eva__G_good</outgoing>
+    </userTask>
+    <exclusiveGateway id="G_good" name="CLASSIFIER GOOD?" gatewayDirection="Diverging">
+      <incoming>Flow_T_eva__G_good</incoming>
+      <outgoing>Flow_G_good__J_end</outgoing>
+      <outgoing>Flow_G_good__J_cfg</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="J_end" name="" gatewayDirection="Converging">
+      <incoming>Flow_G_rec__J_end</incoming>
+      <incoming>Flow_G_valid__J_end</incoming>
+      <incoming>Flow_G_eval__J_end</incoming>
+      <incoming>Flow_G_lab__J_end</incoming>
+      <incoming>Flow_G_good__J_end</incoming>
+      <incoming>Flow_G_suff__J_end</incoming>
+      <outgoing>Flow_J_end__end</outgoing>
+    </exclusiveGateway>
+    <endEvent id="end" name="END">
+      <incoming>Flow_J_end__end</incoming>
+    </endEvent>
+    <exclusiveGateway id="G_suff" name="SESSIONS SUFFICIENT?" gatewayDirection="Diverging">
+      <incoming>Flow_G_dev__G_suff</incoming>
+      <outgoing>Flow_G_suff__J_end</outgoing>
+      <outgoing>Flow_G_suff__T_bal</outgoing>
+    </exclusiveGateway>
+    <userTask id="T_bal" name="DATA ANALYST: CHECK DATA BALANCING">
+      <incoming>Flow_G_suff__T_bal</incoming>
+      <outgoing>Flow_T_bal__G_bal</outgoing>
+    </userTask>
+    <exclusiveGateway id="G_bal" name="CLASSES BALANCED?" gatewayDirection="Diverging">
+      <incoming>Flow_T_bal__G_bal</incoming>
+      <outgoing>Flow_G_bal__J_cfg</outgoing>
+      <outgoing>Flow_G_bal__T_cov</outgoing>
+    </exclusiveGateway>
+    <userTask id="T_cov" name="DATA ANALYST: CHECK COVERAGE">
+      <incoming>Flow_G_bal__T_cov</incoming>
+      <outgoing>Flow_T_cov__G_cov</outgoing>
+    </userTask>
+    <exclusiveGateway id="G_cov" name="COVERAGE SATISFIED?" gatewayDirection="Diverging">
+      <incoming>Flow_T_cov__G_cov</incoming>
+      <outgoing>Flow_G_cov__J_cfg</outgoing>
+      <outgoing>Flow_G_cov__J_it</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="J_it" name="" gatewayDirection="Converging">
+      <incoming>Flow_G_cov__J_it</incoming>
+      <incoming>Flow_G_it__J_it</incoming>
+      <incoming>Flow_G_vclf__J_it</incoming>
+      <outgoing>Flow_J_it__T_it</outgoing>
+    </exclusiveGateway>
+    <userTask id="T_it" name="DATA SCIENTIST: SET #ITERATIONS">
+      <incoming>Flow_J_it__T_it</incoming>
+      <outgoing>Flow_T_it__J_train</outgoing>
+    </userTask>
+    <exclusiveGateway id="J_train" name="" gatewayDirection="Converging">
+      <incoming>Flow_T_it__J_train</incoming>
+      <incoming>Flow_G_on2__J_train</incoming>
+      <outgoing>Flow_J_train__G_on1</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="G_on1" name="ONGOING VALIDATION?" gatewayDirection="Diverging">
+      <incoming>Flow_J_train__G_on1</incoming>
+      <outgoing>Flow_G_on1__T_plot</outgoing>
+      <outgoing>Flow_G_on1__J_hyp</outgoing>
+    </exclusiveGateway>
+    <userTask id="T_plot" name="DATA SCIENTIST: CHECK LEARNING PLOT">
+      <incoming>Flow_G_on1__T_plot</incoming>
+      <outgoing>Flow_T_plot__G_it</outgoing>
+    </userTask>
+    <exclusiveGateway id="G_it" name="#ITERATIONS FINE?" gatewayDirection="Diverging">
+      <incoming>Flow_T_plot__G_it</incoming>
+      <outgoing>Flow_G_it__J_it</outgoing>
+      <outgoing>Flow_G_it__J_hyp</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="J_hyp" name="" gatewayDirection="Converging">
+      <incoming>Flow_G_on1__J_hyp</incoming>
+      <incoming>Flow_G_it__J_hyp</incoming>
+      <outgoing>Flow_J_hyp__G_on2</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="G_on2" name="ONGOING VALIDATION?" gatewayDirection="Diverging">
+      <incoming>Flow_J_hyp__G_on2</incoming>
+      <outgoing>Flow_G_on2__J_train</outgoing>
+      <outgoing>Flow_G_on2__T_val</outgoing>
+    </exclusiveGateway>
+    <userTask id="T_val" name="DATA SCIENTIST: CHECK VALIDATION RESULTS">
+      <incoming>Flow_G_on2__T_val</incoming>
+      <outgoing>Flow_T_val__G_vclf</outgoing>
+    </userTask>
+    <exclusiveGateway id="G_vclf" name="VALID CLASSIFIER?" gatewayDirection="Diverging">
+      <incoming>Flow_T_val__G_vclf</incoming>
+      <outgoing>Flow_G_vclf__J_it</outgoing>
+      <outgoing>Flow_G_vclf__T_test</outgoing>
+    </exclusiveGateway>
+    <userTask id="T_test" name="DATA SCIENTIST: CHECK TEST RESULTS">
+      <incoming>Flow_G_vclf__T_test</incoming>
+      <outgoing>Flow_T_test__J_cfg</outgoing>
+    </userTask>
+    <sequenceFlow id="Flow_start__G_first" sourceRef="start" targetRef="G_first"/>
+    <sequenceFlow id="Flow_G_first__J_cfg" name="YES" sourceRef="G_first" targetRef="J_cfg"/>
+    <sequenceFlow id="Flow_G_first__J_main" name="NO" sourceRef="G_first" targetRef="J_main"/>
+    <sequenceFlow id="Flow_J_cfg__T_cfg1" sourceRef="J_cfg" targetRef="T_cfg1"/>
+    <sequenceFlow id="Flow_T_cfg1__T_cfg2" sourceRef="T_cfg1" targetRef="T_cfg2"/>
+    <sequenceFlow id="Flow_T_cfg2__T_cfg3" sourceRef="T_cfg2" targetRef="T_cfg3"/>
+    <sequenceFlow id="Flow_T_cfg3__T_cfg4" sourceRef="T_cfg3" targetRef="T_cfg4"/>
+    <sequenceFlow id="Flow_T_cfg4__T_cfg5" sourceRef="T_cfg4" targetRef="T_cfg5"/>
+    <sequenceFlow id="Flow_T_cfg5__T_cfg6" sourceRef="T_cfg5" targetRef="T_cfg6"/>
+    <sequenceFlow id="Flow_T_cfg6__T_cfg7" sourceRef="T_cfg6" targetRef="T_cfg7"/>
+    <sequenceFlow id="Flow_T_cfg7__J_main" sourceRef="T_cfg7" targetRef="J_main"/>
+    <sequenceFlow id="Flow_J_main__G_rec" sourceRef="J_main" targetRef="G_rec"/>
+    <sequenceFlow id="Flow_G_rec__G_valid" name="YES" sourceRef="G_rec" targetRef="G_valid"/>
+    <sequenceFlow id="Flow_G_valid__G_dev" name="YES" sourceRef="G_valid" targetRef="G_dev"/>
+    <sequenceFlow id="Flow_G_rec__J_end" name="NO" sourceRef="G_rec" targetRef="J_end"/>
+    <sequenceFlow id="Flow_G_valid__J_end" name="NO" sourceRef="G_valid" targetRef="J_end"/>
+    <sequenceFlow id="Flow_G_dev__T_com" name="NO" sourceRef="G_dev" targetRef="T_com"/>
+    <sequenceFlow id="Flow_T_com__T_sen" sourceRef="T_com" targetRef="T_sen"/>
+    <sequenceFlow id="Flow_T_sen__T_tec" sourceRef="T_sen" targetRef="T_tec"/>
+    <sequenceFlow id="Flow_T_tec__T_risk" sourceRef="T_tec" targetRef="T_risk"/>
+    <sequenceFlow id="Flow_T_risk__T_dec" sourceRef="T_risk" targetRef="T_dec"/>
+    <sequenceFlow id="Flow_T_dec__G_eval" sourceRef="T_dec" targetRef="G_eval"/>
+    <sequenceFlow id="Flow_G_eval__J_end" name="NO" sourceRef="G_eval" targetRef="J_end"/>
+    <sequenceFlow id="Flow_G_eval__G_lab" name="YES" sourceRef="G_eval" targetRef="G_lab"/>
+    <sequenceFlow id="Flow_G_lab__J_end" name="NO" sourceRef="G_lab" targetRef="J_end"/>
+    <sequenceFlow id="Flow_G_lab__T_eva" name="YES" sourceRef="G_lab" targetRef="T_eva"/>
+    <sequenceFlow id="Flow_T_eva__G_good" sourceRef="T_eva" targetRef="G_good"/>
+    <sequenceFlow id="Flow_G_good__J_end" name="YES" sourceRef="G_good" targetRef="J_end"/>
+    <sequenceFlow id="Flow_G_good__J_cfg" name="NO" sourceRef="G_good" targetRef="J_cfg"/>
+    <sequenceFlow id="Flow_J_end__end" sourceRef="J_end" targetRef="end"/>
+    <sequenceFlow id="Flow_G_dev__G_suff" name="YES" sourceRef="G_dev" targetRef="G_suff"/>
+    <sequenceFlow id="Flow_G_suff__J_end" name="NO" sourceRef="G_suff" targetRef="J_end"/>
+    <sequenceFlow id="Flow_G_suff__T_bal" name="YES" sourceRef="G_suff" targetRef="T_bal"/>
+    <sequenceFlow id="Flow_T_bal__G_bal" sourceRef="T_bal" targetRef="G_bal"/>
+    <sequenceFlow id="Flow_G_bal__J_cfg" name="NO" sourceRef="G_bal" targetRef="J_cfg"/>
+    <sequenceFlow id="Flow_G_bal__T_cov" name="YES" sourceRef="G_bal" targetRef="T_cov"/>
+    <sequenceFlow id="Flow_T_cov__G_cov" sourceRef="T_cov" targetRef="G_cov"/>
+    <sequenceFlow id="Flow_G_cov__J_cfg" name="NO" sourceRef="G_cov" targetRef="J_cfg"/>
+    <sequenceFlow id="Flow_G_cov__J_it" name="YES" sourceRef="G_cov" targetRef="J_it"/>
+    <sequenceFlow id="Flow_J_it__T_it" sourceRef="J_it" targetRef="T_it"/>
+    <sequenceFlow id="Flow_T_it__J_train" sourceRef="T_it" targetRef="J_train"/>
+    <sequenceFlow id="Flow_J_train__G_on1" sourceRef="J_train" targetRef="G_on1"/>
+    <sequenceFlow id="Flow_G_on1__T_plot" name="NO" sourceRef="G_on1" targetRef="T_plot"/>
+    <sequenceFlow id="Flow_G_on1__J_hyp" name="YES" sourceRef="G_on1" targetRef="J_hyp"/>
+    <sequenceFlow id="Flow_T_plot__G_it" sourceRef="T_plot" targetRef="G_it"/>
+    <sequenceFlow id="Flow_G_it__J_it" name="NO" sourceRef="G_it" targetRef="J_it"/>
+    <sequenceFlow id="Flow_G_it__J_hyp" name="YES" sourceRef="G_it" targetRef="J_hyp"/>
+    <sequenceFlow id="Flow_J_hyp__G_on2" sourceRef="J_hyp" targetRef="G_on2"/>
+    <sequenceFlow id="Flow_G_on2__J_train" name="YES" sourceRef="G_on2" targetRef="J_train"/>
+    <sequenceFlow id="Flow_G_on2__T_val" name="NO" sourceRef="G_on2" targetRef="T_val"/>
+    <sequenceFlow id="Flow_T_val__G_vclf" sourceRef="T_val" targetRef="G_vclf"/>
+    <sequenceFlow id="Flow_G_vclf__J_it" name="NO" sourceRef="G_vclf" targetRef="J_it"/>
+    <sequenceFlow id="Flow_G_vclf__T_test" name="YES" sourceRef="G_vclf" targetRef="T_test"/>
+    <sequenceFlow id="Flow_T_test__J_cfg" sourceRef="T_test" targetRef="J_cfg"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_COLLAPSED_ASIS" name="Collapsed workflow AS-IS">
+    <bpmndi:BPMNPlane id="Plane_COLLAPSED_ASIS" bpmnElement="Process_collapsed">
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start"><omgdc:Bounds x="92" y="272" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="92.8" y="254.4" width="34.4" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_first" bpmnElement="G_first" isMarkerVisible="true"><omgdc:Bounds x="165" y="265" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="147" y="320" width="86" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_J_cfg" bpmnElement="J_cfg" isMarkerVisible="true"><omgdc:Bounds x="165" y="95" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_cfg1" bpmnElement="T_cfg1"><omgdc:Bounds x="255" y="75" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_cfg2" bpmnElement="T_cfg2"><omgdc:Bounds x="435" y="75" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_cfg3" bpmnElement="T_cfg3"><omgdc:Bounds x="615" y="75" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_cfg4" bpmnElement="T_cfg4"><omgdc:Bounds x="795" y="75" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_cfg5" bpmnElement="T_cfg5"><omgdc:Bounds x="975" y="75" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_cfg6" bpmnElement="T_cfg6"><omgdc:Bounds x="1155" y="75" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_cfg7" bpmnElement="T_cfg7"><omgdc:Bounds x="1335" y="75" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_J_main" bpmnElement="J_main" isMarkerVisible="true"><omgdc:Bounds x="1510" y="265" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_rec" bpmnElement="G_rec" isMarkerVisible="true"><omgdc:Bounds x="1615" y="265" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1606.1" y="234.8" width="67.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_valid" bpmnElement="G_valid" isMarkerVisible="true"><omgdc:Bounds x="1735" y="265" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1722.9" y="234.8" width="74.2" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_dev" bpmnElement="G_dev" isMarkerVisible="true"><omgdc:Bounds x="1855" y="265" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1840.3" y="234.8" width="79.5" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_com" bpmnElement="T_com"><omgdc:Bounds x="130" y="425" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_sen" bpmnElement="T_sen"><omgdc:Bounds x="315" y="425" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_tec" bpmnElement="T_tec"><omgdc:Bounds x="500" y="425" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_risk" bpmnElement="T_risk"><omgdc:Bounds x="685" y="425" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_dec" bpmnElement="T_dec"><omgdc:Bounds x="870" y="425" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_eval" bpmnElement="G_eval" isMarkerVisible="true"><omgdc:Bounds x="1055" y="445" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1046.7" y="500" width="66.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_lab" bpmnElement="G_lab" isMarkerVisible="true"><omgdc:Bounds x="1168" y="445" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1159.1" y="500" width="67.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_eva" bpmnElement="T_eva"><omgdc:Bounds x="1263" y="425" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_good" bpmnElement="G_good" isMarkerVisible="true"><omgdc:Bounds x="1448" y="445" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1442.3" y="414.8" width="61.4" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_J_end" bpmnElement="J_end" isMarkerVisible="true"><omgdc:Bounds x="1565" y="445" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_end" bpmnElement="end"><omgdc:Bounds x="1672" y="452" width="36" height="36"/><bpmndi:BPMNLabel><omgdc:Bounds x="1678.9" y="493" width="22.2" height="12.6"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_suff" bpmnElement="G_suff" isMarkerVisible="true"><omgdc:Bounds x="105" y="720" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="96.1" y="775" width="67.7" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_bal" bpmnElement="T_bal"><omgdc:Bounds x="197" y="700" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_bal" bpmnElement="G_bal" isMarkerVisible="true"><omgdc:Bounds x="379" y="720" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="372.7" y="689.8" width="62.6" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_cov" bpmnElement="T_cov"><omgdc:Bounds x="471" y="700" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_cov" bpmnElement="G_cov" isMarkerVisible="true"><omgdc:Bounds x="653" y="720" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="647.9" y="689.8" width="60.3" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_J_it" bpmnElement="J_it" isMarkerVisible="true"><omgdc:Bounds x="745" y="720" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_it" bpmnElement="T_it"><omgdc:Bounds x="837" y="700" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_J_train" bpmnElement="J_train" isMarkerVisible="true"><omgdc:Bounds x="1019" y="720" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_on1" bpmnElement="G_on1" isMarkerVisible="true"><omgdc:Bounds x="1111" y="720" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1101.8" y="775" width="68.4" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_plot" bpmnElement="T_plot"><omgdc:Bounds x="1203" y="700" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_it" bpmnElement="G_it" isMarkerVisible="true"><omgdc:Bounds x="1385" y="720" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1375.5" y="689.8" width="69" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_J_hyp" bpmnElement="J_hyp" isMarkerVisible="true"><omgdc:Bounds x="1477" y="720" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_on2" bpmnElement="G_on2" isMarkerVisible="true"><omgdc:Bounds x="1569" y="720" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1559.8" y="775" width="68.4" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_val" bpmnElement="T_val"><omgdc:Bounds x="1661" y="700" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_G_vclf" bpmnElement="G_vclf" isMarkerVisible="true"><omgdc:Bounds x="1843" y="720" width="50" height="50"/><bpmndi:BPMNLabel><omgdc:Bounds x="1834.3" y="689.8" width="67.3" height="25.2"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_T_test" bpmnElement="T_test"><omgdc:Bounds x="1935" y="700" width="140" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_start__G_first" bpmnElement="Flow_start__G_first">
+        <omgdi:waypoint x="128" y="290"/>
+        <omgdi:waypoint x="165" y="290"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_first__J_cfg" bpmnElement="Flow_G_first__J_cfg">
+        <omgdi:waypoint x="190" y="265"/>
+        <omgdi:waypoint x="190" y="145"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="196" y="247" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_first__J_main" bpmnElement="Flow_G_first__J_main">
+        <omgdi:waypoint x="215" y="290"/>
+        <omgdi:waypoint x="1510" y="290"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="221" y="272" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_J_cfg__T_cfg1" bpmnElement="Flow_J_cfg__T_cfg1">
+        <omgdi:waypoint x="215" y="120"/>
+        <omgdi:waypoint x="255" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_cfg1__T_cfg2" bpmnElement="Flow_T_cfg1__T_cfg2">
+        <omgdi:waypoint x="395" y="120"/>
+        <omgdi:waypoint x="435" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_cfg2__T_cfg3" bpmnElement="Flow_T_cfg2__T_cfg3">
+        <omgdi:waypoint x="575" y="120"/>
+        <omgdi:waypoint x="615" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_cfg3__T_cfg4" bpmnElement="Flow_T_cfg3__T_cfg4">
+        <omgdi:waypoint x="755" y="120"/>
+        <omgdi:waypoint x="795" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_cfg4__T_cfg5" bpmnElement="Flow_T_cfg4__T_cfg5">
+        <omgdi:waypoint x="935" y="120"/>
+        <omgdi:waypoint x="975" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_cfg5__T_cfg6" bpmnElement="Flow_T_cfg5__T_cfg6">
+        <omgdi:waypoint x="1115" y="120"/>
+        <omgdi:waypoint x="1155" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_cfg6__T_cfg7" bpmnElement="Flow_T_cfg6__T_cfg7">
+        <omgdi:waypoint x="1295" y="120"/>
+        <omgdi:waypoint x="1335" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_cfg7__J_main" bpmnElement="Flow_T_cfg7__J_main">
+        <omgdi:waypoint x="1475" y="120"/>
+        <omgdi:waypoint x="1535" y="120"/>
+        <omgdi:waypoint x="1535" y="265"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_J_main__G_rec" bpmnElement="Flow_J_main__G_rec">
+        <omgdi:waypoint x="1560" y="290"/>
+        <omgdi:waypoint x="1615" y="290"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_rec__G_valid" bpmnElement="Flow_G_rec__G_valid">
+        <omgdi:waypoint x="1665" y="290"/>
+        <omgdi:waypoint x="1735" y="290"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1671" y="272" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_valid__G_dev" bpmnElement="Flow_G_valid__G_dev">
+        <omgdi:waypoint x="1785" y="290"/>
+        <omgdi:waypoint x="1855" y="290"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1791" y="272" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_rec__J_end" bpmnElement="Flow_G_rec__J_end">
+        <omgdi:waypoint x="1640" y="315"/>
+        <omgdi:waypoint x="1640" y="402"/>
+        <omgdi:waypoint x="1590" y="402"/>
+        <omgdi:waypoint x="1590" y="445"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1646" y="319" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_valid__J_end" bpmnElement="Flow_G_valid__J_end">
+        <omgdi:waypoint x="1760" y="315"/>
+        <omgdi:waypoint x="1760" y="402"/>
+        <omgdi:waypoint x="1590" y="402"/>
+        <omgdi:waypoint x="1590" y="445"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1766" y="319" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_dev__T_com" bpmnElement="Flow_G_dev__T_com">
+        <omgdi:waypoint x="1880" y="315"/>
+        <omgdi:waypoint x="1880" y="375"/>
+        <omgdi:waypoint x="105" y="375"/>
+        <omgdi:waypoint x="105" y="470"/>
+        <omgdi:waypoint x="130" y="470"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1886" y="319" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_com__T_sen" bpmnElement="Flow_T_com__T_sen">
+        <omgdi:waypoint x="270" y="470"/>
+        <omgdi:waypoint x="315" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_sen__T_tec" bpmnElement="Flow_T_sen__T_tec">
+        <omgdi:waypoint x="455" y="470"/>
+        <omgdi:waypoint x="500" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_tec__T_risk" bpmnElement="Flow_T_tec__T_risk">
+        <omgdi:waypoint x="640" y="470"/>
+        <omgdi:waypoint x="685" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_risk__T_dec" bpmnElement="Flow_T_risk__T_dec">
+        <omgdi:waypoint x="825" y="470"/>
+        <omgdi:waypoint x="870" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_dec__G_eval" bpmnElement="Flow_T_dec__G_eval">
+        <omgdi:waypoint x="1010" y="470"/>
+        <omgdi:waypoint x="1055" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_eval__J_end" bpmnElement="Flow_G_eval__J_end">
+        <omgdi:waypoint x="1080" y="445"/>
+        <omgdi:waypoint x="1080" y="402"/>
+        <omgdi:waypoint x="1590" y="402"/>
+        <omgdi:waypoint x="1590" y="445"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1086" y="427" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_eval__G_lab" bpmnElement="Flow_G_eval__G_lab">
+        <omgdi:waypoint x="1105" y="470"/>
+        <omgdi:waypoint x="1168" y="470"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1111" y="452" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_lab__J_end" bpmnElement="Flow_G_lab__J_end">
+        <omgdi:waypoint x="1193" y="445"/>
+        <omgdi:waypoint x="1193" y="402"/>
+        <omgdi:waypoint x="1590" y="402"/>
+        <omgdi:waypoint x="1590" y="445"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1199" y="427" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_lab__T_eva" bpmnElement="Flow_G_lab__T_eva">
+        <omgdi:waypoint x="1218" y="470"/>
+        <omgdi:waypoint x="1263" y="470"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1224" y="452" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_eva__G_good" bpmnElement="Flow_T_eva__G_good">
+        <omgdi:waypoint x="1403" y="470"/>
+        <omgdi:waypoint x="1448" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_good__J_end" bpmnElement="Flow_G_good__J_end">
+        <omgdi:waypoint x="1498" y="470"/>
+        <omgdi:waypoint x="1565" y="470"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1504" y="452" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_good__J_cfg" bpmnElement="Flow_G_good__J_cfg">
+        <omgdi:waypoint x="1473" y="495"/>
+        <omgdi:waypoint x="1473" y="545"/>
+        <omgdi:waypoint x="40" y="545"/>
+        <omgdi:waypoint x="40" y="120"/>
+        <omgdi:waypoint x="165" y="120"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1479" y="499" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_J_end__end" bpmnElement="Flow_J_end__end">
+        <omgdi:waypoint x="1615" y="470"/>
+        <omgdi:waypoint x="1672" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_dev__G_suff" bpmnElement="Flow_G_dev__G_suff">
+        <omgdi:waypoint x="1905" y="290"/>
+        <omgdi:waypoint x="2115" y="290"/>
+        <omgdi:waypoint x="2115" y="590"/>
+        <omgdi:waypoint x="80" y="590"/>
+        <omgdi:waypoint x="80" y="745"/>
+        <omgdi:waypoint x="105" y="745"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1911" y="272" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_suff__J_end" bpmnElement="Flow_G_suff__J_end">
+        <omgdi:waypoint x="130" y="720"/>
+        <omgdi:waypoint x="130" y="612"/>
+        <omgdi:waypoint x="1590" y="612"/>
+        <omgdi:waypoint x="1590" y="495"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="136" y="702" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_suff__T_bal" bpmnElement="Flow_G_suff__T_bal">
+        <omgdi:waypoint x="155" y="745"/>
+        <omgdi:waypoint x="197" y="745"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="161" y="727" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_bal__G_bal" bpmnElement="Flow_T_bal__G_bal">
+        <omgdi:waypoint x="337" y="745"/>
+        <omgdi:waypoint x="379" y="745"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_bal__J_cfg" bpmnElement="Flow_G_bal__J_cfg">
+        <omgdi:waypoint x="404" y="770"/>
+        <omgdi:waypoint x="404" y="847"/>
+        <omgdi:waypoint x="40" y="847"/>
+        <omgdi:waypoint x="40" y="120"/>
+        <omgdi:waypoint x="165" y="120"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="410" y="774" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_bal__T_cov" bpmnElement="Flow_G_bal__T_cov">
+        <omgdi:waypoint x="429" y="745"/>
+        <omgdi:waypoint x="471" y="745"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="435" y="727" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_cov__G_cov" bpmnElement="Flow_T_cov__G_cov">
+        <omgdi:waypoint x="611" y="745"/>
+        <omgdi:waypoint x="653" y="745"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_cov__J_cfg" bpmnElement="Flow_G_cov__J_cfg">
+        <omgdi:waypoint x="678" y="770"/>
+        <omgdi:waypoint x="678" y="847"/>
+        <omgdi:waypoint x="40" y="847"/>
+        <omgdi:waypoint x="40" y="120"/>
+        <omgdi:waypoint x="165" y="120"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="684" y="774" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_cov__J_it" bpmnElement="Flow_G_cov__J_it">
+        <omgdi:waypoint x="703" y="745"/>
+        <omgdi:waypoint x="745" y="745"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="709" y="727" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_J_it__T_it" bpmnElement="Flow_J_it__T_it">
+        <omgdi:waypoint x="795" y="745"/>
+        <omgdi:waypoint x="837" y="745"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_it__J_train" bpmnElement="Flow_T_it__J_train">
+        <omgdi:waypoint x="977" y="745"/>
+        <omgdi:waypoint x="1019" y="745"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_J_train__G_on1" bpmnElement="Flow_J_train__G_on1">
+        <omgdi:waypoint x="1069" y="745"/>
+        <omgdi:waypoint x="1111" y="745"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_on1__T_plot" bpmnElement="Flow_G_on1__T_plot">
+        <omgdi:waypoint x="1161" y="745"/>
+        <omgdi:waypoint x="1203" y="745"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1167" y="727" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_on1__J_hyp" bpmnElement="Flow_G_on1__J_hyp">
+        <omgdi:waypoint x="1136" y="720"/>
+        <omgdi:waypoint x="1136" y="681"/>
+        <omgdi:waypoint x="1502" y="681"/>
+        <omgdi:waypoint x="1502" y="720"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1142" y="702" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_plot__G_it" bpmnElement="Flow_T_plot__G_it">
+        <omgdi:waypoint x="1343" y="745"/>
+        <omgdi:waypoint x="1385" y="745"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_it__J_it" bpmnElement="Flow_G_it__J_it">
+        <omgdi:waypoint x="1410" y="770"/>
+        <omgdi:waypoint x="1410" y="821"/>
+        <omgdi:waypoint x="770" y="821"/>
+        <omgdi:waypoint x="770" y="770"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1416" y="774" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_it__J_hyp" bpmnElement="Flow_G_it__J_hyp">
+        <omgdi:waypoint x="1435" y="745"/>
+        <omgdi:waypoint x="1477" y="745"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1441" y="727" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_J_hyp__G_on2" bpmnElement="Flow_J_hyp__G_on2">
+        <omgdi:waypoint x="1527" y="745"/>
+        <omgdi:waypoint x="1569" y="745"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_on2__J_train" bpmnElement="Flow_G_on2__J_train">
+        <omgdi:waypoint x="1594" y="720"/>
+        <omgdi:waypoint x="1594" y="657"/>
+        <omgdi:waypoint x="1044" y="657"/>
+        <omgdi:waypoint x="1044" y="720"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1600" y="702" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_on2__T_val" bpmnElement="Flow_G_on2__T_val">
+        <omgdi:waypoint x="1619" y="745"/>
+        <omgdi:waypoint x="1661" y="745"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1625" y="727" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_val__G_vclf" bpmnElement="Flow_T_val__G_vclf">
+        <omgdi:waypoint x="1801" y="745"/>
+        <omgdi:waypoint x="1843" y="745"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_vclf__J_it" bpmnElement="Flow_G_vclf__J_it">
+        <omgdi:waypoint x="1868" y="770"/>
+        <omgdi:waypoint x="1868" y="821"/>
+        <omgdi:waypoint x="770" y="821"/>
+        <omgdi:waypoint x="770" y="770"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1874" y="774" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_G_vclf__T_test" bpmnElement="Flow_G_vclf__T_test">
+        <omgdi:waypoint x="1893" y="745"/>
+        <omgdi:waypoint x="1935" y="745"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1899" y="727" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_T_test__J_cfg" bpmnElement="Flow_T_test__J_cfg">
+        <omgdi:waypoint x="2005" y="790"/>
+        <omgdi:waypoint x="2005" y="847"/>
+        <omgdi:waypoint x="40" y="847"/>
+        <omgdi:waypoint x="40" y="120"/>
+        <omgdi:waypoint x="165" y="120"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
